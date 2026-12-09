@@ -962,6 +962,49 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 #bchips{flex-wrap:wrap;overflow:visible;padding-top:0;padding-bottom:8px;align-items:center}
 #fchips{flex-wrap:wrap;overflow:visible;align-items:center}
 #bchips .blb{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em;padding:0 2px 0 1px}
+
+/* ===== 2026-12-09 · ⑦ 필터 카테고리 정리 (시설/영업 · 결제/지역화폐 · 정유사) ===== */
+#fchips,#pchips{flex-wrap:wrap;overflow:visible;align-items:center}
+#fchips{gap:5px;padding:1px 1px 6px}
+#pchips{gap:5px;padding:0 1px 8px}
+#pchips button{font-size:11px;padding:4px 9px}
+/* 결제·지역화폐 — 카드 배지와 같은 고유 파스텔 / 켜면 진한 고유색 */
+#pchips button[data-fl="fU"]{background:#E9F3FC;border-color:#BFDCF3;color:#0B6A9E}
+#pchips button[data-fl="fU"] em{color:#5B9EC4}
+#pchips button[data-fl="fU"].on{background:#0C7EB8;border-color:#0A6A9C;color:#F4FBFF;font-weight:700;box-shadow:0 3px 9px -6px rgba(12,126,184,.95)}
+#pchips button[data-fl="fU"].on em{color:#CFEAF8}
+#pchips button[data-fl="fB"]{background:#E7F6EF;border-color:#B3E0C9;color:#0B7355}
+#pchips button[data-fl="fB"] em{color:#5EA88B}
+#pchips button[data-fl="fB"].on{background:#0E9A72;border-color:#0B7F5E;color:#F2FDF8;font-weight:700;box-shadow:0 3px 9px -6px rgba(14,154,114,.95)}
+#pchips button[data-fl="fB"].on em{color:#CFF2E4}
+#pchips button[data-fl="none"]{background:#F4F5F7;border-color:#E1E4E9;color:#5A6473}
+#pchips button[data-fl="none"] em{color:#95A0AE}
+#pchips button[data-fl="none"].on{background:#6B7686;border-color:#57616F;color:#FFFFFF;font-weight:700;box-shadow:0 3px 9px -6px rgba(90,100,115,.9)}
+#pchips button[data-fl="none"].on em{color:#E3E7EC}
+/* 정유사 — 고유 파스텔 / 켜면 진한 고유색 */
+#bchips{gap:4px;padding:0 1px 9px}
+#bchips button{font-size:11px;padding:4px 9px 4px 6px;display:inline-flex;align-items:center;gap:0}
+#bchips button[data-b=""],#bchips button[data-b="ETC"]{padding:4px 10px;background:#F4F5F7;border-color:#E1E4E9;color:#5A6473}
+#bchips button[data-b=""].on,#bchips button[data-b="ETC"].on{background:#6B7686;border-color:#57616F;color:#fff;font-weight:700}
+#bchips button[data-b="SK"]{background:#FDEDEA;border-color:#F5CCC2;color:#A8391D}
+#bchips button[data-b="SK"].on{background:linear-gradient(135deg,#DC2626 0%,#F97316 100%);border-color:#C2410C;color:#fff;font-weight:700;box-shadow:0 3px 9px -6px rgba(200,50,25,.95)}
+#bchips button[data-b="GS"]{background:#E5F6F1;border-color:#B6E2D6;color:#0C6E60}
+#bchips button[data-b="GS"].on{background:linear-gradient(135deg,#14B8A6 0%,#0F766E 100%);border-color:#0E7068;color:#fff;font-weight:700;box-shadow:0 3px 9px -6px rgba(13,148,136,.95)}
+#bchips button[data-b="SOIL"]{background:#FFF8D9;border-color:#F0E09A;color:#7A5B04}
+#bchips button[data-b="SOIL"].on{background:#FFC800;border-color:#E0AE00;color:#3B2A00;font-weight:700;box-shadow:0 3px 9px -6px rgba(224,174,0,.95)}
+#bchips button[data-b="HD"]{background:#E9F1FE;border-color:#C0D4F7;color:#1B47B8}
+#bchips button[data-b="HD"].on{background:linear-gradient(135deg,#3B82F6 0%,#1E40AF 100%);border-color:#1E40AF;color:#fff;font-weight:700;box-shadow:0 3px 9px -6px rgba(37,99,235,.95)}
+#bchips button[data-b="ALT"]{background:#E8EFF6;border-color:#C2D6E6;color:#1A3B78}
+#bchips button[data-b="ALT"].on{background:linear-gradient(135deg,#1E3A8A 0%,#0F766E 100%);border-color:#19306F;color:#fff;font-weight:700;box-shadow:0 3px 9px -6px rgba(30,58,138,.95)}
+#bchips button[data-b="SK"] em,#bchips button[data-b="GS"] em,#bchips button[data-b="SOIL"] em,#bchips button[data-b="HD"] em,#bchips button[data-b="ALT"] em{color:inherit;opacity:.55;margin-left:4px}
+#bchips button.on em{opacity:.7}
+/* 인라인 SVG 심볼(외부 요청 없음) — 흰 원판 위에 얹어 어떤 배경에서도 읽히게 */
+.bic{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:15px;height:15px;
+  background:#fff;border-radius:50%;margin-right:4px;vertical-align:-3px;box-shadow:0 0 0 .5px rgba(0,0,0,.07)}
+.bic svg{width:13px;height:13px;display:block}
+.bmk{display:inline-flex;align-items:center;gap:3px}
+.bmk .bic{width:13px;height:13px;margin-right:1px;vertical-align:0;box-shadow:0 0 0 .5px rgba(0,0,0,.1)}
+.bmk .bic svg{width:11.5px;height:11.5px}
 /* ===== 2026-12-09 · ⑥ 내 주유 할인카드 (직접 입력) ===== */
 .cardbox{margin:8px 0 2px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#FFFCF6}
 .cardbox[hidden]{display:none}
@@ -998,6 +1041,16 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .instbar .ibx:active{background:#F0F7F2}
 .instbar .ibfall{flex:1 1 100%;font-size:10.5px;color:#5C8A72;line-height:1.45;padding:0 3px 2px}
 .instbar .ibfall[hidden]{display:none}
+/* 2026-12-09 · 숨기면 큰 바 대신 그 자리에 작은 미니 칩으로 접힘 */
+.instbar .ibrow{flex:1 1 100%;display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0}
+.instbar .ibrow[hidden]{display:none}
+.instbar .ibmini{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;border:1px solid #CFE4D8;
+  background:#fff;color:#17694E;border-radius:999px;font-family:inherit;font-size:11px;font-weight:800;
+  letter-spacing:-.02em;padding:4px 11px;line-height:1.35;cursor:pointer;box-shadow:0 2px 6px -4px rgba(20,80,55,.7)}
+.instbar .ibmini[hidden]{display:none}
+.instbar .ibmini b{font-size:8.5px;color:#7AA391;font-weight:700;margin-left:1px}
+.instbar .ibmini:active{background:#F0F7F2}
+.instbar.collapsed{display:inline-flex;width:auto;margin:8px 0 0;padding:0;border:0;background:none;box-shadow:none}
 
 /* ===== 2026-12-09 · 카톡 인앱브라우저 → 크롬으로 열기 1줄 배너 ===== */
 .ktbar{width:100%;box-sizing:border-box;margin:9px 0 0;padding:5px 6px;border:1px solid #C9DCEA;border-radius:13px;
@@ -1092,8 +1145,11 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
     </div>
     <!-- 2026-12-09 · 상단 1줄 앱 설치 바 (숨기기/앱모드면 사라짐) -->
     <div class="instbar" id="instBar">
-      <button type="button" class="ibgo" id="hsInstall">📲 홈 화면에 앱으로 추가</button>
-      <button type="button" class="ibx" id="hsHide">숨기기</button>
+      <button type="button" class="ibmini" id="hsMini" hidden aria-label="앱 설치 안내 다시 펼치기">📲 앱 설치 <b>▾</b></button>
+      <div class="ibrow" id="hsRow">
+        <button type="button" class="ibgo" id="hsInstall">📲 홈 화면에 앱으로 추가</button>
+        <button type="button" class="ibx" id="hsHide">숨기기</button>
+      </div>
       <div class="ibfall" id="hsFall" hidden>설치 창이 안 뜨면 <b>⋮ → 홈 화면에 추가</b>를 누르세요. 카톡에서 열었다면 먼저 <b>⋮ → 다른 브라우저로 열기</b>.</div>
     </div>
   </header>
@@ -1319,11 +1375,13 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 
   <!-- ============ 전국(울산·부산) 검색 · 시·구 필터는 [주유소 검색] 탭 안에 ============ -->
 
-  <div class="fchips" id="fchips" role="group" aria-label="조건 필터">
+  <div class="fchips frow" id="fchips" role="group" aria-label="시설·영업 조건 필터">
     <button type="button" data-fl="open" aria-pressed="false">🕒 지금 영업 중<em></em></button>
     <button type="button" data-fl="h24" aria-pressed="false">24시<em></em></button>
     <button type="button" data-fl="self" aria-pressed="false">셀프<em></em></button>
     <button type="button" data-fl="wash" aria-pressed="false">세차장<em></em></button>
+  </div>
+  <div class="fchips frow" id="pchips" role="group" aria-label="결제·지역화폐 필터">
     <button type="button" data-fl="fU" aria-pressed="false">울산페이<em></em></button>
     <button type="button" data-fl="fB" aria-pressed="false">동백전<em></em></button>
     <button type="button" data-fl="none" aria-pressed="false">🚫 지역화폐 미가맹<em></em></button>
@@ -1603,7 +1661,7 @@ const HWRX = /고속도로|고속화도로|도시고속|자동차전용|민자�
 /* 저장 키는 2026-12-08 판에서 새로 시작합니다(v3).
    이전 판이 이 기기에 남긴 집·회사·설정 기록은 읽지 않습니다 → 첫 화면은 항상 깨끗합니다. */
 const LSKEY = 'fuel_ui_v3';
-const HSKEY = 'fuel_hide_homescreen_v3';   /* 홈 화면 추가 안내를 숨겼을 때 */
+const HSKEY = 'fuel_hide_homescreen_v4';   /* 홈 화면 추가 안내를 접어 두었을 때 (v3 이하 무시 · 2026-12-09 초기화) */
 const PLACE_R = 3000, ROUTE_R = 200;
 
 const FAV = (()=>{ try{ const v = JSON.parse(localStorage.getItem('bg_fav_v3')||'[]'); return Array.isArray(v)?v:[]; }catch(e){ return []; } })();
@@ -1755,7 +1813,7 @@ function renderBrandChips(base){
     if(!cnt[g.k]) return;
     const on = sel.indexOf(g.k) >= 0;
     h += '<button type="button" data-b="' + g.k + '" class="' + (on?'on':'') + '" aria-pressed="' + (on?'true':'false') + '">'
-      + g.lb + '<em>' + cnt[g.k] + '</em></button>';
+      + bsvg(g.k) + g.lb + '<em>' + cnt[g.k] + '</em></button>';
   });
   w.innerHTML = h;
   w.querySelectorAll('[data-b]').forEach(b=>{ b.onclick = ()=>toggleBrand(b.dataset.b); });
@@ -2550,6 +2608,15 @@ function reportURL(s){
     + '?usp=pp_url&entry.1999309464=' + encodeURIComponent(reportVal(s));
 }
 /* 정유사 브랜드 컬러 마크 (2026-12-09) — 회색 글씨 대신 브랜드색 배지 */
+/* 정유사 미니 심볼 (2026-12-09) — 외부 요청·폰트 없이 동작하는 13×13 인라인 SVG */
+const BSVG = {
+  SK:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.8 2.6C8.7 3.3 4.8 6 2.6 10.6c2.6-.5 4.8-.2 6.6.9 2.1-3 3.6-6 4.6-8.9z" fill="#F59E0B"/><path d="M13.8 2.6c-2.3 2.4-4.2 5-5.7 7.8 2.4-.6 4.6-.5 6.6.2.5-2.8.2-5.5-.9-8z" fill="#E23B2E"/></svg>',
+  GS:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 8c0-2.9 2.1-5 5-5-.2 2.9-2.4 5-5 5z" fill="#0FB5AE"/><path d="M8 8c2.9 0 5 2.1 5 5-2.9-.2-5-2.4-5-5z" fill="#1D64C8"/><path d="M8 8C5.1 8 3 5.9 3 3c2.9.2 5 2.4 5 5z" fill="#F7941D"/></svg>',
+  SOIL:'<svg viewBox="0 0 16 16" aria-hidden="true"><g stroke="#12A150" stroke-width="1.5" stroke-linecap="round"><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M12.6 3.4l-1.4 1.4M4.8 11.2l-1.4 1.4"/></g><circle cx="8" cy="8" r="2.9" fill="#FFC400"/></svg>',
+  HD:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.6 10.2c2.1-2.9 4.2-2.9 6.4 0s4.3 2.9 6.4 0" fill="none" stroke="#1D4ED8" stroke-width="2" stroke-linecap="round"/><path d="M1.6 5.6c2.1-2.9 4.2-2.9 6.4 0s4.3 2.9 6.4 0" fill="none" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round"/></svg>',
+  ALT:'<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5c2.8 3.3 4.5 5.7 4.5 8a4.5 4.5 0 1 1-9 0c0-2.3 1.7-4.7 4.5-8z" fill="#16357F"/><path d="M8 6.6c1.6 2.1 2.4 3.3 2.4 4.4a2.4 2.4 0 1 1-4.8 0c0-1.1.8-2.3 2.4-4.4z" fill="#22C55E"/></svg>'
+};
+function bsvg(k){ const v = BSVG[k]; return v ? '<i class="bic" aria-hidden="true">' + v + '</i>' : ''; }
 const BRAND_MARK = {
   'SK에너지':['sk','SK'],
   'GS칼텍스':['gs','GS'],
@@ -2561,7 +2628,7 @@ const BRAND_MARK = {
 function brandMark(s){
   const b = (s && s.brand) || '';
   const m = BRAND_MARK[b] || ['etc','기타'];
-  return `<span class="bmk ${m[0]}" title="${esc(b||'기타 정유사')}" aria-label="${esc(b||'기타 정유사')}">${m[1]}</span>`;
+  return `<span class="bmk ${m[0]}" title="${esc(b||'기타 정유사')}" aria-label="${esc(b||'기타 정유사')}">${bsvg(String(m[0]).toUpperCase())}${m[1]}</span>`;
 }
 function cardHTML(row, i){
   const s = row.s, p = s[st.fuel], b = benefitOf(s);
@@ -3647,7 +3714,7 @@ function passFilter(s){
   return true;
 }
 function syncFilterChips(){
-  document.querySelectorAll('#fchips [data-fl]').forEach(b=>{
+  document.querySelectorAll('#fchips [data-fl],#pchips [data-fl]').forEach(b=>{
     const on = !!st[FILTERS[b.dataset.fl]];
     b.classList.toggle('on', on);
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -3668,7 +3735,7 @@ function updateChipCounts(base){
     if(hs === 'open') c.open++;
     if(hs === 'unknown'){ c.open++; unknown++; }
   });
-  document.querySelectorAll('#fchips [data-fl]').forEach(b=>{
+  document.querySelectorAll('#fchips [data-fl],#pchips [data-fl]').forEach(b=>{
     const em = b.querySelector('em');
     if(em) em.textContent = c[b.dataset.fl] ? String(c[b.dataset.fl]) : '';
   });
@@ -4355,7 +4422,7 @@ function init(){
   const pct = $('pinCenter'); if(pct) pct.onclick = ()=>mpCenterPick();
   /* 현 지도에서 검색 (2026-12-09) */
   const hereB = $('hereBtn'); if(hereB) hereB.onclick = ()=>searchHereNow();
-  document.querySelectorAll('#fchips [data-fl]').forEach(b=>{ b.onclick = ()=>toggleFilter(b.dataset.fl); });
+  document.querySelectorAll('#fchips [data-fl],#pchips [data-fl]').forEach(b=>{ b.onclick = ()=>toggleFilter(b.dataset.fl); });
   syncFilterChips();
 
   /* 전체 검색 + 시·구 필터 (2026-12-09) */
@@ -4386,25 +4453,34 @@ function init(){
   if(msvg) wireMapGestures(msvg);
 
   /* 홈 화면 추가 안내 (2026-12-08) — 숨기면 이 기기에서 다시 나오지 않습니다 */
-  const hsBox = $('instBar'), hsBtn = $('hsHide'), hsShow = $('hsShow');
-  const hsSync = ()=>{ if(hsShow) hsShow.hidden = !(hsBox && hsBox.hidden); };
+  const hsBox = $('instBar'), hsBtn = $('hsHide'), hsShow = $('hsShow'), hsMini = $('hsMini'), hsRow = $('hsRow');
+  /* 접힘 = 큰 바 대신 상단에 작은 [📲 앱 설치 ▾] 칩만 남김 (standalone 앱일 때만 통째로 숨김) */
+  const hsSetFolded = (folded)=>{
+    if(hsBox) hsBox.classList.toggle('collapsed', !!folded);
+    if(hsRow) hsRow.hidden = !!folded;
+    if(hsMini) hsMini.hidden = !folded;
+    if(hsShow) hsShow.hidden = !folded;
+  };
   if(hsBox){
     let hsOff = false;
     try{ hsOff = localStorage.getItem(HSKEY) === '1'; }catch(e){}
     const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || !!window.navigator.standalone;
-    hsBox.hidden = !!(hsOff || standalone);
+    hsBox.hidden = !!standalone;
+    hsSetFolded(hsOff && !standalone);
   }
-  hsSync();
   if(hsBtn) hsBtn.onclick = ()=>{
-    if(hsBox) hsBox.hidden = true;
+    hsSetFolded(true);
     try{ localStorage.setItem(HSKEY, '1'); }catch(e){}
-    hsSync();
-    toast('안내를 숨겼어요 · 아래 [안내 다시 보기]로 되살릴 수 있습니다');
+    toast('상단에 📲 앱 설치 칩으로 접어 뒀어요 · 누르면 다시 펼쳐집니다');
+  };
+  if(hsMini) hsMini.onclick = ()=>{
+    hsSetFolded(false);
+    try{ localStorage.removeItem(HSKEY); }catch(e){}
   };
   if(hsShow) hsShow.onclick = ()=>{
-    if(hsBox){ hsBox.hidden = false; try{ hsBox.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+    hsSetFolded(false);
     try{ localStorage.removeItem(HSKEY); }catch(e){}
-    hsSync();
+    if(hsBox){ hsBox.hidden = false; try{ hsBox.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
   };
 
   /* 앱으로 설치하기 — 지원 브라우저는 바로 설치 창, 그 밖에는 ⋮ 안내로 넘깁니다 */
@@ -5332,7 +5408,11 @@ window.addEventListener('beforeinstallprompt', function(e){
 window.addEventListener('appinstalled', function(){
   try{ localStorage.setItem(HSKEY, '1'); }catch(e){}
   const box = document.getElementById('homeSc'); if(box) box.hidden = true;
-  const show = document.getElementById('hsShow'); if(show) show.hidden = false;
+  var ib = document.getElementById('instBar'), row = document.getElementById('hsRow'), mini = document.getElementById('hsMini'), show = document.getElementById('hsShow');
+  if(ib) ib.classList.add('collapsed');
+  if(row) row.hidden = true;
+  if(mini) mini.hidden = false;
+  if(show) show.hidden = false;
 });
 
 /* 홈 화면 앱(PWA) — 캐시 없는 서비스 워커. 실패해도 화면은 그대로 동작합니다. */
