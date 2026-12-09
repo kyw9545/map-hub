@@ -841,6 +841,72 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
   .sharebar{gap:6px}
 }
 </style>
+<style>
+/* ===== 2026-12-09 · ① 내 혜택 설정 1줄 접기/펼치기 ===== */
+.setup.collapsed{padding:0;overflow:hidden}
+.setupbar{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;background:none;border:0;
+  padding:9px 11px;font-family:inherit;color:var(--ink2);cursor:pointer;text-align:left;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.setupbar:hover{background:#FCF8EF}
+.setupbar:active{background:#F7F1E4}
+.setupbar .sbi{flex:0 0 auto;font-size:12px;line-height:1}
+.setupbar .sbk{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.025em}
+.setupbar .sbg{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  font-size:11px;font-weight:700;color:#0F5C3E;background:var(--em-soft);border:1px solid #CFE4D8;border-radius:999px;padding:2px 8px}
+.setupbar .sbg i{font-style:normal;font-size:9px;line-height:1;display:inline-block}
+.setup:not(.collapsed) .setupbar{border-bottom:1px dashed var(--line);border-radius:0}
+.setup:not(.collapsed) .sbg{background:#F5EFE3;border-color:#EDE4D4;color:#7A6B53}
+.setup.collapsed .setupbody{display:none}
+
+/* ===== 2026-12-09 · ② 주유소 슬림 2줄 아코디언 카드 ===== */
+.card.slim{display:block;padding:7px 10px;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.card.slim .s1{display:flex;align-items:center;gap:6px;min-width:0}
+.card.slim .rk{width:22px;height:22px;border-radius:7px;font-size:11.5px;flex:0 0 auto;margin:0}
+.card.slim .snm{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-.015em;line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card.slim .s1 .chip{flex:0 0 auto;font-size:9.5px;padding:1px 5px;line-height:1.35}
+.card.slim .chip.nv{background:var(--blue-soft);color:var(--blue);border-color:#D3E5EE;border-width:1px}
+.card.slim .seff{flex:0 0 auto;font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.03em;line-height:1.15;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.card.slim .seff small{font-size:9.5px;font-weight:400;color:var(--ink3);margin-left:1px;letter-spacing:0}
+.card.slim .s2{display:flex;align-items:center;gap:4px;margin-top:3px;padding-left:27px;
+  font-size:10.5px;color:var(--ink3);line-height:1.5;min-width:0}
+.card.slim .sbr{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink2);font-weight:600}
+.card.slim .sdot{flex:0 0 auto;color:#CFC3AD}
+.card.slim .sdist{flex:0 0 auto;white-space:nowrap;color:var(--ink2)}
+.card.slim .sop{flex:0 0 auto;white-space:nowrap;border-radius:6px;padding:0 5px;font-size:9.5px;font-weight:700;border:1px solid transparent}
+.card.slim .sop.open{background:#E4F3EA;border-color:#B4DCC4;color:#166A3F}
+.card.slim .sop.open i{font-style:normal;font-size:8.5px;color:#5C8A72;margin-left:2px}
+.card.slim .sop.unk{background:#FFFCF4;border:1px dashed #D6B878;color:#8B6B2C}
+.card.slim .sop.off{background:#F3EFE6;border-color:#E5DCCB;color:#8A7E6B}
+.card.slim .s2 .sp{flex:1 1 auto;min-width:2px}
+.card.slim .mini{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+  border-radius:6px;padding:0 5px;font-size:9.5px;font-weight:700;line-height:1.7;border:1px solid;white-space:nowrap;font-family:inherit}
+.card.slim .mini.nv{color:#0B5E2E;background:#E9F5EC;border-color:#C9E6D2}
+.card.slim .mini.kk{color:#4A3610;background:#FBF3D2;border-color:#EEDC9A}
+.card.slim .mini:active{filter:brightness(.96)}
+.card.slim .schev{flex:0 0 auto;width:14px;text-align:center;font-size:9.5px;color:#B0A695;line-height:1}
+.card.slim.open .schev{transform:rotate(180deg)}
+.card.slim .sdet{display:none}
+.card.slim.open .sdet{display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #EFE7D8}
+.sdet .draw{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;color:var(--ink2);white-space:nowrap;
+  background:#F3ECDD;border:1px solid #E7DCC8;border-radius:7px;padding:1px 7px}
+.sdet .draw .dlb{font-size:9.5px;font-weight:700;color:#7A6E5F}
+.sdet .draw b{font-size:13px;color:#1E1A16;font-variant-numeric:tabular-nums}
+.sdet .draw .du{font-size:10px;color:var(--ink2)}
+.sdet .dben{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;border-radius:6px;padding:2px 6px;
+  background:var(--em-soft);color:var(--em);border:1px solid #CFE4D8;vertical-align:middle}
+.sdet .dben.gs{background:var(--blue-soft);color:var(--blue);border-color:#D3E5EE}
+.sdet .daddr{margin-top:5px;font-size:10.5px;color:var(--ink3);line-height:1.5;overflow-wrap:anywhere}
+.card.slim .ctags{margin-top:5px;gap:3px}
+.card.slim .ctags span{font-size:9.5px;padding:1px 5px}
+.card.slim .cacts{margin-top:6px;padding-top:6px;gap:5px}
+.card.slim .cacts button,.card.slim .cacts a.mapl,.card.slim .cacts a.repl{padding:2px 9px;font-size:11px}
+@media (max-width:359px){
+  .card.slim .s2{padding-left:0}
+  .card.slim .sbr{display:none}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -869,7 +935,13 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
   </header>
 
   <!-- ============ 혜택 설정 ============ -->
-  <section class="panel setup" aria-label="혜택 설정">
+  <section class="panel setup collapsed" id="benefitPanel" aria-label="혜택 설정">
+    <button type="button" class="setupbar" id="benefitBar" aria-expanded="false" aria-controls="setupBody">
+      <span class="sbi" aria-hidden="true">⚙️</span>
+      <span class="sbk" id="benefitSummary">울산페이 10% · 동백전 10% · N페이 ON · 휘발유</span>
+      <span class="sbg">설정 <i id="benefitChev" aria-hidden="true">▾</i></span>
+    </button>
+    <div class="setupbody" id="setupBody">
     <div class="head"><b>내 혜택 설정</b><span>켜고 끄면 가격이 바로 바뀝니다</span></div>
 
     <div class="rhead">지역화폐 <span>쓰는 것만 켜 두세요</span></div>
@@ -940,6 +1012,7 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
         <button type="button" data-f="lpg">LPG</button>
       </div>
     </div>
+    </div><!-- /setupBody -->
   </section>
 
   <!-- ============ 현장 적립 미적용 안내 · 제보 (2026-12-09) ============ -->
@@ -2145,40 +2218,92 @@ function cardHTML(row, i){
   const w = walletBadgeFor(s);
   const ml = mapLinks(s);
   const mlTitle = ml.route ? '를 거쳐 도착지까지' : '까지';
-  const dist = row.far
-    ? (row.d != null
-        ? `<span class="dist">직선 ${kmTxt(row.d)}</span>`
-        : `<span class="dist">${esc(s.region||'')}${s.gu?' '+esc(s.gu):''}</span>`)
-    : st.tab === 'place'
-      ? roadChip(row)
-      : `<span class="dist">경로 <b>${kmTxt(row.along)}</b> 지점 · ${Math.round(row.d)}m</span>`;
-  return `<article class="card${i===0?' best':''}" id="c${i}" data-i="${i}">
-    <div class="rk">${i+1}</div>
-    <div class="cm">
-      <h3><span class="nm">${esc(s.name)}</span>${s.self?'<span class="chip self">셀프</span>':''}</h3>
-      <div class="meta">${esc(s.brand)} · ${esc(s.addr||'')}</div>
+  const k = keyOf(s);
+  const open = !!(st._open && st._open.has(k));
+  /* 2줄: 브랜드 · 거리 */
+  const rc = st.tab === 'place' ? roadOf(s) : null;
+  let distTxt;
+  if(row.far) distTxt = row.d != null ? '직선 ' + kmTxt(row.d) : ([esc(s.region||''), esc(s.gu||'')].filter(Boolean).join(' '));
+  else if(st.tab === 'place') distTxt = rc ? '도로 ' + kmTxt(rc.m) : (row.d != null ? '직선 ' + kmTxt(row.d) : '-');
+  else distTxt = '경로 ' + kmTxt(row.along) + '지점';
+  /* 2줄: 영업 상태 */
+  const hs = hourState(s);
+  const op = hs === 'open'
+    ? '<span class="sop open">영업 중' + (s.is24h ? '<i>24시간</i>' : '') + '</span>'
+    : hs === 'unknown' ? '<span class="sop unk">시간 미공개</span>'
+    : '<span class="sop off">영업 종료</span>';
+  /* 1줄: 적용된 핵심 혜택 1개 */
+  let bchip = '';
+  if(b && b.kind === 'gs') bchip = '<span class="chip nv" title="GS칼텍스 네이버페이 −100원/L">N페이 −100</span>';
+  else if(b && b.kind === 'pay') bchip = `<span class="chip ${s.pay==='동백전'?'dong':'pay'}" title="${esc(b.full)}">${esc(s.pay)} ${b.rate}%</span>`;
+  else if(s.pay) bchip = `<span class="chip gr" title="지역화폐 할인 꺼짐 · 공시가로 표시">${esc(s.pay)} 꺼짐</span>`;
+  return `<article class="card slim${i===0?' best':''}${open?' open':''}" id="c${i}" data-i="${i}" data-k="${esc(k)}" aria-expanded="${open?'true':'false'}">
+    <div class="s1">
+      <div class="rk">${i+1}</div>
+      <span class="snm">${esc(s.name)}</span>
+      ${bchip}
+      <span class="seff">${won(Math.round(eff))}<small>원/L</small></span>
+    </div>
+    <div class="s2">
+      <span class="sbr">${esc(s.brand||'')}</span><span class="sdot">·</span>
+      <span class="sdist">${distTxt}</span>
+      <span class="sp"></span>
+      ${op}
+      <a class="mini nv" href="${ml.naverApp}" data-web="${ml.naver}" data-app="nv" title="네이버지도 앱으로 열기 · ${esc(s.name)}${mlTitle}" onclick="event.stopPropagation()">네이버</a>
+      <a class="mini kk" href="${ml.kakaoApp}" data-web="${ml.kakao}" data-app="kk" title="카카오맵 앱으로 열기 · ${esc(s.name)}${mlTitle}" onclick="event.stopPropagation()">카카오</a>
+      <span class="schev" aria-hidden="true">▾</span>
+    </div>
+    <div class="sdet">
+      <div class="drow">
+        <span class="draw"><span class="dlb">공시가</span><b>${won(p)}</b><span class="du">원/L</span></span>
+        ${b?`<span class="dben${b.kind==='gs'?' gs':''}" title="${esc(b.full)}">${esc(b.full)}</span>`:''}
+      </div>
+      ${s.addr?`<div class="daddr">${esc(s.addr)}</div>`:''}
       ${cardTags(s)}
-      <div class="foot">
-        ${s.pay?`<span class="chip ${s.pay==='동백전'?'dong':'pay'}${payOnFor(s)?'':' off'}" title="${payOnFor(s)?'지역화폐 할인 적용':'지역화폐 할인 꺼짐 · 공시가로 표시'}">${esc(gradeChipTxt(s))}${payOnFor(s)?'':' 꺼짐'}</span>`:''}
-        ${dist}
+      <div class="cacts">
+        <button type="button" class="favbtn${isFav(s)?' on':''}" data-fav="${esc(k)}" aria-label="단골 표시">★</button>
+        <a class="repl" href="${esc(reportURL(s))}" target="_blank" rel="noopener" title="${esc(s.name)} 적립이 안 됐나요? 제보하기">⚠️ 제보</a>
+        <button type="button" data-fuelrec="${esc(k)}">⛽ 주유 기록</button>
+        ${w?`<button type="button" data-barcode="${esc(w.brand)}">💳 ${esc(w.brand)} 바코드</button>`:''}
       </div>
     </div>
-    <div class="cp">
-      <div class="eff">${won(Math.round(eff))}<small>원/L</small></div>
-      ${b
-        ? `<div class="raw"><span class="lb">정상</span><b>${won(p)}</b><span class="u">원</span></div>`
-        : `<div class="raw plain">${s.pay?'공시가':'고시'} ${won(p)}</div>`}
-      ${b?`<span class="bb${b.kind==='gs'?' gs':''}" title="${esc(b.full)}">${esc(b.label)}${b.sub?`<small>${esc(b.sub)}</small>`:''}</span>`:''}
-    </div>
-    <div class="cacts">
-      <button type="button" class="favbtn${isFav(s)?' on':''}" data-fav="${esc(keyOf(s))}" aria-label="단골 표시">★</button>
-      <a class="mapl nv" href="${ml.naverApp}" data-web="${ml.naver}" data-app="nv" title="네이버지도 앱으로 열기 · ${esc(s.name)}${mlTitle}">네이버지도</a>
-      <a class="mapl kk" href="${ml.kakaoApp}" data-web="${ml.kakao}" data-app="kk" title="카카오맵 앱으로 열기 · ${esc(s.name)}${mlTitle}">카카오맵</a>
-      <a class="repl" href="${esc(reportURL(s))}" target="_blank" rel="noopener" title="${esc(s.name)} 적립이 안 됐나요? 제보하기">⚠️ 제보</a>
-      <button type="button" data-fuelrec="${esc(keyOf(s))}">⛽ 주유 기록</button>
-      ${w?`<button type="button" data-barcode="${esc(w.brand)}">💳 ${esc(w.brand)} 바코드</button>`:''}
-    </div>
   </article>`;
+}
+/* 1줄 혜택 요약 바 · 카드 접기/펼치기 */
+function benefitSummaryText(){
+  const parts = [
+    st.payOnU ? '울산페이 ' + st.rateU + '%' : '울산페이 OFF',
+    st.payOnB ? '동백전 ' + st.rateB + '%' : '동백전 OFF',
+    st.gsOn ? 'N페이 ON' : 'N페이 OFF',
+    FUELNAME[st.fuel] || '휘발유'
+  ];
+  return parts.join(' · ');
+}
+function isBenefitOpen(){
+  const p = $('benefitPanel');
+  return !!(p && !p.classList.contains('collapsed'));
+}
+function setBenefitOpen(open){
+  const p = $('benefitPanel'), bar = $('benefitBar'), ch = $('benefitChev');
+  if(!p) return;
+  p.classList.toggle('collapsed', !open);
+  if(bar) bar.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if(ch) ch.textContent = open ? '▴' : '▾';
+}
+function updateBenefitBar(){
+  const el = $('benefitSummary');
+  if(el) el.textContent = benefitSummaryText();
+  const bar = $('benefitBar');
+  if(bar) bar.setAttribute('aria-expanded', isBenefitOpen() ? 'true' : 'false');
+}
+function toggleCard(card){
+  if(!card || !card.dataset || !card.dataset.k) return;
+  const k = card.dataset.k;
+  if(!st._open) st._open = new Set();
+  const on = !card.classList.contains('open');
+  card.classList.toggle('open', on);
+  card.setAttribute('aria-expanded', on ? 'true' : 'false');
+  if(on) st._open.add(k); else st._open.delete(k);
 }
 function emptyHTML(msg, sub){
   return `<div class="empty">${msg}${sub?`<br><span style="font-size:12px;color:var(--ink3)">${sub}</span>`:''}</div>`;
@@ -2268,6 +2393,7 @@ function render(){
   drawMap();
   /* 도로 거리·시간은 3km 반경 화면에서만 따로 받습니다(전체검색은 직선거리) */
   if(st.tab === 'place' && !fMode) queueRoad();
+  updateBenefitBar();
 }
 function renderList(){ render(); }
 
@@ -3698,6 +3824,7 @@ function applyBenefitUI(){
   const f = $('formulaTxt');
   f.classList.toggle('off', !st.payOnU && !st.payOnB);
   f.innerHTML = formulaHTML();
+  updateBenefitBar();
 }
 
 function init(){
@@ -3740,6 +3867,8 @@ function init(){
 
   /* 유종 · 혜택 */
   document.querySelectorAll('#fuelSeg [data-f]').forEach(b=>b.onclick=()=>setFuel(b.dataset.f));
+  const bb = $('benefitBar');
+  if(bb) bb.onclick = ()=> setBenefitOpen(!isBenefitOpen());
   applyBenefitUI();
   $('payOnU').onchange = e=>{ st.payOnU = e.target.checked; applyBenefitUI(); savePrefs(); render(); };
   $('payOnB').onchange = e=>{ st.payOnB = e.target.checked; applyBenefitUI(); savePrefs(); render(); };
@@ -3931,6 +4060,13 @@ function init(){
 
   /* 카드 버튼 */
   $('list').addEventListener('click', e=>{
+    /* 카드 안 네이버·카카오 길찾기 — 버블링을 막아 카드가 펼쳐지지 않게 */
+    const mp = e.target.closest ? e.target.closest('a[data-app]') : null;
+    if(mp){
+      e.stopPropagation();
+      if(typeof openMapApp === 'function' && openMapApp(mp)) e.preventDefault();
+      return;
+    }
     const fv = e.target.closest('[data-fav]');
     if(fv){
       const s = S.find(x=>keyOf(x)===fv.dataset.fav);
@@ -3940,7 +4076,10 @@ function init(){
     const fr = e.target.closest('[data-fuelrec]');
     if(fr){ openFuelSheet(fr.dataset.fuelrec); return; }
     const bc = e.target.closest('[data-barcode]');
-    if(bc){ openBarcode(bc.dataset.barcode); }
+    if(bc){ openBarcode(bc.dataset.barcode); return; }
+    /* 카드를 탭하면 상세 펼치기 / 다시 탭하면 접기 */
+    const card = e.target.closest('.card.slim');
+    if(card && !e.target.closest('a,button')) toggleCard(card);
   });
 
   /* 시트 · 모달 */
