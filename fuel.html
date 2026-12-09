@@ -187,12 +187,13 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,#EEDFBB 64%,#
 .seg button.on{background:var(--ink);border-color:var(--ink);color:#FFF8EA;font-weight:700}
 
 /* ---------- 탭 ---------- */
-.tabs{display:flex;gap:8px;margin:0 0 10px}
-.tabs button{flex:1;border:1px solid var(--line2);background:var(--paper);border-radius:15px;padding:9px 8px;
-  cursor:pointer;box-shadow:0 2px 0 rgba(58,44,28,.04);text-align:center;min-width:0}
-.tabs button i{display:block;font-style:normal;font-size:19px;line-height:1.1;margin-bottom:2px}
-.tabs button b{display:block;font-size:14.5px;font-family:var(--serif)}
-.tabs button small{display:block;font-size:11px;color:var(--ink3);margin-top:1px}
+.tabs{display:flex;gap:6px;margin:0 0 12px}
+.tabs button{flex:1 1 0;border:1px solid var(--line2);background:var(--paper);border-radius:14px;padding:8px 4px 9px;
+  cursor:pointer;box-shadow:0 2px 0 rgba(58,44,28,.04);text-align:center;min-width:0;overflow:hidden;
+  transition:background .14s,color .14s,border-color .14s}
+.tabs button i{display:block;font-style:normal;font-size:17px;line-height:1.15;margin-bottom:1px}
+.tabs button b{display:block;font-size:13.5px;font-family:var(--serif);letter-spacing:-.02em;white-space:nowrap}
+.tabs button small{display:block;font-size:10px;color:var(--ink3);margin-top:2px;letter-spacing:-.02em;white-space:nowrap}
 .tabs button.on{background:var(--ink);border-color:var(--ink);color:#FFF8EA}
 .tabs button.on small{color:#D9CDB6}
 .tabs button:active{transform:translateY(1px)}
@@ -759,6 +760,10 @@ footer b{color:var(--ink2);font-weight:700}
 .ctags span.h24{background:#EAF3ED;border-color:#CFE4D8;color:var(--em);font-weight:700}
 .ctags span.wash{background:#E9F2F7;border-color:#C9DDE9;color:#3B6E8E}
 .ctags span.unk{color:#9A8F80;background:#FBF7EE;border-style:dashed}
+/* 지금 영업 중 필터를 켰을 때 — 영업 중(초록) vs 시간 미공개(점선) */
+.ctags span.nowopen{background:#E4F3EA;border-color:#B4DCC4;color:#166A3F;font-weight:700;font-size:9.5px;padding:1px 5px}
+.ctags span.nowopen em{font-style:normal;font-weight:500;font-size:9px;color:#5C8A72;margin-left:3px;letter-spacing:0}
+.ctags span.unknow{background:#FFFCF4;border:1px dashed #D6B878;color:#8B6B2C;font-weight:700;font-size:9.5px;padding:1px 5px;letter-spacing:-.01em}
 
 /* 지도 자료 안내 */.mapsrc{display:flex;align-items:center;gap:5px;margin:-2px 1px 9px;font-size:10.5px;color:var(--ink3);line-height:1.4}
 .mapsrc b{color:var(--ink2);font-weight:700}
@@ -780,12 +785,14 @@ footer b{color:var(--ink2);font-weight:700}
 </style>
 <style>
 /* 2026-12-09 · 시·구 필터 + 주유소명·주소 검색 */
-.geobar{margin:0 0 5px}
+.geobar{margin:0}
 .gsearch{height:44px;border-radius:12px}
 .gsearch input{font-size:14px}
 .gsearch .ic{font-size:14px}
-.gchips{margin:6px 0 0;padding-bottom:2px}
-.gchips button{padding:4px 9px;font-size:11.5px}
+.gchips{margin:10px 0 0;padding-bottom:0}
+.gchips + .gchips{margin-top:7px}
+.gchips[hidden]{display:none}
+.gchips button{padding:5px 10px;font-size:11.5px}
 .payoffnote{margin:2px 1px 7px;font-size:11.5px;color:var(--ink3);line-height:1.5}
 .payoffnote b{color:var(--ink2);font-weight:700}
 .chip.off{opacity:.55;border-style:dashed !important}
@@ -893,10 +900,13 @@ footer b{color:var(--ink2);font-weight:700}
   <!-- ============ 탭 ============ -->
   <nav class="tabs" role="tablist" aria-label="찾는 방식">
     <button type="button" id="tabPlace" class="on" role="tab" aria-selected="true">
-      <i>📍</i><b>장소 기준</b><small>이 근처 3km</small>
+      <i>📍</i><b>장소</b><small>이 근처 3km</small>
     </button>
     <button type="button" id="tabRoute" role="tab" aria-selected="false">
-      <i>🛣️</i><b>경로 기준</b><small>가는 길 200m</small>
+      <i>🛣️</i><b>경로</b><small>가는 길 200m</small>
+    </button>
+    <button type="button" id="tabSearch" role="tab" aria-selected="false">
+      <i>🔍</i><b>주유소 검색</b><small>전체 776곳</small>
     </button>
   </nav>
 
@@ -958,6 +968,20 @@ footer b{color:var(--ink2);font-weight:700}
     <div class="note"><b>경로 기준은 좌표 기준의 200m 이내 주유소 명단으로, 유턴·차선 방향 등은 고려하지 못할 수 있습니다.</b></div>
   </section>
 
+  <!-- ============ 주유소 검색 (전체 776곳) ============ -->
+  <section class="pane" id="paneSearch" role="tabpanel" aria-label="주유소 검색">
+    <div class="geobar" id="geoBar">
+      <div class="searchfield gsearch" id="stField">
+        <span class="ic">🔍</span>
+        <input id="stIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+               aria-label="주유소명·주소 검색" placeholder="주유소명·주소 검색">
+        <button type="button" class="clr" id="stClr" aria-label="검색어 지우기">✕</button>
+      </div>
+      <div class="fchips gchips" id="cityChips" role="group" aria-label="시 선택"></div>
+      <div class="fchips gchips" id="guChips" role="group" aria-label="구·군 선택" hidden></div>
+    </div>
+  </section>
+
   <!-- ============ 결과 ============ -->
   <div class="resbar">
     <div class="sm" id="summary">-</div>
@@ -970,17 +994,7 @@ footer b{color:var(--ink2);font-weight:700}
     </div>
   </div>
 
-  <!-- ============ 전국(울산·부산) 검색 · 시·구 필터 ============ -->
-  <div class="geobar" id="geoBar">
-    <div class="searchfield gsearch" id="stField">
-      <span class="ic">🔍</span>
-      <input id="stIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
-             aria-label="주유소명·주소 검색" placeholder="주유소명·주소 검색">
-      <button type="button" class="clr" id="stClr" aria-label="검색어 지우기">✕</button>
-    </div>
-    <div class="fchips gchips" id="cityChips" role="group" aria-label="시 선택"></div>
-    <div class="fchips gchips" id="guChips" role="group" aria-label="구·군 선택" hidden></div>
-  </div>
+  <!-- ============ 전국(울산·부산) 검색 · 시·구 필터는 [주유소 검색] 탭 안에 ============ -->
 
   <div class="fchips" id="fchips" role="group" aria-label="조건 필터">
     <button type="button" data-fl="open" aria-pressed="false">🕒 지금 영업 중<em></em></button>
@@ -1208,7 +1222,7 @@ const st = {
   rateU:10, rateB:10, payOnU:true, payOnB:true, gsOn:true, hwSkip:false,
   pin:{on:false, lat:null, lng:null, span:12000},
   fOpen:false, f24:false, fSelf:false, fWash:false, mapWant:'leaf',
-  limit:24, _rows:[], _filtered:0
+  limit:10, _rows:[], _filtered:0
 };
 
 function loadPrefs(){
@@ -1275,7 +1289,7 @@ function shortName(n){
    ===================================================================== */
 const CITY_ORDER = ['울산','부산','김해','양산'];
 function buildQIndex(){ S.forEach(s=>{ s._q = qsNorm((s.name||'')+' '+(s.addr||'')+' '+(s.brand||'')); }); }
-function filterOn(){ return !!(st.city !== '전체' || st.gu || qsNorm(st.q)); }
+function filterOn(){ return st.tab === 'search'; }
 function filterWhere(){
   const p = [];
   if(st.city && st.city !== '전체') p.push(st.city);
@@ -1356,14 +1370,14 @@ function renderGeoUI(){
         + esc(g[1]) + '<em>' + n + '</em></button>';
     }).join('');
     gw.querySelectorAll('[data-gu]').forEach(b=>{
-      b.onclick = ()=>{ st.gu = b.dataset.gu || ''; st.limit = 24; mvReset(); render(); };
+      b.onclick = ()=>{ st.gu = b.dataset.gu || ''; st.limit = 10; mvReset(); render(); };
     });
   }
 }
 function setCity(c){
   st.city = c || '전체';
   st.gu = '';
-  st.limit = 24;
+  st.limit = 10;
   mvReset();
   render();
 }
@@ -1375,7 +1389,7 @@ function syncGeoInput(){
 }
 function resetGeo(){
   st.city = '전체'; st.gu = ''; st.q = '';
-  st.limit = 24;
+  st.limit = 10;
   const inp = $('stIn'); if(inp) inp.value = '';
   const f = $('stField'); if(f) f.classList.remove('has');
   if(MP.mode === 'leaf') MP.sig = '';
@@ -2118,9 +2132,9 @@ function renderCards(rows){
   }
   const show = rows.slice(0, st.limit);
   el.innerHTML = show.map((r,i)=>cardHTML(r,i)).join('') +
-    (rows.length > show.length ? `<div class="more"><button type="button" id="moreBtn">${rows.length-show.length}곳 더 보기</button></div>` : '');
+    (rows.length > show.length ? `<div class="more"><button type="button" id="moreBtn">더 보기 (+${rows.length-show.length}곳)</button></div>` : '');
   const mb = $('moreBtn');
-  if(mb) mb.onclick = ()=>{ st.limit += 24; renderCards(st._rows); queueRoad(); };
+  if(mb) mb.onclick = ()=>{ st.limit += 10; renderCards(st._rows); queueRoad(); };
 }
 function renderSummary(rows){
   const fMode = filterOn();
@@ -2948,7 +2962,7 @@ function searchHereNow(){
   const wide = mapWidthM() > 9000;
   st.place = {name:'지도에서 찾은 곳', lat:lat, lng:lng, here:true};
   st.pin.on = false; pinUI(false);
-  st.limit = 24;
+  st.limit = 10;
   /* 전체 검색·구 필터가 켜져 있었으면 끄고 3km 반경 결과로 돌아옵니다 */
   st.city = '전체'; st.gu = ''; st.q = '';
   if(typeof syncGeoInput === 'function') syncGeoInput();
@@ -2967,6 +2981,8 @@ function searchHereNow(){
   render(); savePrefs();
   hereMoving(false);
   hereSync();
+  /* 검색 탭에서 눌렀으면 장소 탭으로 — 반경 3km 결과로 돌아갑니다 */
+  if(st.tab !== 'place'){ st.tab = 'place'; paintTabs('place'); }
   const n = (st._rows || []).length;
   toast(n ? '지도 가운데 · 반경 3km에서 ' + n + '곳을 찾았습니다'
           : '지도 가운데 · 반경 3km에 맞는 주유소가 없습니다');
@@ -3017,22 +3033,24 @@ document.addEventListener('click', e=>{
 
 /* ---------- 조건 필터 (지금 영업 중 · 24시 · 셀프 · 세차장) ---------- */
 const FILTERS = {open:'fOpen', h24:'f24', self:'fSelf', wash:'fWash'};
-function hourIsOpen(s){
-  if(!s) return false;
-  if(s.is24h) return true;
+function hourState(s){
+  if(!s) return 'closed';
+  if(s.is24h) return 'open';
   const m = String(s.hours || '').match(/^(\d{1,2}):(\d{2})~(\d{1,2}):(\d{2})$/);
-  if(!m) return false;
+  if(!m) return 'unknown';          /* 영업시간 미공개 → 닫힌 것으로 단정하지 않습니다 */
   const now = new Date();
   const cur = now.getHours() * 60 + now.getMinutes();
   const a = (+m[1]) * 60 + (+m[2]);
   const b = Math.min(24 * 60, (+m[3]) * 60 + (+m[4]));
-  return b > a ? (cur >= a && cur < b) : (cur >= a || cur < b);
+  return (b > a ? (cur >= a && cur < b) : (cur >= a || cur < b)) ? 'open' : 'closed';
 }
+function hourIsOpen(s){ return hourState(s) === 'open'; }
 function passFilter(s){
   if(st.f24 && !s.is24h) return false;
   if(st.fSelf && !s.self) return false;
   if(st.fWash && !s.wash) return false;
-  if(st.fOpen && !hourIsOpen(s)) return false;
+  /* 영업시간이 명확히 닫힌 곳만 뺍니다 — 미공개는 함께 보여 주고 카드에서 구분합니다 */
+  if(st.fOpen && hourState(s) === 'closed') return false;
   return true;
 }
 function syncFilterChips(){
@@ -3050,26 +3068,27 @@ function updateChipCounts(base){
     if(s.is24h) c.h24++;
     if(s.self) c.self++;
     if(s.wash) c.wash++;
-    if(hourIsOpen(s)) c.open++;
-    if(!s.is24h && !s.hours) unknown++;
+    const hs = hourState(s);
+    if(hs === 'open') c.open++;
+    if(hs === 'unknown'){ c.open++; unknown++; }
   });
   document.querySelectorAll('#fchips [data-fl]').forEach(b=>{
     const em = b.querySelector('em');
     if(em) em.textContent = c[b.dataset.fl] ? String(c[b.dataset.fl]) : '';
   });
-  /* '지금 영업 중'은 영업시간이 확인된 곳만 셉니다 — 빠지는 곳이 몇 곳인지 밝혀 둡니다 */
+  /* '지금 영업 중'은 미공개도 함께 보여 줍니다 — 몇 곳이 미공개인지 밝혀 둡니다 */
   const fn = $('fnote');
   if(fn){
     if(st.fOpen && unknown){
       fn.hidden = false;
-      fn.innerHTML = '영업시간이 공개되지 않은 <b>' + unknown + '곳</b>은 <b>지금 영업 중</b>에서 빠집니다 — 카드에서 전화로 확인하세요.';
+      fn.innerHTML = '영업시간이 공개되지 않은 <b>' + unknown + '곳</b>은 빼지 않고 <b>시간 미공개 · 확인 필요</b>로 함께 표시했습니다 — 전화로 확인하세요.';
     } else fn.hidden = true;
   }
 }
 function toggleFilter(k){
   const f = FILTERS[k]; if(!f) return;
   st[f] = !st[f];
-  st.limit = 24;
+  st.limit = 10;
   syncFilterChips();
   savePrefs();
   render();
@@ -3078,7 +3097,13 @@ function toggleFilter(k){
 /* 카드의 영업시간·시설 배지 */
 function cardTags(s){
   const t = [];
-  t.push(mpHoursChip(s));
+  if(st.fOpen){
+    const hs = hourState(s);
+    if(hs === 'open') t.push('<span class="nowopen">영업 중' + (s.is24h ? '<em>24시간</em>' : (s.hours ? '<em>' + esc(s.hours) + '</em>' : '')) + '</span>');
+    else t.push('<span class="unknow" title="영업시간이 공개되지 않았습니다 · 전화로 확인하세요">시간 미공개 · 확인 필요</span>');
+  } else {
+    t.push(mpHoursChip(s));
+  }
   if(s.self) t.push('<span>셀프</span>');
   if(s.wash) t.push('<span class="wash">세차장</span>');
   if(s.repair) t.push('<span>경정비</span>');
@@ -3115,7 +3140,7 @@ async function computeRoute(){
     st.route = straight(st.fr, st.to);
     toast(navigator.onLine === false ? '오프라인 · 직선거리로 계산했습니다' : '도로 경로를 못 받아 직선거리로 계산했습니다');
   }
-  st.limit = 24;
+  st.limit = 10;
   scanRoute();
   render();
 }
@@ -3139,7 +3164,7 @@ function renderRouteInfo(){
       b.onclick = ()=>{
         st.ri = +b.dataset.ri;
         st.route = st.routes[st.ri];
-        st.limit = 24;
+        st.limit = 10;
         scanRoute(); render();
         toast('경로 '+(st.ri+1)+' 기준으로 다시 계산했습니다');
       };
@@ -3155,7 +3180,7 @@ function setPlace(it){
   placeSearch.setValue(shortName(it.name));
   const sub = it.sub ? `<span>${esc(it.sub)}</span>` : '';
   $('placePicked').innerHTML = sub ? `${sub}<span>· 반경 3km</span>` : '';
-  st.limit = 24;
+  st.limit = 10;
   render(); savePrefs();
 }
 
@@ -3204,7 +3229,7 @@ function pinPick(lat, lng){
   if(placeSearch) placeSearch.clear();
   $('placePicked').innerHTML =
     `<b>지도에서 찍은 곳</b><span>${lat.toFixed(4)}, ${lng.toFixed(4)} · 반경 3km</span>`;
-  st.limit = 24;
+  st.limit = 10;
   render(); savePrefs();
 }
 /* ---------- 📍 내 현재 위치 (GPS) — 2026-12-09 판에서 추가 ----------
@@ -3281,7 +3306,7 @@ function gpsApply(pos){
   st.place = {name:'내 현재 위치', lat:lat, lng:lng, gps:true, acc:acc || null};
   if(placeSearch){ try{ placeSearch.clear(); }catch(e){} }
   gpsPicked();
-  st.limit = 24;
+  st.limit = 10;
   render(); savePrefs();
   const n = (st._rows || []).length;
   const near = gpsNearestKm();
@@ -3504,21 +3529,29 @@ function setPoint(which, it){
   if(which === 'fr') gpsNoteClear('fr');   /* GPS로 잡았던 출발지를 직접 골랐으면 안내를 지웁니다 */
   st[which] = {name:it.name, lat:it.lat, lng:it.lng};
   (which === 'fr' ? frSearch : toSearch).setValue(shortName(it.name));
-  st.limit = 24;
+  st.limit = 10;
   savePrefs();
   renderRouteInfo();
   queueRoute();
 }
+function paintTabs(t){
+  [['place','tabPlace','panePlace'],['route','tabRoute','paneRoute'],['search','tabSearch','paneSearch']].forEach(row=>{
+    const on = (row[0] === t);
+    const tb = $(row[1]); if(tb){ tb.classList.toggle('on', on); tb.setAttribute('aria-selected', on ? 'true':'false'); }
+    const pn = $(row[2]); if(pn) pn.classList.toggle('on', on);
+  });
+}
 function setTab(t){
   if(t !== 'place' && st.pin && st.pin.on){ st.pin.on = false; pinUI(false); }
+  if(st.tab === 'search' && t !== 'search'){
+    /* 검색 탭은 전체 776곳 모드 — 떠날 때 조건을 비워 장소·경로 탭을 원래 화면으로 돌립니다 */
+    st.city = '전체'; st.gu = ''; st.q = '';
+    const si = $('stIn'); if(si) si.value = '';
+    const sf = $('stField'); if(sf) sf.classList.remove('has');
+  }
   if(t !== st.tab) mvReset();
   st.tab = t;
-  $('tabPlace').classList.toggle('on', t==='place');
-  $('tabRoute').classList.toggle('on', t==='route');
-  $('tabPlace').setAttribute('aria-selected', t==='place' ? 'true':'false');
-  $('tabRoute').setAttribute('aria-selected', t==='route' ? 'true':'false');
-  $('panePlace').classList.toggle('on', t==='place');
-  $('paneRoute').classList.toggle('on', t==='route');
+  paintTabs(t);
   if(t === 'route' && !st.route && st.fr && st.to) computeRoute();
   else render();
 }
@@ -3526,7 +3559,7 @@ function setFuel(f){
   if(FUELKEYS.indexOf(f) < 0) return;
   st.fuel = f;
   document.querySelectorAll('#fuelSeg [data-f]').forEach(b=>b.classList.toggle('on', b.dataset.f===f));
-  st.limit = 24;
+  st.limit = 10;
   savePrefs(); render();
 }
 function clampRate(v){
@@ -3644,6 +3677,7 @@ function init(){
   /* 탭 */
   $('tabPlace').onclick = ()=> setTab('place');
   $('tabRoute').onclick = ()=> setTab('route');
+  $('tabSearch').onclick = ()=> setTab('search');
 
   $('favOnly').onclick = ()=>{
     st.favOnly = !st.favOnly;
@@ -3656,7 +3690,7 @@ function init(){
   document.querySelectorAll('#sorts [data-s]').forEach(b=>b.onclick=()=>{
     st.sort = b.dataset.s;
     document.querySelectorAll('#sorts [data-s]').forEach(x=>x.classList.toggle('on', x===b));
-    st.limit = 24;
+    st.limit = 10;
     render();
   });
 
@@ -3671,7 +3705,7 @@ function init(){
   };
   $('hwTog').checked = st.hwSkip;
   $('hwTog').onchange = e=>{
-    st.hwSkip = e.target.checked; st.limit = 24; savePrefs(); render();
+    st.hwSkip = e.target.checked; st.limit = 10; savePrefs(); render();
     toast(st.hwSkip ? '고속도로 구간 주유소를 뺐습니다' : '고속도로변 주유소까지 다시 넣었습니다');
   };
 
@@ -3703,11 +3737,13 @@ function init(){
 
   /* 전체 검색 + 시·구 필터 (2026-12-09) */
   buildQIndex();
+  const tsm = document.querySelector('#tabSearch small');
+  if(tsm) tsm.textContent = '전체 ' + S.length + '곳';
   const stIn = $('stIn');
   if(stIn){
     stIn.placeholder = '주유소명·주소 검색 (전체 ' + S.length + '곳)';
     let qt = 0;
-    const applyQ = ()=>{ st.q = stIn.value; st.limit = 24; mvReset(); render(); };
+    const applyQ = ()=>{ st.q = stIn.value; st.limit = 10; mvReset(); render(); };
     stIn.addEventListener('input', ()=>{
       const f = $('stField'); if(f) f.classList.toggle('has', !!stIn.value);
       clearTimeout(qt);
