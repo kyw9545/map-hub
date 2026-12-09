@@ -457,6 +457,26 @@ footer b{color:var(--ink2);font-weight:700}
   display:inline-flex;align-items:center;gap:5px;box-shadow:0 1px 2px rgba(60,45,25,.06)}
 .pinbtn:hover{background:#FBF6EC}
 .pinbtn.on{background:#FCEBE3;border-color:#E0A98F;color:#A2401F}
+/* 📍 내 현재 위치 (GPS) — 2026-12-09 */
+.pinbtn.gpsbtn{border-color:#C7DCE8;background:linear-gradient(180deg,#F7FBFD,#EAF3F9);color:#2F6285}
+.pinbtn.gpsbtn:hover{background:#E1EFF7}
+.pinbtn.gpsbtn:disabled{cursor:progress;opacity:.85}
+.pinbtn.gpsbtn.busy{background:#E9F2F7;color:#5C7F92;border-color:#D3E5EE}
+.pinbtn.gpsbtn.busy .gspin{display:inline-block;width:9px;height:9px;border-radius:50%;
+  border:2px solid #9CC0D4;border-top-color:#2F6285;animation:gspin .8s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.gpsmsg{margin:8px 2px 0;border:1px solid #E6C9B6;background:#FFF7EF;border-radius:12px;padding:9px 11px;
+  font-size:11.5px;line-height:1.5;color:#8E4326;display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.gpsmsg[hidden]{display:none}
+.gpsmsg .gk{flex:0 0 auto;font-size:13px;line-height:1.25}
+.gpsmsg b{display:block;font-size:12px;font-weight:700;color:#A2401F}
+.gpsmsg span{display:block;color:#7C5A48}
+.gpsmsg.info{border-color:#D3E5EE;background:#F2F9FC;color:#3B6E8E}
+.gpsmsg.info b{color:#2F6285}
+.gpsmsg.info span{color:#5C7F92}
+.gpsmsg.ok{border-color:#CBE0D3;background:#F3FAF5}
+.gpsmsg.ok b{color:#17694E}
+.gpsmsg.ok span{color:#4C7A66}
 .pinhint{font-size:11px;color:var(--ink3);line-height:1.45;flex:1 1 150px;min-width:0}
 .sug .pinmsg{display:block;width:100%;border:0;border-top:1px solid #EAE0CC;background:#FFF6E9;
   padding:11px 12px;font-family:inherit;font-size:13px;font-weight:700;color:#A2401F;
@@ -629,9 +649,11 @@ footer b{color:var(--ink2);font-weight:700}
     </div>
     <div class="qchips" id="placeChips"></div>
     <div class="pinrow">
+      <button type="button" id="gpsBtn" class="pinbtn gpsbtn" aria-label="내 현재 위치 GPS로 잡기"><span id="gpsBtnIc">📍</span> 내 현재 위치 (GPS)</button>
       <button type="button" id="pinBtn" class="pinbtn" aria-pressed="false">📍 지도에서 직접 찍기</button>
       <span class="pinhint">이름이 안 나오는 곳은 지도를 눌러 위치를 찍으세요</span>
     </div>
+    <div class="gpsmsg" id="gpsMsg" role="status" aria-live="polite" hidden></div>
     <div class="picked" id="placePicked"></div>
   </section>
 
@@ -785,6 +807,7 @@ footer b{color:var(--ink2);font-weight:700}
     <b>계산</b> · 울산페이 가맹점은 울산페이 적립률 r₁%, 동백전 가맹점은 앱 등급에 맞춘 적립률(10% 등급 = 설정값, 8% 등급 = 설정값 − 2%p, 동백+ 가맹 = 설정값 + 3%p)로 실효가격 = 고시가 × 100 ÷ (100 + 적립률). GS칼텍스 네이버페이는 고시가 − 100원/L (받는 조건은 위 유의사항 참고). 두 혜택은 더 싼 쪽 하나만 적용합니다.<br>
     <b>경로</b> · OSRM 실제 도로 주행(대체 경로 함께 비교). 주유소가 경로 좌표에서 200m 안에 있는지만 봅니다.<br>
     <b>좌표</b> · 울산은 오피넷 KATECH 좌표, 부산 가맹 주유소는 동백전 등록 좌표, 나머지는 OpenStreetMap 좌표로 일부는 근사값입니다.<br>
+    <b>내 위치</b> · <b>📍 내 현재 위치 (GPS)</b>를 누를 때만 휴대폰 위치를 한 번 받아 기준점으로 쓰고, 그 좌표는 서버로 보내지 않습니다. 실내·지하에서는 정확도가 수백 m까지 벌어져 반경 3km 결과가 어긋날 수 있고, 이때는 <b>📍 지도에서 직접 찍기</b>가 더 정확합니다.<br>
     <b>장소</b> · 내장 장소 <span id="placeN">5,000</span>여 곳(관공서·복지시설·학교·병원·아파트·시장·역·동 등)은 OpenStreetMap 기여자 데이터(ODbL)와 통계청 시군구 경계로 정리했습니다. 검색에 없는 곳은 <b>📍 지도에서 직접 찍기</b>로 기준점을 잡을 수 있습니다.
     <button type="button" class="hslink" id="hsShow" hidden>📱 홈 화면 추가 안내 다시 보기</button>
   </footer>
@@ -1542,7 +1565,10 @@ function renderCards(rows){
     if(st.tab === 'place'){
       if(st.pin && st.pin.on){ el.innerHTML = emptyHTML('지도를 눌러 기준점을 찍으세요.', '찍은 자리를 중심으로 반경 3km 주유소를 바로 계산합니다.'); return; }
       el.innerHTML = st.place
-        ? emptyHTML(`반경 3km 안에 <b>${FUELNAME[st.fuel]}</b>을 파는 주유소가 없습니다.`, '다른 장소를 찾거나 유종을 바꿔 보세요.')
+        ? (st.place.gps
+            ? emptyHTML('지금 위치 반경 3km 안에 <b>' + FUELNAME[st.fuel] + '</b>을 파는 주유소가 없습니다.',
+                '지금 위치가 이 지도(울산·부산) 자료 범위 밖일 수 있습니다. 장소를 직접 골라 보세요.')
+            : emptyHTML(`반경 3km 안에 <b>${FUELNAME[st.fuel]}</b>을 파는 주유소가 없습니다.`, '다른 장소를 찾거나 유종을 바꿔 보세요.'))
         : emptyHTML('위 검색창에 장소를 입력하거나 <b>📍 지도에서 직접 찍기</b>로 위치를 찍어 <b>반경 3km</b> 주유소를 확인하세요.');
     } else {
       el.innerHTML = st.route
@@ -1874,6 +1900,11 @@ function drawMap(){
   /* 중심 · 출발·도착 */
   if(st.tab === 'place' && st.place && !pinOn){
     const x = X(st.place.lng), y = Y(st.place.lat);
+    /* GPS로 잡았으면 정확도만큼 옅은 원을 같이 그립니다(실내·지하에서 얼마나 흔들리는지 보임) */
+    if(st.place.gps && st.place.acc){
+      const ra = Math.max(3, st.place.acc * sc / 110540);
+      parts.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+ra.toFixed(1)+'" fill="rgba(59,110,142,.07)" stroke="#3B6E8E" stroke-opacity=".5" stroke-dasharray="5 4" stroke-width="1.2" vector-effect="non-scaling-stroke"/>');
+    }
     parts.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+MARK.toFixed(1)+'" fill="#C0502C" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>');
     parts.push('<text x="'+x.toFixed(1)+'" y="'+(y-13*U).toFixed(1)+'" text-anchor="middle" font-size="'+FS+'" font-family="Gowun Dodum,sans-serif" fill="#3A2C1C" stroke="#FFFCF6" stroke-width="3.5" paint-order="stroke">'+esc(shortName(st.place.name))+'</text>');
     if(rows.length){
@@ -1988,6 +2019,7 @@ function renderRouteInfo(){
 }
 
 function setPlace(it){
+  gpsNoteClear();
   if(st.pin && st.pin.on){ st.pin.on = false; pinUI(false); }
   mvReset();                       /* 새 장소를 골랐으면 약도는 1배 기본 상태로 */
   st.place = {name:it.name, lat:it.lat, lng:it.lng};
@@ -2038,12 +2070,148 @@ function pinPick(lat, lng){
   st.pin.on = false;
   mvReset();
   pinUI(false);
+  gpsNoteClear();
   if(placeSearch) placeSearch.clear();
   $('placePicked').innerHTML =
     `<b>지도에서 찍은 곳</b><span>${lat.toFixed(4)}, ${lng.toFixed(4)} · 반경 3km</span>`;
   st.limit = 24;
   render(); savePrefs();
 }
+/* ---------- 📍 내 현재 위치 (GPS) — 2026-12-09 판에서 추가 ----------
+   휴대폰의 위치를 한 번 받아 그 자리를 '반경 3km' 기준점으로 삼습니다.
+   실내에서는 위성(GPS)이 안 잡히므로 ① 정밀(6초) → ② 네트워크 기반(10초) 순으로
+   한 번만 자동으로 다시 시도합니다. 권한 거부(1)는 다시 물어도 결과가 같아 바로 안내합니다. */
+const GPS_TRIES = [
+  {enableHighAccuracy:true,  timeout:6000,  maximumAge:30000},
+  {enableHighAccuracy:false, timeout:10000, maximumAge:60000}
+];
+let gpsBusy = false, gpsSeq = 0;
+
+function gpsNote(kind, title, sub){
+  const el = $('gpsMsg'); if(!el) return;
+  if(!title){ el.hidden = true; el.innerHTML = ''; el.className = 'gpsmsg'; return; }
+  el.className = 'gpsmsg' + (kind ? ' ' + kind : '');
+  el.innerHTML = '<span class="gk">' + (kind==='ok' ? '✅' : kind==='info' ? '📡' : '⚠️') + '</span>' +
+                 '<div><b>' + title + '</b>' + (sub ? '<span>' + sub + '</span>' : '') + '</div>';
+  el.hidden = false;
+}
+function gpsNoteClear(){ gpsNote(null); }
+function gpsBtnSet(mode){
+  const btn = $('gpsBtn'), ic = $('gpsBtnIc'); if(!btn) return;
+  gpsBusy = (mode === 'busy');
+  btn.classList.toggle('busy', gpsBusy);
+  btn.disabled = gpsBusy;
+  if(ic) ic.outerHTML = gpsBusy ? '<span id="gpsBtnIc" class="gspin"></span>' : '<span id="gpsBtnIc">📍</span>';
+  btn.setAttribute('aria-busy', gpsBusy ? 'true' : 'false');
+}
+function gpsAccTxt(acc){
+  const a = Math.round(+acc || 0);
+  if(!a) return '';
+  return a >= 1000 ? '±' + (a/1000).toFixed(1) + 'km' : '±' + a + 'm';
+}
+function gpsPicked(){
+  const p = st.place; if(!p || !p.gps) return;
+  const acc = gpsAccTxt(p.acc);
+  $('placePicked').innerHTML = '<b>📍 내 현재 위치</b><span>' +
+    (acc ? '정확도 ' + acc + ' · ' : '') + p.lat.toFixed(4) + ', ' + p.lng.toFixed(4) + ' · 반경 3km</span>';
+}
+/* 지금 자리가 자료(울산·부산) 범위에서 얼마나 떨어졌는지 — 0곳일 때 이유를 알려 주려고 */
+function gpsNearestKm(){
+  if(!st.place || !S.length) return null;
+  let best = Infinity;
+  for(let i=0;i<S.length;i++){
+    const d = hav([st.place.lat, st.place.lng], [S[i].lat, S[i].lng]);
+    if(d < best) best = d;
+  }
+  return isFinite(best) ? best : null;
+}
+function gpsApply(pos){
+  const co = pos && pos.coords;
+  const lat = co ? +co.latitude : NaN, lng = co ? +co.longitude : NaN;
+  const acc = (co && isFinite(co.accuracy)) ? Math.round(co.accuracy) : null;
+  gpsBtnSet('idle');
+  if(!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180){
+    gpsNote('', '위치를 읽지 못했습니다', '잠시 뒤 다시 눌러 주세요. 계속 안 되면 [📍 지도에서 직접 찍기]로 잡아 주세요.');
+    return;
+  }
+  if(st.pin && st.pin.on){ st.pin.on = false; pinUI(false); }
+  if(st.tab !== 'place'){ setTab('place'); } else { mvReset(); }
+  st.place = {name:'내 현재 위치', lat:lat, lng:lng, gps:true, acc:acc || null};
+  if(placeSearch){ try{ placeSearch.clear(); }catch(e){} }
+  gpsPicked();
+  st.limit = 24;
+  render(); savePrefs();
+  const n = (st._rows || []).length;
+  const near = gpsNearestKm();
+  if(n){
+    gpsNote('ok', '내 위치를 잡았습니다 · 반경 3km 주유소 ' + n + '곳',
+      (acc ? '정확도 ' + gpsAccTxt(acc) + ' · ' : '') + '아래 목록은 체감금액 순입니다.');
+  } else if(near != null && near > 20000){
+    gpsNote('', '지금 위치가 이 지도 범위 밖입니다',
+      '가장 가까운 자료 주유소가 ' + (near/1000).toFixed(0) + 'km 떨어져 있습니다. 이 지도는 울산·부산 주유소만 담고 있어요.');
+  } else {
+    gpsNote('info', '반경 3km에 해당 유종 주유소가 없습니다', '유종을 바꾸거나 지도를 조금 넓혀 보세요. 위치 자체는 잡혔습니다.');
+  }
+  if(acc && acc > 1500){
+    setTimeout(()=>{ if(st.place && st.place.gps) gpsNote('info', '정확도가 ' + gpsAccTxt(acc) + '로 넓습니다',
+      '실내·지하에서는 위치가 크게 어긋날 수 있습니다. 창가나 야외에서 다시 눌러 주세요.'); }, 1600);
+  }
+  const card = $('mapCard');
+  if(card){ try{ card.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+  toast(n ? '내 위치를 잡았습니다 · 반경 3km ' + n + '곳' : '내 위치를 기준점으로 잡았습니다');
+}
+function gpsAsk(){
+  if(gpsBusy) return;
+  const geo = (navigator && navigator.geolocation) || null;
+  if(!geo || typeof geo.getCurrentPosition !== 'function'){
+    gpsNote('', '이 기기에서는 위치를 쓸 수 없습니다',
+      '브라우저가 위치 기능을 지원하지 않거나 꺼져 있습니다. [📍 지도에서 직접 찍기]로 대신 잡아 주세요.');
+    return;
+  }
+  if(st.tab !== 'place') setTab('place');
+  const my = ++gpsSeq;
+  let i = 0;
+  gpsBtnSet('busy');
+  gpsNote('info', '내 위치를 찾는 중…', '실내에서는 몇 초 더 걸릴 수 있습니다.');
+  function done(){ if(my === gpsSeq) gpsBtnSet('idle'); }
+  function failed(err){
+    const code = (err && err.code) || 0;
+    /* 권한 거부(1)는 다시 물어도 결과가 같습니다 */
+    if(code !== 1 && i < GPS_TRIES.length - 1){
+      i++;
+      gpsNote('info', '정밀 위치를 못 잡아 한 번 더 시도합니다…',
+        '위성 대신 통신 기지국·와이파이로 위치를 다시 확인하고 있습니다.');
+      setTimeout(()=>{ if(my === gpsSeq) attempt(); }, 150);
+      return;
+    }
+    done();
+    if(code === 1){
+      gpsNote('', '위치 권한이 꺼져 있습니다',
+        '주소창 옆 자물쇠(또는 ⓘ) → 위치 → 허용으로 바꾼 뒤 다시 눌러 주세요. 아이폰은 설정 → 개인정보 보호 → 위치 서비스에서 Safari·Chrome을 켜야 합니다.');
+    } else if(code === 2){
+      gpsNote('', '위치를 잡지 못했습니다',
+        '하늘이 보이는 곳에서 잠시 뒤 다시 눌러 주세요. 계속 안 되면 [📍 지도에서 직접 찍기]로 잡을 수 있습니다.');
+    } else if(code === 3){
+      gpsNote('', '위치 확인이 시간 안에 끝나지 않았습니다',
+        '실내·지하이거나 위치 신호가 약할 수 있습니다. 잠시 뒤 다시 누르거나 [📍 지도에서 직접 찍기]로 잡아 주세요.');
+    } else {
+      gpsNote('', '위치를 가져오지 못했습니다',
+        '잠시 뒤 다시 눌러 주세요. 계속 안 되면 [📍 지도에서 직접 찍기]로 잡을 수 있습니다.');
+    }
+    console.warn('[gps] getCurrentPosition 실패', code, (err && err.message) || '');
+  }
+  function attempt(){
+    try{
+      geo.getCurrentPosition(
+        pos=>{ if(my !== gpsSeq) return; gpsApply(pos); },
+        err=>{ if(my !== gpsSeq) return; failed(err); },
+        GPS_TRIES[i]
+      );
+    }catch(e){ if(my === gpsSeq) failed({code:0, message:String(e && e.message || e)}); }
+  }
+  attempt();
+}
+
 function svgLatLng(clientX, clientY){
   const svg = $('mmsvg'); if(!svg || !VIEW) return null;
   const m = svg.getScreenCTM(); if(!m) return null;
@@ -2248,8 +2416,13 @@ function init(){
   window.frSearch = frSearch = makeSearch({input:'frIn', sug:'frSug', field:'frField', clr:'frClr', onPick:it=>setPoint('fr', it)});
   window.toSearch = toSearch = makeSearch({input:'toIn', sug:'toSug', field:'toField', clr:'toClr', onPick:it=>setPoint('to', it)});
   if(st.place){
-    placeSearch.setValue(shortName(st.place.name));
-    $('placePicked').innerHTML = '';
+    if(st.place.gps){
+      placeSearch.setValue('');          /* GPS로 잡은 기준점은 검색어로 되살리지 않습니다 */
+      gpsPicked();
+    } else {
+      placeSearch.setValue(shortName(st.place.name));
+      $('placePicked').innerHTML = '';
+    }
   }
   if(st.fr) frSearch.setValue(shortName(st.fr.name));
   if(st.to) toSearch.setValue(shortName(st.to.name));
@@ -2321,6 +2494,12 @@ function init(){
     st.hwSkip = e.target.checked; st.limit = 24; savePrefs(); render();
     toast(st.hwSkip ? '고속도로 구간 주유소를 뺐습니다' : '고속도로변 주유소까지 다시 넣었습니다');
   };
+
+  /* 내 현재 위치(GPS) — 2026-12-09 */
+  const gpsBtn = $('gpsBtn');
+  if(gpsBtn) gpsBtn.onclick = gpsAsk;
+  const gpsMsgBox = $('gpsMsg');
+  if(gpsMsgBox) gpsMsgBox.onclick = ()=>gpsNoteClear();
 
   /* 지도에서 직접 찍기 */
   const pinBtn = $('pinBtn');
