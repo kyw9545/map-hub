@@ -1,0 +1,52 @@
+name: 주유소 유가 자동 갱신
+
+on:
+  schedule:
+    - cron: '30 21 * * *'
+    - cron: '30 8 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuel-price-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 받기 (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 오피넷 대기열 통과용 브라우저 준비
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 오피넷 오늘자 유가로 fuel.html 갱신
+        run: python scripts/update_fuel_prices.py --html fuel.html --report /tmp/fuel-report.json
+
+      - name: 바뀐 게 있으면 main 과 gh-pages 에 함께 커밋
+        run: |
+          set -e
+          git config user.name  "fuel-price-bot"
+          git config user.email "kyw9545@users.noreply.github.com"
+          if git diff --quiet -- fuel.html; then
+            echo "오늘은 바뀐 유가가 없습니다"
+            exit 0
+          fi
+          git add fuel.html
+          git commit -m "fuel: 오피넷 $(TZ=Asia/Seoul date +%F) 유가 자동 갱신"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages
