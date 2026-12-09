@@ -235,6 +235,15 @@ def verify(old_st: list[dict], old_pay: int, old_places: int, new_html: str):
     new_pay = sum(1 for s in st if s.get('pay'))
     if old_pay != new_pay:
         problems.append('가맹 수 %d → %d' % (old_pay, new_pay))
+    # 2026-12-09: 영업시간·24시·세차·경정비 필드가 갱신 과정에서 지워지지 않는지 확인합니다.
+    fac_lost = []
+    for a, b in zip(old_st, st):
+        ka = (a.get('hours'), a.get('is24h'), a.get('wash'), a.get('repair'))
+        kb = (b.get('hours'), b.get('is24h'), b.get('wash'), b.get('repair'))
+        if ka != kb and any(v not in (None, '', False) for v in ka):
+            fac_lost.append(a.get('name'))
+    if fac_lost:
+        problems.append('영업시간·시설 필드가 바뀜 %d곳 (예: %s)' % (len(fac_lost), fac_lost[0]))
     if len(data.get('places') or []) != old_places:
         problems.append('내장 장소 수가 바뀜')
     if problems:
