@@ -778,6 +778,18 @@ footer b{color:var(--ink2);font-weight:700}
   color:#0F5C3E;background:#EAF3ED;border-color:#CFE4D8}
 
 </style>
+<style>
+/* 2026-12-09 · 시·구 필터 + 주유소명·주소 검색 */
+.geobar{margin:0 0 5px}
+.gsearch{height:44px;border-radius:12px}
+.gsearch input{font-size:14px}
+.gsearch .ic{font-size:14px}
+.gchips{margin:6px 0 0;padding-bottom:2px}
+.gchips button{padding:4px 9px;font-size:11.5px}
+.payoffnote{margin:2px 1px 7px;font-size:11.5px;color:var(--ink3);line-height:1.5}
+.payoffnote b{color:var(--ink2);font-weight:700}
+.chip.off{opacity:.55;border-style:dashed !important}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -958,6 +970,18 @@ footer b{color:var(--ink2);font-weight:700}
     </div>
   </div>
 
+  <!-- ============ 전국(울산·부산) 검색 · 시·구 필터 ============ -->
+  <div class="geobar" id="geoBar">
+    <div class="searchfield gsearch" id="stField">
+      <span class="ic">🔍</span>
+      <input id="stIn" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"
+             aria-label="주유소명·주소 검색" placeholder="주유소명·주소 검색">
+      <button type="button" class="clr" id="stClr" aria-label="검색어 지우기">✕</button>
+    </div>
+    <div class="fchips gchips" id="cityChips" role="group" aria-label="시 선택"></div>
+    <div class="fchips gchips" id="guChips" role="group" aria-label="구·군 선택" hidden></div>
+  </div>
+
   <div class="fchips" id="fchips" role="group" aria-label="조건 필터">
     <button type="button" data-fl="open" aria-pressed="false">🕒 지금 영업 중<em></em></button>
     <button type="button" data-fl="h24" aria-pressed="false">24시<em></em></button>
@@ -965,6 +989,7 @@ footer b{color:var(--ink2);font-weight:700}
     <button type="button" data-fl="wash" aria-pressed="false">세차장<em></em></button>
   </div>
   <div class="fnote" id="fnote" hidden></div>
+  <div class="payoffnote" id="payOffNote" hidden></div>
 
   <section class="mapcard" id="mapCard" aria-label="주유소 지도">
     <div id="leafmap" role="application" aria-label="실제 지도 (손가락으로 이동·확대)"></div>
@@ -1177,6 +1202,7 @@ function toggleFav(s){
 }
 const st = {
   fuel:'gasoline', tab:'place', sort:'eff', favOnly:false,
+  city:'전체', gu:'', q:'',
   place:null, fr:null, to:null,
   routes:[], ri:0, route:null,
   rateU:10, rateB:10, payOnU:true, payOnB:true, gsOn:true, hwSkip:false,
@@ -1240,6 +1266,132 @@ function keyOf(s){ return s.id || (s.name+'@'+s.addr); }
 function roadShort(n){ return String(n||'').replace(/고속도로지선/g,'고속지선').replace(/고속도로/g,'고속').replace(/자동차전용도로/g,'자동차전용').replace(/도시고속화도로/g,'도시고속'); }
 function shortName(n){
   return String(n||'').replace(/\s*\([^)]*\)\s*$/,'').trim() || String(n||'');
+}
+
+/* =====================================================================
+   ②-b 전체 검색 · 시·구 필터 (2026-12-09)
+   · 검색어나 시·구를 고르면 3km 반경을 풀고 전체 776곳에서 찾습니다.
+   · 셋 다 비우면 곧바로 원래 3km 반경 화면으로 돌아갑니다.
+   ===================================================================== */
+const CITY_ORDER = ['울산','부산','김해','양산'];
+function buildQIndex(){ S.forEach(s=>{ s._q = qsNorm((s.name||'')+' '+(s.addr||'')+' '+(s.brand||'')); }); }
+function filterOn(){ return !!(st.city !== '전체' || st.gu || qsNorm(st.q)); }
+function filterWhere(){
+  const p = [];
+  if(st.city && st.city !== '전체') p.push(st.city);
+  if(st.gu) p.push(st.gu);
+  if(qsNorm(st.q)) p.push('“' + String(st.q).trim() + '”');
+  return p.join(' ');
+}
+function filterRows(){
+  const nq = qsNorm(st.q), out = [], c = st.place ? [st.place.lat, st.place.lng] : null;
+  for(let i=0;i<S.length;i++){
+    const s = S[i];
+    if(!s[st.fuel]) continue;
+    if(st.city !== '전체' && s.region !== st.city) continue;
+    if(st.gu && s.gu !== st.gu) continue;
+    if(nq && String(s._q||'').indexOf(nq) < 0) continue;
+    out.push({s:s, d: c ? hav(c, [s.lat,s.lng]) : null, along:0, far:true});
+  }
+  return out;
+}
+function rowsBB(rows){
+  let la0=90, la1=-90, ln0=180, ln1=-180, n=0;
+  (rows||[]).forEach(r=>{
+    const s = r && r.s; if(!s || !isFinite(s.lat) || !isFinite(s.lng)) return;
+    n++;
+    if(s.lat<la0)la0=s.lat; if(s.lat>la1)la1=s.lat;
+    if(s.lng<ln0)ln0=s.lng; if(s.lng>ln1)ln1=s.lng;
+  });
+  if(!n) return null;
+  const padLat = Math.max(0.004, (la1-la0)*0.09), padLng = Math.max(0.004, (ln1-ln0)*0.09);
+  return {lat0:la0-padLat, lat1:la1+padLat, lng0:ln0-padLng, lng1:ln1+padLng};
+}
+function cityList(){
+  const seen = {};
+  S.forEach(s=>{ if(s.region) seen[s.region] = 1; });
+  const arr = CITY_ORDER.filter(c=>seen[c]);
+  Object.keys(seen).forEach(c=>{ if(arr.indexOf(c) < 0) arr.push(c); });
+  return arr;
+}
+function geoCounts(){
+  const nq = qsNorm(st.q), cityN = {}, guN = {};
+  for(let i=0;i<S.length;i++){
+    const s = S[i];
+    if(!s[st.fuel]) continue;
+    if(nq && String(s._q||'').indexOf(nq) < 0) continue;
+    cityN[s.region] = (cityN[s.region]||0) + 1;
+    if(st.city !== '전체' && s.region === st.city){
+      const g = s.gu || '기타';
+      guN[g] = (guN[g]||0) + 1;
+    }
+  }
+  return {cityN:cityN, guN:guN};
+}
+function renderGeoUI(){
+  const cnt = geoCounts();
+  let total = 0;
+  Object.keys(cnt.cityN).forEach(k=>{ total += cnt.cityN[k]; });
+  const cw = $('cityChips');
+  if(cw){
+    const list = [['전체', total]].concat(cityList().map(c=>[c, cnt.cityN[c]||0]));
+    cw.innerHTML = list.map(c=>{
+      const on = st.city === c[0];
+      return '<button type="button" data-city="' + esc(c[0]) + '" class="' + (on?'on':'') + '" aria-pressed="' + (on?'true':'false') + '">'
+        + esc(c[0]) + '<em>' + c[1] + '</em></button>';
+    }).join('');
+    cw.querySelectorAll('[data-city]').forEach(b=>{ b.onclick = ()=>setCity(b.dataset.city); });
+  }
+  const gw = $('guChips');
+  if(gw){
+    const show = st.city !== '전체';
+    gw.hidden = !show;
+    if(!show){ gw.innerHTML = ''; if(st.gu) st.gu = ''; return; }
+    const gus = Object.keys(cnt.guN).sort((a,b)=> (cnt.guN[b]-cnt.guN[a]) || a.localeCompare(b, 'ko'));
+    const list = [['', '전체']].concat(gus.map(g=>[g, g]));
+    gw.innerHTML = list.map(g=>{
+      const on = (st.gu||'') === g[0];
+      const n = g[0] ? (cnt.guN[g[0]]||0) : (cnt.cityN[st.city]||0);
+      return '<button type="button" data-gu="' + esc(g[0]) + '" class="' + (on?'on':'') + '" aria-pressed="' + (on?'true':'false') + '">'
+        + esc(g[1]) + '<em>' + n + '</em></button>';
+    }).join('');
+    gw.querySelectorAll('[data-gu]').forEach(b=>{
+      b.onclick = ()=>{ st.gu = b.dataset.gu || ''; st.limit = 24; mvReset(); render(); };
+    });
+  }
+}
+function setCity(c){
+  st.city = c || '전체';
+  st.gu = '';
+  st.limit = 24;
+  mvReset();
+  render();
+}
+function syncGeoInput(){
+  const inp = $('stIn'), f = $('stField');
+  if(inp) inp.value = st.q || '';
+  if(f) f.classList.toggle('has', !!st.q);
+  renderGeoUI();
+}
+function resetGeo(){
+  st.city = '전체'; st.gu = ''; st.q = '';
+  st.limit = 24;
+  const inp = $('stIn'); if(inp) inp.value = '';
+  const f = $('stField'); if(f) f.classList.remove('has');
+  if(MP.mode === 'leaf') MP.sig = '';
+  mvReset();
+  render();
+}
+function updatePayOffNote(rows){
+  const el = $('payOffNote'); if(!el) return;
+  if(st.payOnU && st.payOnB){ el.hidden = true; el.innerHTML = ''; return; }
+  const payN = (rows||[]).filter(r=>r.s && r.s.pay).length;
+  const off = [];
+  if(!st.payOnU) off.push('<b>울산페이</b> 할인 꺼짐');
+  if(!st.payOnB) off.push('<b>동백전</b> 할인 꺼짐');
+  el.innerHTML = off.join(' · ') + ' → 이 목록의 가맹 <b>' + payN + '곳</b>도 빠지지 않고 <b>공시가</b>로 함께 비교합니다.'
+    + (st.gsOn ? '' : ' (네이버페이 할인도 꺼짐)');
+  el.hidden = false;
 }
 
 /* ---------- 혜택 → 체감가 (울산페이·동백전 적립률을 따로 적용) ----------
@@ -1762,7 +1914,8 @@ function routeRows(){
   return out;
 }
 function sortRows(rows){
-  const byDist = st.tab === 'route' ? (r=>r.along) : (r=>r.d);
+  const byDist = (st.tab === 'route' && !filterOn()) ? (r=>r.along)
+               : (r=> (r.d == null ? 1e12 : r.d));
   if(st.sort === 'dist') rows.sort((a,b)=> (byDist(a)-byDist(b)) || (effPrice(a.s)-effPrice(b.s)) || (a.d-b.d));
   else rows.sort((a,b)=> ((effPrice(a.s)-effPrice(b.s)) || (byDist(a)-byDist(b)) || (a.d-b.d)));
   return rows;
@@ -1892,9 +2045,13 @@ function cardHTML(row, i){
   const w = walletBadgeFor(s);
   const ml = mapLinks(s);
   const mlTitle = ml.route ? '를 거쳐 도착지까지' : '까지';
-  const dist = st.tab === 'place'
-    ? roadChip(row)
-    : `<span class="dist">경로 <b>${kmTxt(row.along)}</b> 지점 · ${Math.round(row.d)}m</span>`;
+  const dist = row.far
+    ? (row.d != null
+        ? `<span class="dist">직선 ${kmTxt(row.d)}</span>`
+        : `<span class="dist">${esc(s.region||'')}${s.gu?' '+esc(s.gu):''}</span>`)
+    : st.tab === 'place'
+      ? roadChip(row)
+      : `<span class="dist">경로 <b>${kmTxt(row.along)}</b> 지점 · ${Math.round(row.d)}m</span>`;
   return `<article class="card${i===0?' best':''}" id="c${i}" data-i="${i}">
     <div class="rk">${i+1}</div>
     <div class="cm">
@@ -1902,7 +2059,7 @@ function cardHTML(row, i){
       <div class="meta">${esc(s.brand)} · ${esc(s.addr||'')}</div>
       ${cardTags(s)}
       <div class="foot">
-        ${s.pay?`<span class="chip ${s.pay==='동백전'?'dong':'pay'}">${esc(gradeChipTxt(s))}</span>`:''}
+        ${s.pay?`<span class="chip ${s.pay==='동백전'?'dong':'pay'}${payOnFor(s)?'':' off'}" title="${payOnFor(s)?'지역화폐 할인 적용':'지역화폐 할인 꺼짐 · 공시가로 표시'}">${esc(gradeChipTxt(s))}${payOnFor(s)?'':' 꺼짐'}</span>`:''}
         ${dist}
       </div>
     </div>
@@ -1910,7 +2067,7 @@ function cardHTML(row, i){
       <div class="eff">${won(Math.round(eff))}<small>원/L</small></div>
       ${b
         ? `<div class="raw"><span class="lb">정상</span><b>${won(p)}</b><span class="u">원</span></div>`
-        : `<div class="raw plain">고시 ${won(p)}</div>`}
+        : `<div class="raw plain">${s.pay?'공시가':'고시'} ${won(p)}</div>`}
       ${b?`<span class="bb${b.kind==='gs'?' gs':''}" title="${esc(b.full)}">${esc(b.label)}${b.sub?`<small>${esc(b.sub)}</small>`:''}</span>`:''}
     </div>
     <div class="cacts">
@@ -1930,6 +2087,11 @@ function renderCards(rows){
   if(!rows.length && st._filtered){
     el.innerHTML = emptyHTML('지금 건 조건에 맞는 주유소가 <b>없습니다</b>.',
       '위 조건 칩을 다시 눌러 끄면 ' + st._filtered + '곳이 살아납니다.');
+    return;
+  }
+  if(!rows.length && filterOn() && !st.favOnly){
+    el.innerHTML = emptyHTML('검색·구 조건에 맞는 주유소가 <b>없습니다</b>.',
+      '시·구 칩을 [전체]로 두거나 검색어를 지우면 3km 반경 결과로 돌아갑니다.');
     return;
   }
   if(!rows.length){
@@ -1961,21 +2123,35 @@ function renderCards(rows){
   if(mb) mb.onclick = ()=>{ st.limit += 24; renderCards(st._rows); queueRoad(); };
 }
 function renderSummary(rows){
+  const fMode = filterOn();
   const where = st.tab === 'place' ? '반경 3km' : '경로 200m';
-  if(st.tab === 'place' && !st.place){ $('summary').innerHTML = '장소를 먼저 골라 주세요'; return; }
-  if(st.tab === 'route' && (!st.fr || !st.to)){ $('summary').innerHTML = '출발·도착지를 먼저 정해 주세요'; return; }
-  if(!rows.length){ $('summary').innerHTML = `<b>0곳</b> · ${where} 안`; return; }
+  if(!fMode){
+    if(st.tab === 'place' && !st.place){ $('summary').innerHTML = '장소를 먼저 골라 주세요'; return; }
+    if(st.tab === 'route' && (!st.fr || !st.to)){ $('summary').innerHTML = '출발·도착지를 먼저 정해 주세요'; return; }
+  }
+  if(!rows.length){
+    $('summary').innerHTML = fMode
+      ? `<b>0곳</b> · ${esc(filterWhere()||'전체')}`
+      : `<b>0곳</b> · ${where} 안`;
+    return;
+  }
   const c = rows[0];
   const eff = Math.round(effPrice(c.s));
   const payN = rows.filter(r=>r.s.pay).length;
   const payActive = st.payOnU || st.payOnB;
   const noPay = !payActive ? ' · 지역화폐 할인 꺼짐' : (payN === 0 ? ' · 지역화폐 가맹 없음' : '');
   const fcut = st._filtered ? `<span style="color:var(--pin)"> · 조건 ${st._filtered}곳 제외</span>` : '';
-  $('summary').innerHTML = `<b>${rows.length}곳</b> · ${where} 안${fcut}<br>`+
-    `<span style="font-size:11.5px;color:var(--ink3)">가장 싼 곳 ${esc(c.s.name)} · ${won(eff)}원/L${noPay}</span>`;
+  const head = fMode ? `<b>${rows.length}곳</b> · ${esc(filterWhere()||'전체')}${fcut}`
+                     : `<b>${rows.length}곳</b> · ${where} 안${fcut}`;
+  const sub = fMode
+    ? `3km 제한 없이 전체 ${S.length}곳에서 · 가장 싼 곳 ${esc(c.s.name)} · ${won(eff)}원/L${noPay}`
+    : `가장 싼 곳 ${esc(c.s.name)} · ${won(eff)}원/L${noPay}`;
+  $('summary').innerHTML = head + '<br><span style="font-size:11.5px;color:var(--ink3)">' + sub + '</span>';
 }
 function render(){
-  let rows = st.tab === 'place' ? placeRows() : routeRows();
+  const fMode = filterOn();
+  let rows = fMode ? filterRows()
+           : (st.tab === 'place' ? placeRows() : routeRows());
   if(st.favOnly) rows = rows.filter(r=>isFav(r.s));
   rows = sortRows(rows);
   updateChipCounts(rows);
@@ -1986,8 +2162,11 @@ function render(){
   renderSummary(rows);
   renderCards(rows);
   renderRouteInfo();
+  updatePayOffNote(rows);
+  renderGeoUI();
   drawMap();
-  if(st.tab === 'place') queueRoad();   /* 도로 거리·시간은 따로 받아 카드에 덧입힙니다 */
+  /* 도로 거리·시간은 3km 반경 화면에서만 따로 받습니다(전체검색은 직선거리) */
+  if(st.tab === 'place' && !fMode) queueRoad();
 }
 function renderList(){ render(); }
 
@@ -2118,13 +2297,16 @@ function drawMap(){
   const U = MAPW / Math.max(240, rect.width || 390);   /* 화면 1px에 해당하는 viewBox 단위 */
   let bb = null, allMode = false;
   const pinOn = !!(st.pin && st.pin.on);
+  const fMode = filterOn();
   if(pinOn) bb = viewAround(st.pin.lat, st.pin.lng, st.pin.span);
+  else if(fMode) bb = rowsBB(st._rows) || allView();     /* 검색·구 필터 결과에 맞춰 화면 이동 */
   else if(st.tab === 'place' && st.place) bb = placeView(st.place);
   else if(st.tab === 'route'){
     if(st.route && st.route.path && st.route.path.length>1) bb = routeView(st.route.path);
     else if(st.fr && st.to) bb = routeView([[st.fr.lat,st.fr.lng],[st.to.lat,st.to.lng]]);   /* 경로 계산 중 */
   }
   if(!bb){ bb = allView(); allMode = true; }   /* 아직 장소·경로가 없으면 전체 주유소 */
+  if(fMode && !pinOn) allMode = false;
   if(pinOn) allMode = false;
   bb = fitAspect(bb);
   /* --- 줌·이동 반영 (2026-12-08): 보는 범위를 좁히고 그만큼 중심을 옴깁니다 --- */
@@ -2195,7 +2377,8 @@ function drawMap(){
 
   /* 주유소 점 */
   const rows = st._rows.slice(0, Math.max(st.limit, 40));
-  const dotRows = (allMode || pinOn) ? fuelStations() : rows;
+  const dotRows = (allMode || pinOn) ? fuelStations()
+                : (fMode ? st._rows.slice(0, 700) : rows);
   const dots = [];
   dotRows.forEach((row,i)=>{
     const s = row.s;
@@ -2205,7 +2388,7 @@ function drawMap(){
       dots.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+BEST.toFixed(1)+'" fill="#17694E" stroke="#fff" stroke-width="2.5" vector-effect="non-scaling-stroke"/>');
     } else {
       const sparse = allMode || pinOn;
-      const rr = allMode ? DOT*0.45 : (pinOn ? DOT*0.7 : DOT);
+      const rr = allMode ? DOT*0.45 : (pinOn ? DOT*0.7 : (fMode ? DOT*0.62 : DOT));
       dots.push('<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="'+(s.pay?'#1F8A67':'#B3A794')+'" stroke="#fff" stroke-width="'+(sparse?'0.9':'1.8')+'" vector-effect="non-scaling-stroke" opacity="'+(allMode?'.85':'.95')+'"/>');
     }
   });
@@ -2322,6 +2505,8 @@ function drawMap(){
   window.__VIEW__ = VIEW;
   let cap = pinOn
     ? `지도에서 찍는 중 · ${kmTxt(st.pin.span/z)} 보기`
+    : fMode
+    ? `전체 검색 · ${filterWhere()||'전체'} · ${(st._rows||[]).length}곳`
     : allMode
     ? `울산·부산 전체 · ${dotRows.length}곳`
     : (st.tab === 'place'
@@ -2503,7 +2688,7 @@ function mpPopup(s){
   const ml = mapLinks(s);
   const tel = s.phone ? String(s.phone).replace(/[^0-9+]/g, '') : '';
   const dist = (st.tab === 'place' && st.place)
-    ? '반경 3km · 직선 ' + kmTxt(hav([st.place.lat, st.place.lng], [s.lat, s.lng]))
+    ? (filterOn() ? '전체 검색 · 직선 ' : '반경 3km · 직선 ') + kmTxt(hav([st.place.lat, st.place.lng], [s.lat, s.lng]))
     : '';
   return '<div class="lpop">'
     + '<div class="lpn">' + esc(s.name) + '</div>'
@@ -2530,8 +2715,11 @@ function mpRender(refit){
 }
 function mpRenderBody(refit){
   const m = MP.map;
+  const fMode = filterOn();
+  const fkey = st.city + '|' + st.gu + '|' + qsNorm(st.q);
+  if(MP.fkey !== fkey){ MP.fkey = fkey; MP.keepView = false; MP.sig = ''; }
   const sig = [
-    st.tab, st.fuel,
+    st.tab, st.fuel, fkey,
     st.place ? st.place.lat.toFixed(4) + ',' + st.place.lng.toFixed(4) : '',
     (st.pin && st.pin.on) ? 'pin:' + st.pin.lat.toFixed(4) + ',' + st.pin.lng.toFixed(4) + ':' + Math.round(st.pin.span || 0) : '',
     (st.fr && st.to) ? st.fr.lat.toFixed(3) + ',' + st.fr.lng.toFixed(3) + '>' + st.to.lat.toFixed(3) + ',' + st.to.lng.toFixed(3) : '',
@@ -2539,7 +2727,7 @@ function mpRenderBody(refit){
   ].join('|');
   if(!MP.keepView && (refit || sig !== MP.sig)){
     MP.sig = sig;
-    const bb = mapBB();
+    const bb = (fMode && !(st.pin && st.pin.on)) ? (rowsBB(st._rows) || mapBB()) : mapBB();
     /* '현 지도에서 검색'의 기준이 되는 중심을 먼저 기억합니다(맵 이동 이벤트보다 먼저) */
     MP.home = {lat:(bb.lat0+bb.lat1)/2, lng:(bb.lng0+bb.lng1)/2};
     try{ m.fitBounds([[bb.lat0, bb.lng0], [bb.lat1, bb.lng1]], {animate:false, padding:[8, 8]}); }catch(e){}
@@ -2553,7 +2741,7 @@ function mpRenderBody(refit){
   MP.circ = null;
 
   const pinOn = !!(st.pin && st.pin.on);
-  const allMode = !pinOn && !(st.tab === 'place' && st.place) && !(st.tab === 'route' && st.fr && st.to);
+  const allMode = !fMode && !pinOn && !(st.tab === 'place' && st.place) && !(st.tab === 'route' && st.fr && st.to);
 
   /* 경로선 — 실제 도로(OSRM) 좌표를 그대로 잇습니다 */
   if(st.tab === 'route' && st.route && st.route.path && st.route.path.length > 1){
@@ -2580,7 +2768,7 @@ function mpRenderBody(refit){
 
   /* 주유소 — 가격표 핀(상위) 또는 점(전체) */
   const rows = (st._rows || []).slice(0, Math.max(st.limit, 40));
-  if(allMode || pinOn || !rows.length){
+  if(!fMode && (allMode || pinOn || !rows.length)){
     fuelStations().forEach(row=>{
       const s = row.s;
       L.circleMarker([s.lat, s.lng], {radius:4, color:'#fff', weight:1,
@@ -2616,6 +2804,16 @@ function mpRenderBody(refit){
       mk.addTo(MP.layer).bindPopup(()=>mpPopup(s), POPUP_OPT);
     });
   }
+  /* 전체검색: 가격표를 달지 못한 나머지 결과도 작은 점으로 (최대 500곳) */
+  if(fMode && rows.length){
+    (st._rows || []).slice(rows.length, 500).forEach(row=>{
+      const s = row.s;
+      L.circleMarker([s.lat, s.lng], {radius:3.5, color:'#fff', weight:1,
+        fillColor: (s.pay ? '#1F8A67' : '#B3A794'), fillOpacity:.9})
+        .addTo(MP.layer)
+        .bindPopup(()=>mpPopup(s), POPUP_OPT);
+    });
+  }
   mpCrossCircle();
   /* 확대·재그리기로 말풍선이 닫혔으면 같은 주유소를 다시 열어 줍니다 */
   if(keepKey){
@@ -2626,6 +2824,7 @@ function mpRenderBody(refit){
   const cap = $('mapCap');
   if(cap){
     let t = pinOn ? '실제 지도 · 찍는 중'
+      : fMode ? '전체 검색 · ' + (filterWhere()||'전체') + ' · ' + (st._rows||[]).length + '곳'
       : allMode ? '울산·부산 전체 · ' + fuelStations().length + '곳'
       : (st.tab === 'place'
           ? (st.place.here ? '실제 지도 · 지도에서 찾은 곳 · 반경 3km'
@@ -2750,6 +2949,9 @@ function searchHereNow(){
   st.place = {name:'지도에서 찾은 곳', lat:lat, lng:lng, here:true};
   st.pin.on = false; pinUI(false);
   st.limit = 24;
+  /* 전체 검색·구 필터가 켜져 있었으면 끄고 3km 반경 결과로 돌아옵니다 */
+  st.city = '전체'; st.gu = ''; st.q = '';
+  if(typeof syncGeoInput === 'function') syncGeoInput();
   gpsNoteClear();
   if(placeSearch){ placeSearch.clear(); placeSearch.close(); }
   herePicked();
@@ -3498,6 +3700,29 @@ function init(){
   const hereB = $('hereBtn'); if(hereB) hereB.onclick = ()=>searchHereNow();
   document.querySelectorAll('#fchips [data-fl]').forEach(b=>{ b.onclick = ()=>toggleFilter(b.dataset.fl); });
   syncFilterChips();
+
+  /* 전체 검색 + 시·구 필터 (2026-12-09) */
+  buildQIndex();
+  const stIn = $('stIn');
+  if(stIn){
+    stIn.placeholder = '주유소명·주소 검색 (전체 ' + S.length + '곳)';
+    let qt = 0;
+    const applyQ = ()=>{ st.q = stIn.value; st.limit = 24; mvReset(); render(); };
+    stIn.addEventListener('input', ()=>{
+      const f = $('stField'); if(f) f.classList.toggle('has', !!stIn.value);
+      clearTimeout(qt);
+      qt = setTimeout(applyQ, 200);
+    });
+    stIn.addEventListener('keydown', e=>{ if(e.key === 'Enter'){ clearTimeout(qt); applyQ(); stIn.blur(); } });
+    stIn.addEventListener('search', ()=>{ clearTimeout(qt); applyQ(); });
+    const stClr = $('stClr');
+    if(stClr) stClr.onclick = ()=>{
+      stIn.value = '';
+      const f = $('stField'); if(f) f.classList.remove('has');
+      clearTimeout(qt); applyQ(); stIn.focus();
+    };
+  }
+  renderGeoUI();
   const msvg = $('mmsvg');
   if(msvg) wireMapGestures(msvg);
 
@@ -3650,7 +3875,9 @@ window.__T__ = {
   matchRank:matchRank, inRegion:inRegion, buildIndex:()=>{ QIX = buildIndex(); return QIX; },
   mvReset:mvReset, mvZ:mvZ, mvZoomStep:mvZoomStep, mvZoomAt:mvZoomAt, MV:MV,
   searchHereNow:searchHereNow, hereSync:hereSync, mapMovedM:mapMovedM, mapCenterLL:mapCenterLL,
-  REGION:REGION, SUG_MAX:SUG_MAX, SUG_PAGE:SUG_PAGE
+  REGION:REGION, SUG_MAX:SUG_MAX, SUG_PAGE:SUG_PAGE,
+  filterOn:filterOn, filterRows:filterRows, setCity:setCity, renderGeoUI:renderGeoUI,
+  rowsBB:rowsBB, filterWhere:filterWhere, resetGeo:resetGeo
 };
 
 
