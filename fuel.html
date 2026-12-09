@@ -849,7 +849,8 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .setupbar:hover{background:#FCF8EF}
 .setupbar:active{background:#F7F1E4}
 .setupbar .sbi{flex:0 0 auto;font-size:12px;line-height:1}
-.setupbar .sbk{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+.setupbar .sbk{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.35;
   font-size:11.5px;font-weight:700;color:var(--ink);letter-spacing:-.025em}
 .setupbar .sbg{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
   font-size:11px;font-weight:700;color:#0F5C3E;background:var(--em-soft);border:1px solid #CFE4D8;border-radius:999px;padding:2px 8px}
@@ -887,6 +888,23 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .card.slim .mini:active{filter:brightness(.96)}
 .card.slim .schev{flex:0 0 auto;width:14px;text-align:center;font-size:9.5px;color:#B0A695;line-height:1}
 .card.slim.open .schev{transform:rotate(180deg)}
+/* 2026-12-09 · 카드 하단 상시 액션 줄 — 단골·네이버지도·카카오맵·상세 (터치하기 좋은 크기) */
+.card.slim .sacts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px;padding-top:7px;
+  border-top:1px dashed #EFE7D8;max-width:100%}
+.card.slim .sacts button,.card.slim .sacts a{border:1px solid var(--line2);background:#fff;border-radius:9px;
+  padding:7px 10px;min-height:34px;font-size:11.5px;font-weight:700;font-family:inherit;line-height:1.2;color:var(--ink2);
+  cursor:pointer;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.card.slim .sacts button:active{background:#F7F1E4}
+.card.slim .sacts a.nv{color:#0B5E2E;background:#E9F5EC;border-color:#C9E6D2}
+.card.slim .sacts a.kk{color:#4A3610;background:#FBF3D2;border-color:#EEDC9A}
+.card.slim .sacts a.nv:active,.card.slim .sacts a.kk:active{filter:brightness(.97)}
+.card.slim .sacts .favbtn{margin:0;padding:7px 10px;font-size:16px;font-weight:400;color:#CFC3AD;background:#fff;
+  border:1px solid var(--line2);border-radius:9px;line-height:1.1}
+.card.slim .sacts .favbtn.on{color:var(--gold);border-color:#E7D3A6;background:#FFF9EE}
+.card.slim .sacts .spc{flex:1 1 auto;min-width:2px}
+.card.slim .sacts .dtog{color:#6B5F4E}
+.card.slim .sacts .dtog .dtv{display:inline-block;margin-left:3px;font-size:10px;transition:transform .15s}
+.card.slim.open .sacts .dtog .dtv{transform:rotate(180deg)}
 .card.slim .sdet{display:none}
 .card.slim.open .sdet{display:block;margin-top:7px;padding-top:7px;border-top:1px dashed #EFE7D8}
 .sdet .draw{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;color:var(--ink2);white-space:nowrap;
@@ -923,6 +941,9 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 @media (max-width:400px){
   .wrap{padding:14px 10px 0}
   .card.slim{padding:7px 9px}
+  .card.slim .sacts{gap:5px;margin-top:6px;padding-top:6px}
+  .card.slim .sacts button,.card.slim .sacts a{padding:6px 8px;min-height:33px;font-size:11px}
+  .card.slim .sacts .favbtn{padding:6px 9px;font-size:15px}
   .card.slim .s1{gap:5px}
   .card.slim .s2{gap:3px;padding-left:25px}
   .card.slim .seff{font-size:15.5px}
@@ -936,6 +957,29 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
   .card.slim .s2{padding-left:0}
   .card.slim .sbr{display:none}
 }
+
+/* ===== 2026-12-09 · ⑤ 정유사 브랜드 필터 칩 ===== */
+#bchips{flex-wrap:wrap;overflow:visible;padding-top:0;padding-bottom:8px;align-items:center}
+#fchips{flex-wrap:wrap;overflow:visible;align-items:center}
+#bchips .blb{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em;padding:0 2px 0 1px}
+/* ===== 2026-12-09 · ⑥ 내 주유 할인카드 (직접 입력) ===== */
+.cardbox{margin:8px 0 2px;padding:9px 10px;border:1px solid var(--line);border-radius:12px;background:#FFFCF6}
+.cardbox[hidden]{display:none}
+.crow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.crow+.crow{margin-top:7px}
+.crow .cl{flex:0 0 auto;font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:-.01em}
+.cseg{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto;min-width:0}
+.cseg button{flex:0 0 auto;border:1px solid var(--line2);background:#fff;border-radius:999px;padding:4px 9px;
+  font-size:11px;font-family:inherit;color:var(--ink2);cursor:pointer;line-height:1.4}
+.cseg button.on{background:var(--ink);border-color:var(--ink);color:#FFF8EA;font-weight:700}
+.crate{display:inline-flex;align-items:center;gap:4px;min-width:0}
+.crate input{width:78px;border:1px solid var(--line2);border-radius:8px;padding:5px 7px;font-size:13px;font-family:inherit;
+  text-align:right;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.crate .cu{font-size:11px;color:var(--ink3)}
+.cstack{display:flex;align-items:flex-start;gap:7px;margin-top:8px;font-size:11px;line-height:1.45;color:var(--ink2);cursor:pointer}
+.cstack input{flex:0 0 auto;width:15px;height:15px;margin:1px 0 0;accent-color:var(--em)}
+.cstack small{display:block;font-size:10px;color:var(--ink3);margin-top:1px;line-height:1.4}
+.sdet .dben{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 </style>
 </head>
 <body>
@@ -1032,6 +1076,42 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
         <li class="src">출처 · 네이버플러스 멤버십 × GS칼텍스 제휴 안내 (2026.12 확인)</li>
       </ul>
     </details>
+
+    <div class="brow cardrow">
+      <label class="sw" aria-label="내 주유 할인카드 할인 사용">
+        <input type="checkbox" id="cardOn">
+        <i></i>
+      </label>
+      <div class="bmain">
+        <b>내 주유 할인카드</b>
+        <small>내가 쓰는 주유 할인카드의 리터당 할인을 직접 넣습니다</small>
+      </div>
+      <div class="bval" id="cardOnVal">OFF</div>
+    </div>
+    <div class="cardbox" id="cardBox" hidden>
+      <div class="crow">
+        <span class="cl">대상 정유사</span>
+        <div class="cseg" id="cardBrand" role="group" aria-label="할인카드 대상 정유사">
+          <button type="button" data-cb="ALL" class="on" aria-pressed="true">전체</button>
+          <button type="button" data-cb="SK" aria-pressed="false">SK</button>
+          <button type="button" data-cb="GS" aria-pressed="false">GS</button>
+          <button type="button" data-cb="SOIL" aria-pressed="false">S-OIL</button>
+          <button type="button" data-cb="HD" aria-pressed="false">현대</button>
+          <button type="button" data-cb="ALT" aria-pressed="false">알뜰</button>
+        </div>
+      </div>
+      <div class="crow">
+        <span class="cl">리터당 할인</span>
+        <div class="crate">
+          <input id="cardCut" type="number" inputmode="numeric" min="0" max="1000" step="10" placeholder="60" aria-label="리터당 할인액">
+          <span class="cu">원/L</span>
+        </div>
+      </div>
+      <label class="cstack">
+        <input type="checkbox" id="cardStack">
+        <span>지역화폐·네이버페이와 중복 적용<small>기본(끔)은 지역화폐·네이버페이·내카드 중 <b>가장 싼 1개</b>만 비교합니다. 켜면 그 할인 위에 내카드 할인을 더합니다.</small></span>
+      </label>
+    </div>
 
     </div><!-- /setupBody -->
   </section>
@@ -1157,7 +1237,12 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
     <button type="button" data-fl="h24" aria-pressed="false">24시<em></em></button>
     <button type="button" data-fl="self" aria-pressed="false">셀프<em></em></button>
     <button type="button" data-fl="wash" aria-pressed="false">세차장<em></em></button>
+    <button type="button" data-fl="fU" aria-pressed="false">울산페이<em></em></button>
+    <button type="button" data-fl="fB" aria-pressed="false">동백전<em></em></button>
   </div>
+
+  <!-- ============ 정유사 브랜드 필터 (복수 선택 · 장소/경로/검색 공통) ============ -->
+  <div class="fchips" id="bchips" role="group" aria-label="정유사 브랜드 필터"><span class="blb">정유사</span></div>
   <div class="fnote" id="fnote" hidden></div>
   <div class="payoffnote" id="payOffNote" hidden></div>
 
@@ -1392,8 +1477,9 @@ const st = {
   place:null, fr:null, to:null,
   routes:[], ri:0, route:null,
   rateU:10, rateB:10, payOnU:true, payOnB:true, gsOn:true, hwSkip:false,
+  cardOn:false, cardBrand:'ALL', cardCut:0, cardStack:false, brands:[],
   pin:{on:false, lat:null, lng:null, span:12000},
-  fOpen:false, f24:false, fSelf:false, fWash:false, mapWant:'leaf',
+  fOpen:false, f24:false, fSelf:false, fWash:false, fU:false, fB:false, mapWant:'leaf',
   limit:10, _rows:[], _filtered:0
 };
 
@@ -1411,10 +1497,14 @@ function loadPrefs(){
     if(typeof s.payOnB === 'boolean') st.payOnB = s.payOnB; else if(typeof s.payOn === 'boolean') st.payOnB = s.payOn;
     if(typeof s.gsOn === 'boolean') st.gsOn = s.gsOn;
     if(typeof s.hwSkip === 'boolean') st.hwSkip = s.hwSkip;
+    if(typeof s.cardOn === 'boolean') st.cardOn = s.cardOn;
+    if(typeof s.cardBrand === 'string') st.cardBrand = s.cardBrand;
+    if(typeof s.cardCut === 'number' && s.cardCut >= 0) st.cardCut = s.cardCut;
+    if(typeof s.cardStack === 'boolean') st.cardStack = s.cardStack;
     if(s.place && isFinite(s.place.lat)) st.place = s.place;
     if(s.fr && isFinite(s.fr.lat)) st.fr = s.fr;
     if(s.to && isFinite(s.to.lat)) st.to = s.to;
-    ['fOpen','f24','fSelf','fWash'].forEach(k=>{ if(typeof s[k] === 'boolean') st[k] = s[k]; });
+    ['fOpen','f24','fSelf','fWash','fU','fB'].forEach(k=>{ if(typeof s[k] === 'boolean') st[k] = s[k]; });
     if(s.mapWant === 'svg' || s.mapWant === 'leaf') st.mapWant = s.mapWant;
   }
 }
@@ -1423,7 +1513,8 @@ function savePrefs(){
     localStorage.setItem(LSKEY, JSON.stringify({
       fuel:st.fuel, rateU:st.rateU, rateB:st.rateB, payOnU:st.payOnU, payOnB:st.payOnB, gsOn:st.gsOn, hwSkip:st.hwSkip,
       place:st.place, fr:st.fr, to:st.to,
-      fOpen:st.fOpen, f24:st.f24, fSelf:st.fSelf, fWash:st.fWash, mapWant:st.mapWant
+      fOpen:st.fOpen, f24:st.f24, fSelf:st.fSelf, fWash:st.fWash, fU:st.fU, fB:st.fB, mapWant:st.mapWant,
+      cardOn:st.cardOn, cardBrand:st.cardBrand, cardCut:st.cardCut, cardStack:st.cardStack
     }));
   }catch(e){}
 }
@@ -1480,6 +1571,53 @@ function filterRows(){
     out.push({s:s, d: c ? hav(c, [s.lat,s.lng]) : null, along:0, far:true});
   }
   return out;
+}
+/* ===== 정유사 브랜드 필터 (2026-12-09 · 복수 선택 / 장소·경로·검색 공통) ===== */
+const BRANDS = [
+  {k:'SK',   lb:'SK',    names:['SK에너지']},
+  {k:'GS',   lb:'GS',    names:['GS칼텍스']},
+  {k:'SOIL', lb:'S-OIL', names:['S-OIL']},
+  {k:'HD',   lb:'현대',  names:['HD현대오일뱅크']},
+  {k:'ALT',  lb:'알뜰',  names:['알뜰주유소','알뜰(ex)']},
+  {k:'ETC',  lb:'기타',  names:[]}
+];
+function brandKeyOf(s){
+  const b = (s && s.brand) || '';
+  if(!b) return '';
+  for(let i=0;i<BRANDS.length;i++){ if(BRANDS[i].names.indexOf(b) >= 0) return BRANDS[i].k; }
+  return 'ETC';
+}
+function brandSel(){ if(!Array.isArray(st.brands)) st.brands = []; return st.brands; }
+function brandLabel(k){ for(let i=0;i<BRANDS.length;i++){ if(BRANDS[i].k === k) return BRANDS[i].lb; } return k; }
+function brandSelTxt(){ return brandSel().map(brandLabel).join(' · '); }
+function passBrand(s){
+  const sel = brandSel();
+  return !sel.length || sel.indexOf(brandKeyOf(s)) >= 0;
+}
+function toggleBrand(k){
+  if(!k){ st.brands = []; }
+  else {
+    const sel = brandSel(), i = sel.indexOf(k);
+    if(i >= 0) sel.splice(i,1); else sel.push(k);
+  }
+  st.limit = 10;
+  render();
+}
+function renderBrandChips(base){
+  const w = $('bchips'); if(!w) return;
+  const cnt = {};
+  (base||[]).forEach(r=>{ const k = brandKeyOf(r.s); if(k) cnt[k] = (cnt[k]||0) + 1; });
+  const sel = brandSel();
+  let h = '<span class="blb">정유사</span>'
+    + '<button type="button" data-b="" class="' + (sel.length?'':'on') + '" aria-pressed="' + (sel.length?'false':'true') + '">전체<em>' + (base||[]).length + '</em></button>';
+  BRANDS.forEach(g=>{
+    if(!cnt[g.k]) return;
+    const on = sel.indexOf(g.k) >= 0;
+    h += '<button type="button" data-b="' + g.k + '" class="' + (on?'on':'') + '" aria-pressed="' + (on?'true':'false') + '">'
+      + g.lb + '<em>' + cnt[g.k] + '</em></button>';
+  });
+  w.innerHTML = h;
+  w.querySelectorAll('[data-b]').forEach(b=>{ b.onclick = ()=>toggleBrand(b.dataset.b); });
 }
 function rowsBB(rows){
   let la0=90, la1=-90, ln0=180, ln1=-180, n=0;
@@ -1642,17 +1780,55 @@ function benefitOf(s){
   if(!p) return null;
   let best = null;
   const r = rateFor(s);
+  let payB = null;
   if(r > 0){
     const pr = p * mulFor(r);
     const bd = payBadge(s, r);
-    best = {kind:'pay', pay:s.pay, rate:r, price:pr, cut:p-pr,
+    payB = {kind:'pay', pay:s.pay, rate:r, price:pr, cut:p-pr,
             label:bd.label, sub:bd.sub, full:bd.full, text:bd.full};
+    best = payB;
   }
+  let gsB = null;
   if(st.gsOn && s.brand === 'GS칼텍스'){
     const pr = p - 100;
-    if(pr > 0 && (!best || pr < best.price)) best = {kind:'gs', price:pr, cut:100, label:'네페 −100원/L', sub:null, full:'네페 −100원/L', text:'네페 −100원/L'};
+    if(pr > 0) gsB = {kind:'gs', price:pr, cut:100, label:'네페 −100원/L', sub:null, full:'네페 −100원/L', text:'네페 −100원/L'};
+  }
+  if(gsB && (!best || gsB.price < best.price)) best = gsB;
+  /* 내 주유 할인카드 — 기본은 지역화폐·네이버페이·내카드 중 가장 싼 1개만,
+     '중복 적용'을 켜면 지역화폐(또는 네이버페이) 할인 위에 더합니다. */
+  const cut = cardCutFor(s);
+  if(cut > 0){
+    const cutTxt = '내카드 −' + won(cut) + '원/L';
+    const base = (payB && (!gsB || payB.price <= gsB.price)) ? payB : gsB;
+    let cb;
+    if(st.cardStack && base){
+      const pr = Math.max(1, base.price - cut);
+      cb = {kind:'cardstack', pay:base.kind === 'gs' ? '네이버페이' : s.pay, price:pr, cut:p - pr,
+            label:(base.kind === 'gs' ? 'N페이' : s.pay) + '+내카드',
+            sub:null,
+            full:(base.kind === 'gs' ? '네이버페이 −100원/L' : s.pay + ' 적립') + ' 위에 ' + cutTxt + ' 중복',
+            chipTxt:(base.kind === 'gs' ? 'N페이' : s.pay) + '+내카드'};
+    }else{
+      const pr = Math.max(1, p - cut);
+      cb = {kind:'card', price:pr, cut:cut, label:cutTxt, sub:null, full:cutTxt,
+            chipTxt:'내카드 −' + won(cut)};
+    }
+    if(!best || cb.price < best.price) best = cb;
   }
   return best;
+}
+/* 내카드가 이 주유소에 적용되면 리터당 할인액, 아니면 0 */
+function clampCardCut(){
+  st.cardCut = Math.min(1000, Math.max(0, Math.round(+st.cardCut || 0)));
+  return st.cardCut;
+}
+function cardCutFor(s){
+  if(!st.cardOn) return 0;
+  const cut = Math.min(1000, Math.max(0, +st.cardCut || 0));
+  if(!(cut > 0)) return 0;
+  const g = st.cardBrand || 'ALL';
+  if(g !== 'ALL' && brandKeyOf(s) !== g) return 0;
+  return cut;
 }
 function effPrice(s){
   const b = benefitOf(s);
@@ -2266,7 +2442,9 @@ function cardHTML(row, i){
     : '<span class="sop off">영업 종료</span>';
   /* 1줄: 적용된 핵심 혜택 1개 */
   let bchip = '';
-  if(b && b.kind === 'gs') bchip = '<span class="chip nv" title="GS칼텍스 네이버페이 −100원/L">N페이 −100</span>';
+  if(b && b.kind === 'card') bchip = `<span class="chip pay" title="${esc(b.full)}">${esc(b.chipTxt || b.label)}</span>`;
+  else if(b && b.kind === 'cardstack') bchip = `<span class="chip nv" title="${esc(b.full)}">${esc(b.chipTxt || b.label)}</span>`;
+  else if(b && b.kind === 'gs') bchip = '<span class="chip nv" title="GS칼텍스 네이버페이 −100원/L">N페이 −100</span>';
   else if(b && b.kind === 'pay') bchip = `<span class="chip ${s.pay==='동백전'?'dong':'pay'}" title="${esc(b.full)}">${esc(s.pay)} ${b.rate}%</span>`;
   else if(s.pay) bchip = `<span class="chip gr" title="지역화폐 할인 꺼짐 · 공시가로 표시">${esc(s.pay)} 꺼짐</span>`;
   return `<article class="card slim${i===0?' best':''}${open?' open':''}" id="c${i}" data-i="${i}" data-k="${esc(k)}" aria-expanded="${open?'true':'false'}">
@@ -2281,9 +2459,14 @@ function cardHTML(row, i){
       <span class="sdist">${distTxt}</span>
       <span class="sp"></span>
       ${op}
-      <a class="mini nv" href="${ml.naverApp}" data-web="${ml.naver}" data-app="nv" title="네이버지도 앱으로 열기 · ${esc(s.name)}${mlTitle}" onclick="event.stopPropagation()">네이버</a>
-      <a class="mini kk" href="${ml.kakaoApp}" data-web="${ml.kakao}" data-app="kk" title="카카오맵 앱으로 열기 · ${esc(s.name)}${mlTitle}" onclick="event.stopPropagation()">카카오</a>
       <span class="schev" aria-hidden="true">▾</span>
+    </div>
+    <div class="sacts">
+      <button type="button" class="favbtn${isFav(s)?' on':''}" data-fav="${esc(k)}" aria-label="단골 표시">★</button>
+      <a class="nv" href="${ml.naverApp}" data-web="${ml.naver}" data-app="nv" title="네이버지도 앱으로 열기 · ${esc(s.name)}${mlTitle}">네이버지도</a>
+      <a class="kk" href="${ml.kakaoApp}" data-web="${ml.kakao}" data-app="kk" title="카카오맵 앱으로 열기 · ${esc(s.name)}${mlTitle}">카카오맵</a>
+      <span class="spc"></span>
+      <button type="button" class="dtog" data-dtog="1" aria-label="상세 펼치기">상세<span class="dtv">▾</span></button>
     </div>
     <div class="sdet">
       <div class="drow">
@@ -2293,7 +2476,6 @@ function cardHTML(row, i){
       ${s.addr?`<div class="daddr">${esc(s.addr)}</div>`:''}
       ${cardTags(s)}
       <div class="cacts">
-        <button type="button" class="favbtn${isFav(s)?' on':''}" data-fav="${esc(k)}" aria-label="단골 표시">★</button>
         <a class="repl" href="${esc(reportURL(s))}" target="_blank" rel="noopener" title="${esc(s.name)} 적립이 안 됐나요? 제보하기">⚠️ 제보</a>
         <button type="button" data-fuelrec="${esc(k)}">⛽ 주유 기록</button>
         ${w?`<button type="button" data-barcode="${esc(w.brand)}">💳 ${esc(w.brand)} 바코드</button>`:''}
@@ -2307,8 +2489,9 @@ function benefitSummaryText(){
     '혜택 설정',
     st.payOnU ? '울산페이 ' + st.rateU + '%' : '울산페이 OFF',
     st.payOnB ? '동백전 ' + st.rateB + '%' : '동백전 OFF',
-    st.gsOn ? 'N페이 ON' : 'N페이 OFF'
-  ];
+    st.gsOn ? 'N페이 ON' : 'N페이 OFF',
+    (st.cardOn && (+st.cardCut > 0)) ? '내카드 −' + won(Math.min(1000, Math.max(0, +st.cardCut))) + '원' : ''
+  ].filter(Boolean);
   return parts.join(' · ');
 }
 function isBenefitOpen(){
@@ -2335,6 +2518,8 @@ function toggleCard(card){
   const on = !card.classList.contains('open');
   card.classList.toggle('open', on);
   card.setAttribute('aria-expanded', on ? 'true' : 'false');
+  const dg = card.querySelector('[data-dtog]');
+  if(dg) dg.setAttribute('aria-label', on ? '상세 접기' : '상세 펼치기');
   if(on) st._open.add(k); else st._open.delete(k);
 }
 function emptyHTML(msg, sub){
@@ -2342,6 +2527,11 @@ function emptyHTML(msg, sub){
 }
 function renderCards(rows){
   const el = $('list');
+  if(!rows.length && st._brandCut){
+    el.innerHTML = emptyHTML('고른 정유사(<b>' + brandSelTxt() + '</b>) 주유소가 여기엔 <b>없습니다</b>.',
+      '브랜드 칩을 다시 눌러 끄면 ' + st._brandCut + '곳이 살아납니다.');
+    return;
+  }
   if(!rows.length && st._filtered){
     el.innerHTML = emptyHTML('지금 건 조건에 맞는 주유소가 <b>없습니다</b>.',
       '위 조건 칩을 다시 눌러 끄면 ' + st._filtered + '곳이 살아납니다.');
@@ -2411,11 +2601,16 @@ function render(){
   let rows = fMode ? filterRows()
            : (st.tab === 'place' ? placeRows() : routeRows());
   if(st.favOnly) rows = rows.filter(r=>isFav(r.s));
+  st.limit = 10;
   rows = sortRows(rows);
   updateChipCounts(rows);
+  renderBrandChips(rows);            /* 칩 개수는 브랜드 필터 전 범위 기준 */
   const nAll = rows.length;
   rows = rows.filter(r=>passFilter(r.s));
   st._filtered = nAll - rows.length;
+  const nCond = rows.length;
+  rows = rows.filter(r=>passBrand(r.s));
+  st._brandCut = nCond - rows.length;
   st._rows = rows;
   renderSummary(rows);
   renderCards(rows);
@@ -3277,7 +3472,7 @@ document.addEventListener('click', e=>{
 });
 
 /* ---------- 조건 필터 (지금 영업 중 · 24시 · 셀프 · 세차장) ---------- */
-const FILTERS = {open:'fOpen', h24:'f24', self:'fSelf', wash:'fWash'};
+const FILTERS = {open:'fOpen', h24:'f24', self:'fSelf', wash:'fWash', fU:'fU', fB:'fB'};
 function hourState(s){
   if(!s) return 'closed';
   if(s.is24h) return 'open';
@@ -3296,6 +3491,8 @@ function passFilter(s){
   if(st.fWash && !s.wash) return false;
   /* 영업시간이 명확히 닫힌 곳만 뺍니다 — 미공개는 함께 보여 주고 카드에서 구분합니다 */
   if(st.fOpen && hourState(s) === 'closed') return false;
+  /* 지역화폐 가맹 필터 — 둘 다 켜면 둘 중 하나라도 되는 곳 */
+  if((st.fU || st.fB) && !((st.fU && s.pay === PAY_U) || (st.fB && s.pay === PAY_B))) return false;
   return true;
 }
 function syncFilterChips(){
@@ -3306,13 +3503,15 @@ function syncFilterChips(){
   });
 }
 function updateChipCounts(base){
-  const c = {open:0, h24:0, self:0, wash:0};
+  const c = {open:0, h24:0, self:0, wash:0, fU:0, fB:0};
   let unknown = 0;
   (base || []).forEach(r=>{
     const s = r.s;
     if(s.is24h) c.h24++;
     if(s.self) c.self++;
     if(s.wash) c.wash++;
+    if(s.pay === PAY_U) c.fU++;
+    if(s.pay === PAY_B) c.fB++;
     const hs = hourState(s);
     if(hs === 'open') c.open++;
     if(hs === 'unknown'){ c.open++; unknown++; }
@@ -3341,18 +3540,12 @@ function toggleFilter(k){
 
 /* 카드의 영업시간·시설 배지 */
 function cardTags(s){
+  /* 상세 영역에는 부대시설 배지만 — 영업 상태는 카드 2줄에 이미 있어 중복을 뺍니다 */
   const t = [];
-  if(st.fOpen){
-    const hs = hourState(s);
-    if(hs === 'open') t.push('<span class="nowopen">영업 중' + (s.is24h ? '<em>24시간</em>' : (s.hours ? '<em>' + esc(s.hours) + '</em>' : '')) + '</span>');
-    else t.push('<span class="unknow" title="영업시간이 공개되지 않았습니다 · 전화로 확인하세요">시간 미공개 · 확인 필요</span>');
-  } else {
-    t.push(mpHoursChip(s));
-  }
   if(s.self) t.push('<span>셀프</span>');
   if(s.wash) t.push('<span class="wash">세차장</span>');
   if(s.repair) t.push('<span>경정비</span>');
-  return '<div class="ctags">' + t.join('') + '</div>';
+  return t.length ? '<div class="ctags">' + t.join('') + '</div>' : '';
 }
 
 /* =====================================================================
@@ -3853,10 +4046,27 @@ function applyBenefitUI(){
   $('gsOn').checked = st.gsOn;
   rateUI('U'); rateUI('B');
   refreshDongbaekNote();
+  applyCardUI();
   const f = $('formulaTxt');
   f.classList.toggle('off', !st.payOnU && !st.payOnB);
   f.innerHTML = formulaHTML();
   updateBenefitBar();
+}
+/* 내 주유 할인카드 UI 동기화 (2026-12-09) */
+function applyCardUI(){
+  const on = $('cardOn'); if(on) on.checked = !!st.cardOn;
+  const box = $('cardBox'); if(box) box.hidden = !st.cardOn;
+  const cut = Math.min(1000, Math.max(0, +st.cardCut || 0));
+  const val = $('cardOnVal');
+  if(val) val.textContent = st.cardOn ? (cut > 0 ? '−' + won(cut) + '원/L' : '금액 입력') : 'OFF';
+  const inp = $('cardCut');
+  if(inp && document.activeElement !== inp) inp.value = cut > 0 ? cut : '';
+  const stk = $('cardStack'); if(stk) stk.checked = !!st.cardStack;
+  document.querySelectorAll('#cardBrand [data-cb]').forEach(b=>{
+    const sel = (st.cardBrand || 'ALL') === b.dataset.cb;
+    b.classList.toggle('on', sel);
+    b.setAttribute('aria-pressed', sel ? 'true' : 'false');
+  });
 }
 
 function init(){
@@ -3905,6 +4115,21 @@ function init(){
   $('payOnU').onchange = e=>{ st.payOnU = e.target.checked; applyBenefitUI(); savePrefs(); render(); };
   $('payOnB').onchange = e=>{ st.payOnB = e.target.checked; applyBenefitUI(); savePrefs(); render(); };
   $('gsOn').onchange = e=>{ st.gsOn = e.target.checked; savePrefs(); render(); };
+  /* 내 주유 할인카드 */
+  $('cardOn').onchange = e=>{ st.cardOn = e.target.checked; applyBenefitUI(); savePrefs(); render(); };
+  $('cardCut').oninput = e=>{
+    const raw = numOnly(e.target.value);
+    st.cardCut = Math.min(1000, Math.max(0, +raw || 0));
+    const val = $('cardOnVal');
+    if(val) val.textContent = st.cardOn ? (st.cardCut > 0 ? '−' + won(st.cardCut) + '원/L' : '금액 입력') : 'OFF';
+    clearTimeout(applyCardUI._t);
+    applyCardUI._t = setTimeout(()=>{ savePrefs(); render(); }, 260);   /* 타이핑 중에도 금액이 따라 움직입니다 */
+  };
+  $('cardCut').onchange = ()=>{ clampCardCut(); savePrefs(); applyBenefitUI(); render(); };
+  $('cardStack').onchange = e=>{ st.cardStack = e.target.checked; savePrefs(); render(); };
+  document.querySelectorAll('#cardBrand [data-cb]').forEach(b=>{
+    b.onclick = ()=>{ st.cardBrand = b.dataset.cb; applyCardUI(); savePrefs(); render(); };
+  });
   RATE_ROWS.forEach(([t])=>{
     $('rate'+t).onchange = e=>{ rateSet(t, clampRate(e.target.value)); applyBenefitUI(); savePrefs(); render(); };
     $('rate'+t).oninput = e=>{
@@ -4097,6 +4322,13 @@ function init(){
     if(mp){
       e.stopPropagation();
       if(typeof openMapApp === 'function' && openMapApp(mp)) e.preventDefault();
+      return;
+    }
+    const dg = e.target.closest('[data-dtog]');
+    if(dg){
+      e.stopPropagation();
+      const c = dg.closest('.card.slim');
+      if(c) toggleCard(c);
       return;
     }
     const fv = e.target.closest('[data-fav]');
