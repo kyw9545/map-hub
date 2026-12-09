@@ -981,6 +981,42 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .cstack small{display:block;font-size:10px;color:var(--ink3);margin-top:1px;line-height:1.4}
 .sdet .dben{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.35}
 </style>
+<style>
+/* ===== 2026-12-09 · 상단 앱 설치 1줄 바 · 정유사 컬러 마크 · 가맹/미가맹 구분 ===== */
+/* ① 상단 슬림 설치 바 (가로 전체 폭) */
+.instbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;box-sizing:border-box;
+  margin:9px 0 0;padding:5px 6px 5px 5px;border:1px solid #CFE4D8;border-radius:13px;
+  background:linear-gradient(180deg,#F5FBF7 0%,#EAF3ED 100%)}
+.instbar[hidden]{display:none}
+.instbar .ibgo{flex:1 1 140px;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  border:0;border-radius:9px;background:#17694E;color:#FFF8EA;font-family:inherit;font-size:12.5px;font-weight:800;
+  letter-spacing:-.02em;padding:9px 6px;line-height:1.2;white-space:nowrap;cursor:pointer;
+  box-shadow:0 4px 10px -6px rgba(20,80,55,.75)}
+.instbar .ibgo:active{transform:translateY(1px);background:#125843}
+.instbar .ibx{flex:0 0 auto;border:1px solid #CFE4D8;background:#fff;color:#4E7A66;border-radius:9px;
+  font-family:inherit;font-size:11px;font-weight:700;padding:9px 10px;line-height:1.2;cursor:pointer}
+.instbar .ibx:active{background:#F0F7F2}
+.instbar .ibfall{flex:1 1 100%;font-size:10.5px;color:#5C8A72;line-height:1.45;padding:0 3px 2px}
+.instbar .ibfall[hidden]{display:none}
+
+/* ② 정유사 브랜드 컬러 마크 */
+.card.slim .s2{flex-wrap:wrap;row-gap:2px;align-items:center}
+.bmk{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;border-radius:5px;border:1px solid transparent;
+  padding:1px 5px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;line-height:1.45;white-space:nowrap;
+  color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.18)}
+.bmk.sk{background:linear-gradient(135deg,#DC2626 0%,#F97316 100%);border-color:#C2410C}
+.bmk.gs{background:linear-gradient(135deg,#0D9488 0%,#0F766E 100%);border-color:#0F766E}
+.bmk.soil{background:#FFC800;color:#3B2A00;border-color:#E0AE00;text-shadow:none}
+.bmk.hd{background:linear-gradient(135deg,#2563EB 0%,#1E40AF 100%);border-color:#1E40AF}
+.bmk.alt{background:linear-gradient(135deg,#5B21B6 0%,#1E3A8A 100%);border-color:#3B2A8A}
+.bmk.etc{background:#64748B;border-color:#475569}
+.bmk.nopay{background:#F1F5F9;color:#64748B;border-color:#E2E8F0;text-shadow:none;font-weight:700;box-shadow:none}
+
+/* ③ 지역화폐 배지 색 구분 — 울산페이(블루) · 동백전(에메랄드) · N페이(네이버 그린) */
+.chip.pay{background:#E6F3FC;color:#0284C7;border-color:#B6DFF6}
+.chip.dong{background:#E6F7F0;color:#059669;border-color:#A9E5CD}
+.chip.nv,.card.slim .chip.nv{background:#E9F9EE;color:#16A34A;border-color:#BAEBCA}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1005,6 +1041,12 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
       <span class="sbn">친구·가족에게 지도 보내기</span>
       <button type="button" class="sharechip" id="shareBtn">💬 카톡·링크 공유</button>
       <button type="button" class="repchip" data-repopen>💬 적립 안 됨 제보</button>
+    </div>
+    <!-- 2026-12-09 · 상단 1줄 앱 설치 바 (숨기기/앱모드면 사라짐) -->
+    <div class="instbar" id="instBar">
+      <button type="button" class="ibgo" id="hsInstall">📲 홈 화면에 앱으로 추가</button>
+      <button type="button" class="ibx" id="hsHide">숨기기</button>
+      <div class="ibfall" id="hsFall" hidden>설치 창이 안 뜨면 <b>⋮ → 홈 화면에 추가</b>를 누르세요. 카톡에서 열었다면 먼저 <b>⋮ → 다른 브라우저로 열기</b>.</div>
     </div>
   </header>
 
@@ -1339,24 +1381,6 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
     </div>
   </details>
 
-  <section class="homesc" id="homeSc" aria-label="앱으로 설치하는 방법">
-    <div class="hstop">
-      <b class="t">📱 파인앤유, 홈 화면에 앱으로</b>
-      <button type="button" class="hsx" id="hsHide">숨기기</button>
-    </div>
-    <p class="hslead">아이콘만 눌러 <b>주소창 없는 앱 화면</b>으로 열립니다. 주유 기록·차계부도 이 앱 안에 그대로 남습니다.</p>
-    <button type="button" class="hsinstall" id="hsInstall">📲 앱으로 설치하기</button>
-    <div class="hsfall" id="hsFall" hidden>이 브라우저에서는 설치 창이 안 뜹니다. <b>오른쪽 위 ⋮ → 홈 화면에 추가</b>를 눌러 주세요.</div>
-    <ol class="hssteps" id="hsSteps">
-      <li><span class="n">1</span><div>카톡에서 열었다면 먼저 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 <b>삼성인터넷·크롬·Safari</b> 중 하나로 엽니다.<small>카톡 안에서는 <b>앱으로 설치하기</b>도, 홈 화면 추가 메뉴도 없습니다.</small></div></li>
-      <li><span class="n">2</span><div>위의 <b>📲 앱으로 설치하기</b>를 누르거나, 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 고릅니다.<small>삼성인터넷은 <b>현재 페이지 추가 → 홈 화면</b>, 아이폰 Safari는 <b>공유(□↑) → 홈 화면에 추가</b></small></div></li>
-    </ol>
-    <details class="hsicon">
-      <summary>내 사진으로 아이콘 바꾸는 법</summary>
-      <p>홈 화면에 추가한 뒤 <b>삼성 굿락(Good Lock) → Theme Park → 아이콘</b>에서 갤러리 사진을 골라 아이콘으로 바꿀 수 있습니다. 굿락은 갤럭시 스토어에서 받는 삼성 앱이고, 갤럭시에서만 됩니다.</p>
-    </details>
-    <p class="hsnote">한 번 추가해 두면 아이콘만 눌러 바로 열 수 있어요. 숨기면 이 안내는 다시 나오지 않습니다.</p>
-  </section>
 
   <footer>
     <b>자료</b> · 유가: 오피넷 주유소 판매가격 CSV(2026-12-09 기준) / 가맹점: 울산페이 가맹점 명부·동백점 가맹점 조회.<br>
@@ -2420,6 +2444,20 @@ function reportURL(s){
   return 'https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform'
     + '?usp=pp_url&entry.1999309464=' + encodeURIComponent(reportVal(s));
 }
+/* 정유사 브랜드 컬러 마크 (2026-12-09) — 회색 글씨 대신 브랜드색 배지 */
+const BRAND_MARK = {
+  'SK에너지':['sk','SK'],
+  'GS칼텍스':['gs','GS'],
+  'S-OIL':['soil','S-OIL'],
+  'HD현대오일뱅크':['hd','현대'],
+  '알뜰주유소':['alt','알뜰'],
+  '알뜰(ex)':['alt','알뜰']
+};
+function brandMark(s){
+  const b = (s && s.brand) || '';
+  const m = BRAND_MARK[b] || ['etc','기타'];
+  return `<span class="bmk ${m[0]}" title="${esc(b||'기타 정유사')}" aria-label="${esc(b||'기타 정유사')}">${m[1]}</span>`;
+}
 function cardHTML(row, i){
   const s = row.s, p = s[st.fuel], b = benefitOf(s);
   const eff = effPrice(s);
@@ -2455,7 +2493,7 @@ function cardHTML(row, i){
       <span class="seff">${won(Math.round(eff))}<small>원/L</small></span>
     </div>
     <div class="s2">
-      <span class="sbr">${esc(s.brand||'')}</span><span class="sdot">·</span>
+      ${brandMark(s)}${s.pay?'':'<span class="bmk nopay" title="울산페이·동백전 가맹이 아닙니다">지역화폐 미가맹</span>'}<span class="sdot">·</span>
       <span class="sdist">${distTxt}</span>
       <span class="sp"></span>
       ${op}
@@ -4236,7 +4274,7 @@ function init(){
   if(msvg) wireMapGestures(msvg);
 
   /* 홈 화면 추가 안내 (2026-12-08) — 숨기면 이 기기에서 다시 나오지 않습니다 */
-  const hsBox = $('homeSc'), hsBtn = $('hsHide'), hsShow = $('hsShow');
+  const hsBox = $('instBar'), hsBtn = $('hsHide'), hsShow = $('hsShow');
   const hsSync = ()=>{ if(hsShow) hsShow.hidden = !(hsBox && hsBox.hidden); };
   if(hsBox){
     let hsOff = false;
