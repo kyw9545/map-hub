@@ -383,7 +383,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,#EEDFBB 64%,#
 .cp .bb.gs{background:var(--blue-soft);color:var(--blue);border-color:#D3E5EE}
 .cacts{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 6px;justify-content:flex-end;
   border-top:1px dashed #F0E9DB;padding-top:5px;margin-top:0}
-.cacts button,.cacts a.mapl{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:2px 8px;
+.cacts button,.cacts a.mapl,.cacts a.repl{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:2px 8px;
   font-size:11px;font-family:inherit;line-height:1.5;color:var(--ink2);cursor:pointer;text-decoration:none;
   white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
 .cacts button:active{background:#F7F1E4}
@@ -816,8 +816,8 @@ footer .frep{color:#0F5C3E;font-weight:700;border-bottom:1px solid #CFE4D8;text-
   background:none;border-top:0;border-left:0;border-right:0;padding:0;font-family:inherit;font-size:inherit;cursor:pointer}
 footer .frep:hover{border-bottom-color:#0F5C3E}
 /* 카드 안 ⚠️ 제보 */
-.cacts button.repl{color:#8A5A00;background:#FFF8E8;border-color:#EEDC9A;font-weight:700}
-.cacts button.repl:active{background:#FDEEC8}
+.cacts a.repl{color:#8A5A00;background:#FFF8E8;border-color:#EEDC9A;font-weight:700}
+.cacts a.repl:active{background:#FDEEC8}
 /* 적립 제보 모달 */
 #rpModal .modal{width:min(430px,93vw);padding:16px 16px 14px}
 .rphead{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:800;padding-right:32px}
@@ -831,9 +831,9 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .rpprev{margin:2px 0 10px;padding:8px 10px;border:1px dashed var(--line2);border-radius:10px;background:#FBF6EC;
   font-size:11.5px;line-height:1.5;color:var(--ink2);word-break:break-all}
 .rpprev b{color:var(--em);display:block;font-size:10.5px;letter-spacing:.04em;margin-bottom:2px;font-family:var(--hand)}
-.rpgo{width:100%;border:0;border-radius:12px;background:var(--ink);color:#FFF8EA;font-family:inherit;font-size:13.5px;
-  font-weight:800;padding:11px;cursor:pointer}
-.rpgo:disabled{background:#DCD2C1;color:#9C9181;cursor:default}
+.rpgo{display:block;width:100%;box-sizing:border-box;text-align:center;border:0;border-radius:12px;background:var(--ink);color:#FFF8EA;font-family:inherit;font-size:13.5px;
+  font-weight:800;padding:11px;cursor:pointer;text-decoration:none}
+.rpgo[aria-disabled="true"]{background:#DCD2C1;color:#9C9181;cursor:default;pointer-events:none}
 .rpalt{display:block;width:100%;margin-top:7px;text-align:center;font-size:11px;color:var(--ink3);
   text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}
 @media (max-width:400px){
@@ -1246,8 +1246,8 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
     <div class="rpfield"><span>구·군</span><select id="rpGu" disabled><option value="">시·도를 먼저</option></select></div>
     <div class="rpfield"><span>주유소</span><select id="rpSt" disabled><option value="">구·군을 먼저</option></select></div>
     <div class="rpprev" id="rpPrev" hidden><b>폼에 채워질 내용</b><span id="rpPrevTxt"></span></div>
-    <button type="button" class="rpgo" id="rpGo" disabled>Google 폼으로 이동</button>
-    <button type="button" class="rpalt" id="rpAlt">목록에 없는 주유소 · 빈 폼으로 열기</button>
+    <a class="rpgo" id="rpGo" href="https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform" target="_blank" rel="noopener" aria-disabled="true">Google 폼으로 이동</a>
+    <a class="rpalt" href="https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform" target="_blank" rel="noopener">목록에 없는 주유소 · 빈 폼으로 열기</a>
   </div>
 </div>
 
@@ -2134,6 +2134,11 @@ async function fetchRoad(){
     console.warn('[osrm] 도로 거리를 못 받아 직선거리로 표시합니다', (e && e.message) || '');
   }
 }
+function reportVal(s){ return '[' + [s.region, s.gu].filter(Boolean).join(' ') + '] ' + s.name + ' (' + (s.addr || '주소 미확인') + ' · ' + s.id + ')'; }
+function reportURL(s){
+  return 'https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform'
+    + '?usp=pp_url&entry.1999309464=' + encodeURIComponent(reportVal(s));
+}
 function cardHTML(row, i){
   const s = row.s, p = s[st.fuel], b = benefitOf(s);
   const eff = effPrice(s);
@@ -2169,7 +2174,7 @@ function cardHTML(row, i){
       <button type="button" class="favbtn${isFav(s)?' on':''}" data-fav="${esc(keyOf(s))}" aria-label="단골 표시">★</button>
       <a class="mapl nv" href="${ml.naverApp}" data-web="${ml.naver}" data-app="nv" title="네이버지도 앱으로 열기 · ${esc(s.name)}${mlTitle}">네이버지도</a>
       <a class="mapl kk" href="${ml.kakaoApp}" data-web="${ml.kakao}" data-app="kk" title="카카오맵 앱으로 열기 · ${esc(s.name)}${mlTitle}">카카오맵</a>
-      <button type="button" data-rep="${esc(keyOf(s))}" title="${esc(s.name)} 적립이 안 됐나요? 제보하기">⚠️ 제보</button>
+      <a class="repl" href="${esc(reportURL(s))}" target="_blank" rel="noopener" title="${esc(s.name)} 적립이 안 됐나요? 제보하기">⚠️ 제보</a>
       <button type="button" data-fuelrec="${esc(keyOf(s))}">⛽ 주유 기록</button>
       ${w?`<button type="button" data-barcode="${esc(w.brand)}">💳 ${esc(w.brand)} 바코드</button>`:''}
     </div>
@@ -4808,22 +4813,14 @@ catch(e){
   var byKey = {};
   S.forEach(function(s){ byKey[key(s)] = s; });
 
-  /* ① 카드 안 ⚠️ 제보 — 그 주유소가 채워진 폼을 새 탭으로 */
-  document.addEventListener('click', function(e){
-    var t = e.target, b = (t && t.closest) ? t.closest('[data-rep]') : null;
-    if(!b) return;
-    e.preventDefault(); e.stopPropagation();
-    var s = byKey[b.getAttribute('data-rep')];
-    window.open(s ? urlOf(s) : FORM, '_blank', 'noopener');
-  }, true);
+  /* ① 카드 안 ⚠️ 제보 — 카드가 직접 pre-fill 링크를 갖고 있어 새 탭으로 바로 열립니다 */
 
-  /* ② 상단·상단 안내·푸터 제보 버튼 → 시·/구·군/주유소 콤보박스 모달 */
+  /* ② 상단·안내·푸터 제보 버튼 → 시·/구·군/주유소 콤보박스 모달 */
   var wrap = document.getElementById('rpModal');
   if(!wrap) return;
   var citySel = document.getElementById('rpCity'), guSel = document.getElementById('rpGu'),
       stSel = document.getElementById('rpSt'), go = document.getElementById('rpGo'),
-      prevBox = document.getElementById('rpPrev'), prevTxt = document.getElementById('rpPrevTxt'),
-      alt = document.getElementById('rpAlt');
+      prevBox = document.getElementById('rpPrev'), prevTxt = document.getElementById('rpPrevTxt');
 
   var cityCnt = {}, guMap = {};
   S.forEach(function(s){
@@ -4844,9 +4841,11 @@ catch(e){
   });
 
   function showPrev(s){
-    if(!s){ prevBox.hidden = true; prevTxt.textContent = ''; go.disabled = true; return; }
+    if(!s){ prevBox.hidden = true; prevTxt.textContent = '';
+      go.setAttribute('aria-disabled', 'true'); go.href = FORM; return; }
     prevTxt.textContent = valOf(s);
-    prevBox.hidden = false; go.disabled = false;
+    prevBox.hidden = false;
+    go.href = urlOf(s); go.removeAttribute('aria-disabled');
   }
   function resetSt(){
     stSel.innerHTML = '<option value="">주유소를 선택하세요</option>';
@@ -4879,12 +4878,8 @@ catch(e){
 
   stSel.onchange = function(){ showPrev(byKey[stSel.value] || null); };
 
-  go.onclick = function(){
-    var s = byKey[stSel.value];
-    if(!s) return;
-    window.open(urlOf(s), '_blank', 'noopener');
-  };
-  alt.onclick = function(){ window.open(FORM, '_blank', 'noopener'); };
+  /* 고른 주유소가 없는 채로 열린 폼을 막지 않고, 폼에는 빈 값으로 갑니다 */
+  go.addEventListener('click', function(e){ if(go.getAttribute('aria-disabled') === 'true') e.preventDefault(); });
 
   function openRp(){
     wrap.classList.add('on'); wrap.setAttribute('aria-hidden', 'false');
