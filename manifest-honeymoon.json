@@ -1,0 +1,18 @@
+{
+  "id": "/map-hub/honeymoon.html",
+  "name": "킴부부 허니문 마스터북",
+  "short_name": "마스터북",
+  "description": "프라하·베네치아·피렌체·로마·소렌토 신혼여행 마스터북 (잠금 보호)",
+  "lang": "ko-KR",
+  "start_url": "/map-hub/honeymoon.html",
+  "scope": "/map-hub/honeymoon.html",
+  "display": "standalone",
+  "background_color": "#FAF6EE",
+  "theme_color": "#1B231F",
+  "icons": [
+    { "src": "icons/honeymoon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/honeymoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/honeymoon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/honeymoon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}

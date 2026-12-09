@@ -1,0 +1,18 @@
+{
+  "id": "/map-hub/hub.html",
+  "name": "용우 손실방어 허브",
+  "short_name": "손실방어허브",
+  "description": "카드 혜택·고정지출·연말정산을 한 화면에서 판정하는 손실 방어 허브 (잠금 보호)",
+  "lang": "ko-KR",
+  "start_url": "/map-hub/hub.html",
+  "scope": "/map-hub/hub.html",
+  "display": "standalone",
+  "background_color": "#F6F1E7",
+  "theme_color": "#264E36",
+  "icons": [
+    { "src": "icons/hub-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/hub-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/hub-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/hub-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
