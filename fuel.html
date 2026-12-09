@@ -1089,6 +1089,8 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .hhsec ul{margin:4px 0 0;padding-left:15px}
 .hhsec li{font-size:11.5px;line-height:1.6;color:var(--ink2);margin-bottom:2px}
 .hhsec b{color:var(--ink);font-weight:700}
+.hhsec.hhgps ul ul{margin:3px 0;padding-left:13px;list-style:circle}
+.hhsec.hhgps li>ul li{font-size:11px;line-height:1.55;margin-bottom:3px;color:var(--ink2)}
 .hhsec .hb{display:inline-block;font-size:9.5px;font-weight:800;border-radius:5px;padding:0 4px;line-height:1.6;
   background:#CDEBDB;border:1px solid #A9D8BF;color:#0B3D2A;vertical-align:1px}
 .hhclose{display:block;width:100%;margin-top:12px;border:1px solid var(--ink);background:var(--ink);color:#FFF8EA;
@@ -1601,6 +1603,21 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
         <li><b>📍 장소</b> 내 주변 3km. 장소명을 검색하거나 <b>GPS</b>, 또는 지도를 직접 눌러 기준점을 잡습니다.</li>
         <li><b>🛣️ 경로</b> 출발→도착 경로에서 200m 안에 있는 주유소만. [고속도로 구간 빼기]로 고속도로 휴게소는 걸러집니다.</li>
         <li><b>🔍 주유소 검색</b> 전체 주유소를 이름·주소로 찾고, 시·구·군으로 좁힙니다.</li>
+      </ul>
+    </div>
+
+    <div class="hhsec hhgps">
+      <h4>📍 GPS(내 현재 위치)가 안 될 때</h4>
+      <ul>
+        <li><b>홈 화면 앱(파인앤유)으로 설치한 경우</b>
+          <ul>
+            <li><b>안드로이드</b> — 홈 화면 <b>파인앤유 아이콘을 길게</b> 눌러 <b>ⓘ(앱 정보) → 권한 → 위치</b>를 <b>허용</b>합니다. 또는 크롬 앱에서 <b>⋮ → 설정 → 사이트 설정 → 위치</b>를 허용하세요.</li>
+            <li><b>아이폰</b> — <b>설정 → 개인정보 보호 및 보안 → 위치 서비스 → Safari 웹사이트</b>를 <b>허용</b>합니다.</li>
+          </ul>
+        </li>
+        <li><b>카톡에서 열었을 때</b> — 카톡 안에서는 위치 권한이 막힙니다. 상단 <b>[🌐 크롬으로 열기]</b>를 누르거나 <b>⋮ → 다른 브라우저로 열기 → Chrome</b>을 고르세요.</li>
+        <li><b>크롬 브라우저에서 열었을 때</b> — 휴대폰의 <b>위치(GPS)</b>를 먼저 켜고, 주소창 왼쪽 아이콘을 눌러 <b>권한 → 위치</b>를 <b>허용</b>하세요. 그 아이콘이 없으면 크롬 <b>설정 → 사이트 설정 → 위치</b>에서 허용합니다.</li>
+        <li><b>실내·지하에서 느리거나 안 잡힐 때</b> — 바로 옆 <b>[📍 지도에서 직접 찍기]</b> 버튼을 누르거나 검색창에 동네·건물명을 넣어 기준점을 찍으면, GPS와 <b>똑같이 반경 3km</b>가 조회됩니다.</li>
       </ul>
     </div>
 
