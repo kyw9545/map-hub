@@ -1941,19 +1941,35 @@ function walletBadgeFor(s){
 /* 지도 길찾기 링크 — 지금 탭 상태대로 출발·경유·도착을 미리 채워 넘깁니다.
    이름에 든 , 와 / 는 네이버·카카오 URL 구분자와 부딪히므로 공백으로 바꿉니다. */
 function urlNm(n){ return encodeURIComponent(String(n || '').replace(/[,/]/g, ' ').trim()); }
+/* 검색용 상호 — '감천'처럼 주유소/충전소가 빠진 이름은 가맹점명(pay_name)이나 업종을 붙여
+   '감천주유소'로 만듭니다. 오피넷·가맹점 등록 상호가 지도에 실제로 찍히는 이름입니다. */
+function searchName(s){
+  const nm = String(s.name || '').trim();
+  const pay = String(s.pay_name || '').trim();
+  if(/주유소|충전소/.test(nm)) return nm;
+  const payCore = pay.replace(/주유소|충전소/g, '').trim();
+  if(pay && /주유소|충전소/.test(pay) && nm && (pay.indexOf(nm) >= 0 || (payCore && nm.indexOf(payCore) >= 0))) return pay;
+  return nm + (s.kind || '주유소');
+}
+/* 검색어 = 도로명 주소(괄호 동 이름은 뺌) + 상호. 좌표 핀 대신 검색 결과로 열어
+   지도에 등록된 실제 상호 핀을 찾습니다. */
+function searchQuery(s){
+  const addr = String(s.addr || '').replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+  const nm = searchName(s);
+  return addr ? addr + ' ' + nm : nm;
+}
 function appSchemeNaver(s){
-  const nm = urlNm(s.name);
   if(st.tab === 'route' && st.fr && st.to && isFinite(st.fr.lat)){
     return 'nmap://route/car?slat=' + st.fr.lat + '&slng=' + st.fr.lng + '&sname=' + urlNm(st.fr.name)
-      + '&dlat=' + s.lat + '&dlng=' + s.lng + '&dname=' + nm + '&appname=kr.pickle.fuel';
+      + '&dlat=' + s.lat + '&dlng=' + s.lng + '&dname=' + urlNm(searchName(s)) + '&appname=kr.pickle.fuel';
   }
-  return 'nmap://place?lat=' + s.lat + '&lng=' + s.lng + '&name=' + nm + '&appname=kr.pickle.fuel';
+  return 'nmap://search?query=' + encodeURIComponent(searchQuery(s)) + '&appname=kr.pickle.fuel';
 }
 function appSchemeKakao(s){
   if(st.tab === 'route' && st.fr && st.to && isFinite(st.fr.lat)){
     return 'kakaomap://route?sp=' + st.fr.lat + ',' + st.fr.lng + '&ep=' + s.lat + ',' + s.lng + '&by=car';
   }
-  return 'kakaomap://place?lat=' + s.lat + '&lng=' + s.lng + '&name=' + urlNm(s.name);
+  return 'kakaomap://search?q=' + encodeURIComponent(searchQuery(s)) + '&p=' + s.lat + ',' + s.lng;
 }
 function mapWebLinks(s){
   const nm = urlNm(s.name);
@@ -1975,13 +1991,11 @@ function mapWebLinks(s){
       route: true
     };
   }
-  /* 장소 기준(또는 출발·도착이 덜 정해진 경로 탭) → 이 주유소가 도착지 */
+  /* 장소 기준(또는 출발·도착이 덜 정해진 경로 탭) → 주소+상호 검색 결과로 엽니다 */
+  const q = encodeURIComponent(searchQuery(s));
   return {
-    naver: g
-      ? 'https://map.naver.com/p/directions/' + g.lng + ',' + g.lat + ',' + urlNm('내 위치') + ',,'
-        + '/' + s.lng + ',' + s.lat + ',' + nm + ',,' + '/car'
-      : 'https://map.naver.com/p/directions/-/' + s.lng + ',' + s.lat + ',' + nm + ',,' + '/-/car',
-    kakao: 'https://map.kakao.com/link/to/' + nm + ',' + s.lat + ',' + s.lng,
+    naver: 'https://map.naver.com/p/search/' + q,
+    kakao: 'https://map.kakao.com/link/search/' + q,
     route: false
   };
 }
