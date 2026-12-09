@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>울산·부산 주유 지도 · 장소 3km / 경로 200m</title>
+<title>파인앤유 · 울산·부산 주유 지도</title>
 <meta name="description" content="울산·부산 주유소를 지역화폐·네이버페이 혜택까지 계산한 체감가로 비교합니다.">
 <!-- 홈 화면에 추가하면 주소창 없는 앱 화면으로 열립니다 (PWA) — 2026-12-09 -->
 <meta name="theme-color" content="#f8f4ea">
@@ -11,12 +11,13 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="주유 지도">
-<meta name="application-name" content="주유 지도">
+<meta name="apple-mobile-web-app-title" content="파인앤유">
+<meta name="application-name" content="파인앤유">
 <link rel="manifest" href="manifest-fuel.json">
-<link rel="icon" type="image/svg+xml" href="icon-fuel.svg">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-fuel-192.png">
-<link rel="apple-touch-icon" href="icon-fuel-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/fuel-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icons/fuel-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/fuel-180.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/fuel-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
@@ -258,6 +259,24 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,#EEDFBB 64%,#
 .homesc .hsx{border:1px solid var(--line2);background:#fff;border-radius:999px;padding:3px 10px;
   font-size:11px;color:var(--ink2);cursor:pointer;flex:0 0 auto;line-height:1.5}
 .homesc .hsx:hover{background:var(--gold-soft);border-color:var(--gold-line);color:var(--gold)}
+.homesc .hslead{margin:0 0 8px;font-size:11.5px;line-height:1.5;color:var(--ink2)}
+.homesc .hslead b{color:var(--ink)}
+.hsinstall{display:block;width:100%;border:0;border-radius:12px;padding:11px 12px;margin:0 0 9px;
+  font-family:inherit;font-size:13.5px;font-weight:700;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#4E8FAE,#3B6E8E);box-shadow:0 3px 8px -3px rgba(46,90,115,.6)}
+.hsinstall[hidden]{display:none}
+.hsinstall:active{transform:translateY(1px)}
+.hsfall{font-size:11.5px;line-height:1.5;color:#8E4326;background:#FFF7EF;border:1px solid #E6C9B6;
+  border-radius:10px;padding:7px 9px;margin:0 0 9px}
+.hsfall[hidden]{display:none}
+.hsfall b{color:#A2401F}
+.hsicon{margin-top:9px;border-top:1px dashed var(--line2);padding-top:8px}
+.hsicon summary{font-size:11.5px;font-weight:700;color:var(--ink2);cursor:pointer;list-style:none}
+.hsicon summary::-webkit-details-marker{display:none}
+.hsicon summary::after{content:" ＋";color:var(--ink3);font-weight:400}
+.hsicon[open] summary::after{content:" －"}
+.hsicon p{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:var(--ink3)}
+.hsicon b{color:var(--ink2)}
 .hssteps{list-style:none;margin:0;padding:0;display:grid;gap:7px}
 .hssteps li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:7px;font-size:12px;color:var(--ink);line-height:1.5}
 .hssteps .n{width:18px;height:18px;border-radius:50%;background:var(--em-soft);border:1px solid #CFE4D8;
@@ -812,15 +831,22 @@ footer b{color:var(--ink2);font-weight:700}
     </div>
   </details>
 
-  <section class="homesc" id="homeSc" aria-label="홈 화면에 추가하는 방법">
+  <section class="homesc" id="homeSc" aria-label="앱으로 설치하는 방법">
     <div class="hstop">
-      <b class="t">📱 홈 화면에 앱처럼 추가하기</b>
+      <b class="t">📱 파인앤유, 홈 화면에 앱으로</b>
       <button type="button" class="hsx" id="hsHide">숨기기</button>
     </div>
-    <ol class="hssteps">
-      <li><span class="n">1</span><div>카톡에서 열었다면 먼저 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 <b>삼성인터넷·크롬·Safari</b> 중 하나로 엽니다.<small>카톡 안에서는 홈 화면 추가 메뉴가 없습니다.</small></div></li>
-      <li><span class="n">2</span><div>브라우저 메뉴에서 <b>홈 화면에 추가</b>를 고릅니다.<small>삼성인터넷은 <b>현재 페이지 추가 → 홈 화면</b>, 아이폰 Safari는 아래 <b>공유(□↑) → 홈 화면에 추가</b></small></div></li>
+    <p class="hslead">아이콘만 눌러 <b>주소창 없는 앱 화면</b>으로 열립니다. 주유 기록·차계부도 이 앱 안에 그대로 남습니다.</p>
+    <button type="button" class="hsinstall" id="hsInstall" hidden>📲 앱으로 설치하기</button>
+    <div class="hsfall" id="hsFall" hidden>이 브라우저에서는 설치 창이 안 뜹니다. <b>오른쪽 위 ⋮ → 홈 화면에 추가</b>를 눌러 주세요.</div>
+    <ol class="hssteps" id="hsSteps">
+      <li><span class="n">1</span><div>카톡에서 열었다면 먼저 <b>⋮ → 다른 브라우저로 열기</b>를 눌러 <b>삼성인터넷·크롬·Safari</b> 중 하나로 엽니다.<small>카톡 안에서는 <b>앱으로 설치하기</b>도, 홈 화면 추가 메뉴도 없습니다.</small></div></li>
+      <li><span class="n">2</span><div>위의 <b>📲 앱으로 설치하기</b>를 누르거나, 브라우저 메뉴에서 <b>홈 화면에 추가</b>를 고릅니다.<small>삼성인터넷은 <b>현재 페이지 추가 → 홈 화면</b>, 아이폰 Safari는 <b>공유(□↑) → 홈 화면에 추가</b></small></div></li>
     </ol>
+    <details class="hsicon">
+      <summary>내 사진으로 아이콘 바꾸는 법</summary>
+      <p>홈 화면에 추가한 뒤 <b>삼성 굿락(Good Lock) → Theme Park → 아이콘</b>에서 갤러리 사진을 골라 아이콘으로 바꿀 수 있습니다. 굿락은 갤럭시 스토어에서 받는 삼성 앱이고, 갤럭시에서만 됩니다.</p>
+    </details>
     <p class="hsnote">한 번 추가해 두면 아이콘만 눌러 바로 열 수 있어요. 숨기면 이 안내는 다시 나오지 않습니다.</p>
   </section>
 
@@ -2672,6 +2698,33 @@ function init(){
     hsSync();
   };
 
+  /* 앱으로 설치하기 — 지원 브라우저는 바로 설치 창, 그 밖에는 ⋮ 안내로 넘깁니다 */
+  const hsInstall = $('hsInstall'), hsFall = $('hsFall'), hsSteps = $('hsSteps');
+  if(hsInstall && bipEvent) hsInstall.hidden = false;
+  function hsOpenSteps(msg){
+    if(hsFall) hsFall.hidden = false;
+    if(hsSteps) hsSteps.hidden = false;
+    if(hsBox){ hsBox.hidden = false; try{ hsBox.scrollIntoView({block:'center', behavior:'smooth'}); }catch(e){} }
+    if(msg) toast(msg);
+  }
+  if(hsInstall) hsInstall.onclick = async ()=>{
+    if(bipEvent && bipEvent.prompt){
+      const ev = bipEvent; bipEvent = null;
+      try{ ev.prompt(); }catch(e){}
+      let ch = null; try{ ch = await ev.userChoice; }catch(e){}
+      if(ch && ch.outcome === 'accepted'){
+        if(hsBox) hsBox.hidden = true;
+        try{ localStorage.setItem(HSKEY, '1'); }catch(e){}
+        hsSync();
+        toast('설치를 시작했습니다 · 홈 화면의 파인앤유 아이콘으로 열려요');
+      } else {
+        hsOpenSteps('오른쪽 위 ⋮ → 홈 화면에 추가로도 설치할 수 있습니다');
+      }
+      return;
+    }
+    hsOpenSteps('오른쪽 위 ⋮ → 홈 화면에 추가를 눌러 주세요');
+  };
+
   /* 카드 버튼 */
   $('list').addEventListener('click', e=>{
     const fv = e.target.closest('[data-fav]');
@@ -3499,6 +3552,24 @@ function backupRestore(file){
   }
 })();
 
+
+/* 앱 설치(PWA) — 2026-12-09
+   크롬·삼성인터넷이 '설치할 수 있다'고 알려 오면(beforeinstallprompt) 그 이벤트를 잡아 두었다가
+   [📲 앱으로 설치하기]를 눌렀을 때 그대로 띄웁니다. 안드로이드 크롬은 주소창 없는 앱으로 설치됩니다. */
+let bipEvent = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  bipEvent = e;
+  const b = document.getElementById('hsInstall');
+  if(b) b.hidden = false;
+  const f = document.getElementById('hsFall');
+  if(f) f.hidden = true;
+});
+window.addEventListener('appinstalled', function(){
+  try{ localStorage.setItem(HSKEY, '1'); }catch(e){}
+  const box = document.getElementById('homeSc'); if(box) box.hidden = true;
+  const show = document.getElementById('hsShow'); if(show) show.hidden = false;
+});
 
 /* 홈 화면 앱(PWA) — 캐시 없는 서비스 워커. 실패해도 화면은 그대로 동작합니다. */
 if('serviceWorker' in navigator){
