@@ -341,8 +341,8 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,#EEDFBB 64%,#
 .mapcard.zoomed{border-color:#D9C9A8}
 
 /* ---------- 주유소 카드 ---------- */
-#list{display:grid;grid-template-columns:1fr;gap:8px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:11px 12px 9px;
+#list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:11px 12px 9px;min-width:0;
   display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:9px;align-items:start;position:relative}
 .card.best{border-color:#CFE4D8;background:linear-gradient(180deg,#FCFEFC,#FFFCF6)}
 .card.flash{box-shadow:0 0 0 3px rgba(192,80,44,.28)}
@@ -902,6 +902,36 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
 .card.slim .ctags span{font-size:9.5px;padding:1px 5px}
 .card.slim .cacts{margin-top:6px;padding-top:6px;gap:5px}
 .card.slim .cacts button,.card.slim .cacts a.mapl,.card.slim .cacts a.repl{padding:2px 9px;font-size:11px}
+
+/* ===== 2026-12-09 · ③ 360px에서 카드 오른쪽(가격·▾) 잘림 방지 =====
+   그리드 1fr 은 내용 최소폭이 크면 열이 컨테이너보다 넓어져 카드가 오른쪽으로 삐져나갑니다.
+   minmax(0,1fr) + 카드 min-width:0 으로 폭을 컨테이너에 고정하고, 이름만 말줄임합니다. */
+#list{grid-template-columns:minmax(0,1fr)}
+.card.slim{min-width:0;max-width:100%;overflow:hidden}
+.card.slim .s1,.card.slim .s2{max-width:100%}
+.card.slim .snm{flex:1 1 0;min-width:0}
+.card.slim .chip{flex:0 0 auto;max-width:none}
+.card.slim .seff,.card.slim .schev,.card.slim .mini,.card.slim .sop,.card.slim .sdist{flex:0 0 auto}
+
+/* ===== 2026-12-09 · ④ 유종 선택 — 항상 보이는 한 줄 ===== */
+.fuelbar{display:flex;align-items:center;gap:8px;min-width:0;background:var(--paper);border:1px solid var(--line);
+  border-radius:14px;box-shadow:var(--sh);padding:7px 10px;margin:0 0 10px}
+.fuelbar .lb{flex:0 0 auto;font-size:11.5px;font-weight:700;color:var(--ink3);letter-spacing:-.01em;line-height:1}
+.fuelbar .seg{flex:1 1 auto;min-width:0}
+.fuelbar .seg button{padding:6px 2px;font-size:12px;line-height:1.35}
+
+@media (max-width:400px){
+  .wrap{padding:14px 10px 0}
+  .card.slim{padding:7px 9px}
+  .card.slim .s1{gap:5px}
+  .card.slim .s2{gap:3px;padding-left:25px}
+  .card.slim .seff{font-size:15.5px}
+  .setupbar{padding:9px 10px;gap:5px}
+  .setupbar .sbk{font-size:10.5px}
+  .setupbar .sbg{padding:2px 7px;font-size:10.5px}
+  .fuelbar{padding:6px 8px;gap:6px}
+  .fuelbar .seg button{font-size:11.5px}
+}
 @media (max-width:359px){
   .card.slim .s2{padding-left:0}
   .card.slim .sbr{display:none}
@@ -937,8 +967,8 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
   <!-- ============ 혜택 설정 ============ -->
   <section class="panel setup collapsed" id="benefitPanel" aria-label="혜택 설정">
     <button type="button" class="setupbar" id="benefitBar" aria-expanded="false" aria-controls="setupBody">
-      <span class="sbi" aria-hidden="true">⚙️</span>
-      <span class="sbk" id="benefitSummary">울산페이 10% · 동백전 10% · N페이 ON · 휘발유</span>
+      <span class="sbi" aria-hidden="true">💳</span>
+      <span class="sbk" id="benefitSummary">혜택 설정 · 울산페이 10% · 동백전 10% · N페이 ON</span>
       <span class="sbg">설정 <i id="benefitChev" aria-hidden="true">▾</i></span>
     </button>
     <div class="setupbody" id="setupBody">
@@ -1003,17 +1033,19 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
       </ul>
     </details>
 
-    <div class="fuelrow">
-      <span class="lb">유종</span>
-      <div class="seg" id="fuelSeg">
-        <button type="button" data-f="gasoline" class="on">휘발유</button>
-        <button type="button" data-f="diesel">경유</button>
-        <button type="button" data-f="premium">고급휘발유</button>
-        <button type="button" data-f="lpg">LPG</button>
-      </div>
-    </div>
     </div><!-- /setupBody -->
   </section>
+
+  <!-- ===== 유종 선택 — 접히지 않고 항상 보이는 줄 (2026-12-09) ===== -->
+  <div class="fuelbar" role="group" aria-label="유종 선택">
+    <span class="lb">유종</span>
+    <div class="seg" id="fuelSeg">
+      <button type="button" data-f="gasoline" class="on">휘발유</button>
+      <button type="button" data-f="diesel">경유</button>
+      <button type="button" data-f="premium">고급휘발유</button>
+      <button type="button" data-f="lpg">LPG</button>
+    </div>
+  </div>
 
   <!-- ============ 현장 적립 미적용 안내 · 제보 (2026-12-09) ============ -->
   <div class="repnote" role="note">
@@ -2272,10 +2304,10 @@ function cardHTML(row, i){
 /* 1줄 혜택 요약 바 · 카드 접기/펼치기 */
 function benefitSummaryText(){
   const parts = [
+    '혜택 설정',
     st.payOnU ? '울산페이 ' + st.rateU + '%' : '울산페이 OFF',
     st.payOnB ? '동백전 ' + st.rateB + '%' : '동백전 OFF',
-    st.gsOn ? 'N페이 ON' : 'N페이 OFF',
-    FUELNAME[st.fuel] || '휘발유'
+    st.gsOn ? 'N페이 ON' : 'N페이 OFF'
   ];
   return parts.join(' · ');
 }

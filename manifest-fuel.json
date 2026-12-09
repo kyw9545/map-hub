@@ -6,7 +6,7 @@
   "dir": "ltr",
   "id": "/map-hub/fuel.html",
   "start_url": "/map-hub/fuel.html",
-  "scope": "/map-hub/",
+  "scope": "/map-hub/fuel.html",
   "display": "standalone",
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
