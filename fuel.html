@@ -616,8 +616,9 @@ footer b{color:var(--ink2);font-weight:700}
   box-shadow:0 2px 9px rgba(23,105,78,.45),0 0 0 2px rgba(180,134,59,.55);z-index:2}
 .pinwrap .pp.best small{color:#E7D9B4}
 .pinwrap .pp.best:after{border-color:#0E4A36}
-.pinwrap .pp.best:before{content:"1등";position:absolute;left:50%;top:-13px;transform:translateX(-50%);
-  font-family:var(--hand);font-size:10px;font-weight:700;color:#B4863B;text-shadow:0 1px 0 #FFFCF6}
+.pinwrap .pp.best:before{content:"1등";position:absolute;left:50%;top:-14px;transform:translateX(-50%);
+  font-family:var(--hand);font-size:9.5px;font-weight:700;color:#8A6417;line-height:1.4;
+  background:#FFF7E3;border:1px solid #E4CF9C;border-radius:5px;padding:0 3px;white-space:nowrap;z-index:3}
 .pinwrap .pp.on{background:#241F1A;border-color:#241F1A;color:#FFF8EA}
 .pinwrap .pp.on small{color:#D8CCB8}
 
@@ -2335,7 +2336,7 @@ function mpTryLeaf(){
   if(!MP.map){
     try{
       const idx = Math.min(MP.tryN, TILE_URLS.length - 1);
-      MP.map = L.map(box, {zoomControl:false, attributionControl:true, preferCanvas:true});
+      MP.map = L.map(box, {zoomControl:false, attributionControl:true, preferCanvas:true, zoomSnap:0.5, zoomDelta:0.5});
       MP.map.attributionControl.setPrefix('');
       MP.map.setView([35.50, 129.25], 10);
       MP.tiles = L.tileLayer(TILE_URLS[idx], {
@@ -2495,8 +2496,8 @@ function mpRenderBody(refit){
       const pt = m.latLngToContainerPoint([s.lat, s.lng]);
       const best = i === 0 && !pinOn;
       const label = won(Math.round(effPrice(s)));
-      const w = 16 + label.length * 6.0, h = 20;
-      const box = {x0: pt.x - w / 2, y0: pt.y - h - 3, x1: pt.x + w / 2, y1: pt.y + 3};
+      const w = 13 + label.length * 5.4, h = 17;
+      const box = {x0: pt.x - w / 2, y0: pt.y - h - 2, x1: pt.x + w / 2, y1: pt.y + 1};
       const clash = !best && placed.some(q => !(box.x1 < q.x0 || box.x0 > q.x1 || box.y1 < q.y0 || box.y0 > q.y1));
       if(clash || pt.x < -40 || pt.y < -24 || pt.x > size.x + 40 || pt.y > size.y + 24){
         L.circleMarker([s.lat, s.lng], {radius:4, color:'#fff', weight:1,
