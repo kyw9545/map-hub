@@ -797,6 +797,27 @@ footer b{color:var(--ink2);font-weight:700}
 .payoffnote b{color:var(--ink2);font-weight:700}
 .chip.off{opacity:.55;border-style:dashed !important}
 </style>
+<style>
+/* 2026-12-09 · 현장 적립 미적용 안내 + 제보(Google 폼) */
+.repnote{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  margin:-2px 0 10px;padding:8px 11px;border:1px dashed #E3D9C4;border-radius:14px;background:#FCFAF4}
+.repnote .rntext{flex:1 1 190px;font-size:11.5px;line-height:1.5;color:var(--ink3);letter-spacing:-.01em}
+.repnote .rnlink{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;text-decoration:none;
+  border:1px solid #CFE4D8;background:var(--em-soft);color:#0F5C3E;border-radius:999px;padding:4px 11px;
+  font-size:11.5px;font-weight:700;line-height:1.45}
+.repnote .rnlink:hover{background:#DCEEE3;border-color:#B9D9C7}
+.repchip{display:inline-flex;align-items:center;gap:5px;text-decoration:none;border:1px solid #CFE4D8;
+  background:#F1F8F4;color:#0F5C3E;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;
+  line-height:1.45;white-space:nowrap;box-shadow:0 2px 6px -4px rgba(20,80,55,.55)}
+.repchip:hover{background:#E2F1E8;border-color:#B9D9C7}
+.repchip:active{transform:translateY(1px)}
+footer .frep{color:#0F5C3E;font-weight:700;border-bottom:1px solid #CFE4D8;text-decoration:none;white-space:nowrap}
+footer .frep:hover{border-bottom-color:#0F5C3E}
+@media (max-width:400px){
+  .sharebar .sbn{display:none}
+  .sharebar{gap:6px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -820,6 +841,7 @@ footer b{color:var(--ink2);font-weight:700}
     <div class="sharebar">
       <span class="sbn">친구·가족에게 지도 보내기</span>
       <button type="button" class="sharechip" id="shareBtn">💬 카톡·링크 공유</button>
+      <a class="repchip" href="https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform" target="_blank" rel="noopener">💬 적립 안 됨 제보</a>
     </div>
   </header>
 
@@ -896,6 +918,12 @@ footer b{color:var(--ink2);font-weight:700}
       </div>
     </div>
   </section>
+
+  <!-- ============ 현장 적립 미적용 안내 · 제보 (2026-12-09) ============ -->
+  <div class="repnote" role="note">
+    <span class="rntext">※ 현장 단말기(리더기) 차이·변경 등으로 실제 적립(혜택)이 적용되지 않을 수 있습니다.</span>
+    <a class="rnlink" href="https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform" target="_blank" rel="noopener">💬 적립 안 됨 제보</a>
+  </div>
 
   <!-- ============ 탭 ============ -->
   <nav class="tabs" role="tablist" aria-label="찾는 방식">
@@ -1126,7 +1154,8 @@ footer b{color:var(--ink2);font-weight:700}
     <b>경로</b> · OSRM 실제 도로 주행(대체 경로 함께 비교). 주유소가 경로 좌표에서 200m 안에 있는지만 봅니다.<br>
     <b>좌표</b> · 울산은 오피넷 KATECH 좌표, 부산 가맹 주유소는 동백전 등록 좌표, 나머지는 OpenStreetMap 좌표로 일부는 근사값입니다.<br>
     <b>내 위치</b> · <b>📍 내 현재 위치 (GPS)</b>를 누를 때만 휴대폰 위치를 한 번 받아 기준점으로 쓰고, 그 좌표는 서버로 보내지 않습니다. 실내·지하에서는 정확도가 수백 m까지 벌어져 반경 3km 결과가 어긋날 수 있고, 이때는 <b>📍 지도에서 직접 찍기</b>가 더 정확합니다.<br>
-    <b>장소</b> · 내장 장소 <span id="placeN">5,000</span>여 곳(관공서·복지시설·학교·병원·아파트·시장·역·동 등)은 OpenStreetMap 기여자 데이터(ODbL)와 통계청 시군구 경계로 정리했습니다. 검색에 없는 곳은 <b>📍 지도에서 직접 찍기</b>로 기준점을 잡을 수 있습니다.
+    <b>장소</b> · 내장 장소 <span id="placeN">5,000</span>여 곳(관공서·복지시설·학교·병원·아파트·시장·역·동 등)은 OpenStreetMap 기여자 데이터(ODbL)와 통계청 시군구 경계로 정리했습니다. 검색에 없는 곳은 <b>📍 지도에서 직접 찍기</b>로 기준점을 잡을 수 있습니다.<br>
+    <b>제보</b> · 현장 단말기(리더기) 차이·변경으로 적립(혜택)이 적용되지 않은 경우 <a class="frep" href="https://docs.google.com/forms/d/e/1FAIpQLSc3dyh0YrZpzpZQyzU8DxH_Jrc0s4LRi3eToRwoLH68ml2PXQ/viewform" target="_blank" rel="noopener">💬 적립 안 됨 제보</a>로 알려주시면 확인해서 반영하겠습니다.
     <button type="button" class="hslink" id="hsShow" hidden>📱 홈 화면 추가 안내 다시 보기</button>
   </footer>
 </div>
