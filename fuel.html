@@ -20,7 +20,9 @@
 <link rel="apple-touch-icon" sizes="192x192" href="icons/fuel-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&family=Gaegu:wght@400;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
 :root{
   --bg:#F6F1E7; --paper:#FFFCF6; --paper2:#FBF6EC;
@@ -31,6 +33,7 @@
   --pin:#C0502C; --pin-soft:#FBEDE7;
   --blue:#3B6E8E; --blue-soft:#E9F2F7;
   --serif:"Gowun Batang","Nanum Myeongjo","Noto Serif KR",Georgia,serif;
+  --logo:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --sans:"Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --hand:"Gaegu",cursive;
   --sh:0 14px 34px -26px rgba(58,44,28,.5);
@@ -48,23 +51,19 @@ h1,h2,h3,h4{font-family:var(--serif);margin:0;letter-spacing:-.02em}
 /* ---------- header ---------- */
 header{padding:2px 2px 10px}
 /* 상단 브랜드 블록 (2026-12-09) — 캐릭터 뱃지 · 파인앤유 · made by woo */
-.brandlock{display:flex;align-items:center;gap:10px;margin:0 0 9px}
+.brandlock{display:flex;align-items:center;gap:10px;margin:0 0 9px;width:100%}
 .brandlock .mascot{width:56px;height:56px;flex:0 0 auto;border-radius:50%;object-fit:cover;background:#EAF6FE;
   border:2.5px solid #fff;
   box-shadow:0 7px 18px -9px rgba(2,132,199,.9),0 0 0 1px rgba(2,132,199,.16),0 0 0 5px rgba(56,189,248,.10)}
-.brandlock .brandtext{display:flex;flex-direction:column;min-width:0;line-height:1}
-.brandlock .brandtitle{font-family:var(--serif);font-weight:700;letter-spacing:-.035em;
-  font-size:clamp(27px,7.7vw,35px);color:#0284C7;padding-right:2px}
-@supports ((-webkit-background-clip:text) or (background-clip:text)){
-  .brandlock .brandtitle{background:linear-gradient(135deg,#38BDF8 0%,#0EA5E9 38%,#0284C7 72%,#0369A1 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-}
-.brandlock .bywoo{font-family:"Dancing Script",var(--hand),cursive;font-weight:700;font-size:19px;
-  color:#0EA5E9;opacity:.92;margin-top:5px;letter-spacing:.005em;white-space:nowrap}
+.brandlock .brandtext{display:flex;flex-direction:row;align-items:baseline;flex:1 1 auto;min-width:0;line-height:1}
+.brandlock .brandtitle{font-family:var(--logo);font-weight:800;letter-spacing:-.05em;
+  font-size:clamp(27px,7.7vw,35px);line-height:1.04;color:#0369A1;white-space:nowrap}
+.brandlock .bywoo{font-family:"Dancing Script",var(--hand),cursive;font-weight:500;font-size:16px;
+  color:#5B6B7C;margin:0 0 0 11px;position:relative;top:-1px;letter-spacing:.015em;white-space:nowrap}
 @media (max-width:359px){
   .brandlock{gap:8px}
   .brandlock .mascot{width:48px;height:48px}
-  .brandlock .bywoo{font-size:17px}
+  .brandlock .bywoo{font-size:14.5px}
 }
 .eyebrow{font-family:var(--hand);font-size:14px;letter-spacing:.14em;color:var(--gold);font-weight:700}
 h1{font-size:clamp(19px,5vw,25px);line-height:1.3;margin:3px 0 5px}
