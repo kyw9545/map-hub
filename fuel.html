@@ -1566,9 +1566,9 @@ function renderCards(rows){
       if(st.pin && st.pin.on){ el.innerHTML = emptyHTML('지도를 눌러 기준점을 찍으세요.', '찍은 자리를 중심으로 반경 3km 주유소를 바로 계산합니다.'); return; }
       el.innerHTML = st.place
         ? (st.place.gps
-            ? emptyHTML('지금 위치 반경 3km 안에 <b>' + FUELNAME[st.fuel] + '</b>을 파는 주유소가 없습니다.',
+            ? emptyHTML('지금 위치에서 반경 3km 안에 <b>' + FUELNAME[st.fuel] + '</b>를 파는 주유소가 없습니다.',
                 '지금 위치가 이 지도(울산·부산) 자료 범위 밖일 수 있습니다. 장소를 직접 골라 보세요.')
-            : emptyHTML(`반경 3km 안에 <b>${FUELNAME[st.fuel]}</b>을 파는 주유소가 없습니다.`, '다른 장소를 찾거나 유종을 바꿔 보세요.'))
+            : emptyHTML(`반경 3km 안에 <b>${FUELNAME[st.fuel]}</b>를 파는 주유소가 없습니다.`, '다른 장소를 찾거나 유종을 바꿔 보세요.'))
         : emptyHTML('위 검색창에 장소를 입력하거나 <b>📍 지도에서 직접 찍기</b>로 위치를 찍어 <b>반경 3km</b> 주유소를 확인하세요.');
     } else {
       el.innerHTML = st.route
