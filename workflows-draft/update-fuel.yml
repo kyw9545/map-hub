@@ -1,0 +1,68 @@
+# 주유소 유가 자동 갱신 — 하루 2회 (한국시간 06:30 · 17:30)
+#
+# GitHub 웹에서 이 저장소 → Add file → Create new file → 이름에
+# `.github/workflows/update-fuel.yml` 을 넣고 이 내용을 그대로 붙여 넣으면 됩니다.
+# (GitHub App 토큰에 workflows 권한이 없어 이 파일만은 웹에서 직접 넣어야 합니다.)
+#
+# 필요한 것: 저장소 Settings → Actions → General → Workflow permissions 가
+#            "Read and write permissions" 여야 커밋을 되돌려 올릴 수 있습니다.
+# 참고: GitHub 는 저장소에 60일 동안 커밋이 없으면 예약 실행을 잠시 멈춥니다.
+#       그때 Actions 탭에서 워크플로를 한 번 열어 Enable 시키면 다시 돕니다.
+name: 주유소 유가 자동 갱신
+
+on:
+  schedule:
+    # cron 은 UTC 기준입니다. 21:30 UTC = 다음 날 06:30 KST, 08:30 UTC = 17:30 KST
+    - cron: '30 21 * * *'
+    - cron: '30 8 * * *'
+  workflow_dispatch:        # 손으로 한 번 돌려 볼 때
+
+permissions:
+  contents: write
+
+concurrency:
+  group: fuel-price-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 받기 (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 오피넷 대기열(NetFunnel) 통과용 브라우저 준비
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: 오피넷 오늘자 유가로 fuel.html 갱신
+        run: python scripts/update_fuel_prices.py --html fuel.html --report /tmp/fuel-report.json
+
+      - name: 결과 요약 남기기
+        if: always()
+        run: |
+          test -f /tmp/fuel-report.json && cat /tmp/fuel-report.json || echo '보고서 없음'
+
+      - name: 바뀐 게 있으면 main 과 gh-pages 에 함께 커밋
+        run: |
+          set -e
+          git config user.name  "fuel-price-bot"
+          git config user.email "kyw9545@users.noreply.github.com"
+          if git diff --quiet -- fuel.html; then
+            echo "오늘은 바뀐 유가가 없습니다 — 커밋하지 않습니다"
+            exit 0
+          fi
+          git add fuel.html
+          git commit -m "fuel: 오피넷 $(TZ=Asia/Seoul date +%F) 유가 자동 갱신"
+          git push origin HEAD:main
+          git push origin HEAD:gh-pages

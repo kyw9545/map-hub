@@ -2,3 +2,6 @@ build.py
 lock_template.html
 verify/
 live/
+.cache/
+__pycache__/
+scripts/__pycache__/

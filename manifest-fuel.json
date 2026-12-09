@@ -1,0 +1,42 @@
+{
+  "name": "울산·부산 주유 지도",
+  "short_name": "주유 지도",
+  "description": "울산·부산 주유소를 지역화폐·네이버페이 혜택까지 계산한 체감가로 비교합니다.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "id": "/map-hub/fuel.html",
+  "start_url": "/map-hub/fuel.html",
+  "scope": "/map-hub/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#f8f4ea",
+  "theme_color": "#f8f4ea",
+  "categories": ["navigation", "travel", "utilities"],
+  "icons": [
+    {
+      "src": "icon-fuel-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-fuel-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-fuel-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-fuel.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
