@@ -2580,8 +2580,8 @@ function appSchemeNaver(s){
   return 'nmap://search?query=' + encodeURIComponent(searchQuery(s, 'naver')) + '&appname=kr.pickle.fuel';
 }
 function appSchemeKakao(s){
-  if(st.tab === 'route' && st.fr && st.to && isFinite(st.fr.lat)){
-    return 'kakaomap://route?sp=' + st.fr.lat + ',' + st.fr.lng + '&ep=' + s.lat + ',' + s.lng + '&by=car';
+  if(st.tab === 'route' && st.fr && st.to && isFinite(st.fr.lat) && isFinite(st.to.lat)){
+    return 'kakaomap://route?sp=' + st.fr.lat + ',' + st.fr.lng + '&vp=' + s.lat + ',' + s.lng + '&ep=' + st.to.lat + ',' + st.to.lng + '&vn=' + urlNm(searchName(s)) + '&by=car';
   }
   return 'kakaomap://search?q=' + encodeURIComponent(searchQuery(s, 'kakao')) + '&p=' + s.lat + ',' + s.lng;
 }
