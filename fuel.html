@@ -4951,7 +4951,7 @@ function renderGarage(){
 let mf = null;
 function mfInit(){
   const prev = lastOdoRec();
-  mf = {item:'엔진오일', cost:'30000', status:'교체완료', date:todayISO(), odo: prev?prev.odo:null, custom:''};
+  mf = {item:'엔진오일', cost:'30000', status:'교체완료', date:todayISO(), dateMode:'today', odo: prev?prev.odo:null, custom:''};
 }
 function curOdo(){
   const p = lastOdoRec(); return p ? p.odo : null;
@@ -5017,16 +5017,19 @@ function renderMaint(){
 function drawMaintForm(){
   if(!mf) mfInit();
   if(!mf.odo){ const co = curOdo(); if(co) mf.odo = co; }
+  if(!mf.date) mf.date = todayISO();
+  if(!mf.dateMode) mf.dateMode = (mf.date===ydayISO() ? 'yday' : (mf.date===todayISO() ? 'today' : 'pick'));
+  const dm = mf.dateMode;
   const costs = [['0','무료'],['30000','3만'],['50000','5만'],['100000','10만'],['150000','15만+'],['custom','직접']];
   $('maintForm').innerHTML = `
     <div class="frow"><span class="flab">정비 항목</span><div class="chips" id="mfItem">${MITEMS.map(it=>
       `<button type="button" data-mi="${it.k}" class="${mf.item===it.k?'on':''}">${it.ic} ${it.k}<small>${it.km?won(it.km)+'km':''}${it.km&&it.mo?' · ':''}${it.mo?it.mo+'개월':''}</small></button>`).join('')}</div></div>
     <div class="frow"><span class="flab">날짜</span><div class="chips" id="mfDate">
-      <button type="button" data-md="today" class="${mf.date===todayISO()?'on':''}">오늘</button>
-      <button type="button" data-md="yday" class="${mf.date===ydayISO()?'on':''}">어제</button>
-      <button type="button" data-md="pick" class="${mf.date!==todayISO()&&mf.date!==ydayISO()?'on':''}">날짜 선택</button>
-      <span style="font-size:11.5px;color:var(--ink3);align-self:center">${mf.date}</span></div>
-      <div class="odrow" id="mfDateRow" style="display:${(mf.date!==todayISO()&&mf.date!==ydayISO())?'flex':'none'};margin-top:6px"><input type="date" id="mfDatePick" value="${mf.date}" aria-label="정비 날짜"></div></div>
+      <button type="button" data-md="today" class="${dm==='today'?'on':''}">오늘</button>
+      <button type="button" data-md="yday" class="${dm==='yday'?'on':''}">어제</button>
+      <button type="button" data-md="pick" class="${dm==='pick'?'on':''}">날짜 선택</button>
+      <span id="mfDateTxt" style="font-size:11.5px;color:var(--ink3);align-self:center">${mf.date}</span></div>
+      <div class="odrow" id="mfDateRow" style="display:${dm==='pick'?'flex':'none'};margin-top:6px"><input type="date" id="mfDatePick" value="${mf.date}" aria-label="정비 날짜"></div></div>
     <div class="frow"><span class="flab">주행거리 <span>${mf.odo?'· '+won(mf.odo)+'km':''}</span></span><div class="odrow">
       <input id="mfOdo" inputmode="numeric" value="${mf.odo?mf.odo.toLocaleString('ko-KR'):''}" placeholder="계기판 km" aria-label="정비 시 주행거리">
       <button type="button" data-mo="100">+100</button><button type="button" data-mo="500">+500</button><button type="button" data-mo="1000">+1,000</button></div></div>
@@ -5044,29 +5047,44 @@ function drawMaintForm(){
   document.querySelectorAll('#mfItem [data-mi]').forEach(b=>b.onclick=()=>{ readInputs(); mf.item=b.dataset.mi; drawMaintForm(); });
   document.querySelectorAll('#mfDate [data-md]').forEach(b=>b.onclick=()=>{
     readInputs();
-    if(b.dataset.md==='today') mf.date=todayISO();
-    else if(b.dataset.md==='yday') mf.date=ydayISO();
+    const m = b.dataset.md;
+    mf.dateMode = m;
+    if(m==='today') mf.date=todayISO();
+    else if(m==='yday') mf.date=ydayISO();
     drawMaintForm();
+    if(m==='pick'){
+      const el2 = $('mfDatePick');
+      if(el2){ try{ el2.focus({preventScroll:true}); }catch(_){ } try{ if(el2.showPicker) el2.showPicker(); }catch(_){ } }
+    }
   });
   document.querySelectorAll('#mfCost [data-mc]').forEach(b=>b.onclick=()=>{ readInputs(); mf.cost=b.dataset.mc; drawMaintForm(); });
   document.querySelectorAll('#mfStatus [data-ms]').forEach(b=>b.onclick=()=>{ readInputs(); mf.status=b.dataset.ms; drawMaintForm(); });
   document.querySelectorAll('#mfForm [data-mo], #maintForm [data-mo]').forEach(b=>b.onclick=()=>{
     readInputs(); mf.odo = (mf.odo||curOdo()||0) + (+b.dataset.mo); drawMaintForm();
   });
-  const dp = $('mfDatePick'); if(dp) dp.onchange = ()=>{ mf.date = dp.value; drawMaintForm(); };
+  const dp = $('mfDatePick');
+  if(dp){
+    const onDate = ()=>{
+      if(!dp.value) return;
+      mf.date = dp.value; mf.dateMode = 'pick';
+      const t = $('mfDateTxt'); if(t) t.textContent = mf.date;
+    };
+    dp.onchange = onDate; dp.oninput = onDate;
+  }
   const save = $('mfSave'); if(save) save.onclick = saveMaint;
 }
 function ydayISO(){ const d=new Date(Date.now()-86400000); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function saveMaint(){
   if(!mf) mfInit();
   const o = $('mfOdo'); if(o) mf.odo = +numOnly(o.value) || null;
+  const dd = $('mfDatePick'); if(dd && dd.value) mf.date = dd.value;
   const cost = mf.cost==='custom' ? (+numOnly(mf.custom)||0) : (+mf.cost||0);
   const rec = {id:uid(), ts:new Date(mf.date+'T12:00:00').toISOString(), date:mf.date, item:mf.item,
     odo:mf.odo, cost:cost, status:mf.status};
   MAINT_LOG.push(rec);
   if(!lsSet(LSMAINT, MAINT_LOG)){ MAINT_LOG.pop(); return; }
   toast(mf.item+' 정비 기록 저장 · '+(cost>0?won(cost)+'원':'무료'));
-  mf = {item:mf.item, cost:'30000', status:'교체완료', date:todayISO(), odo:mf.odo||curOdo(), custom:''};
+  mf = {item:mf.item, cost:'30000', status:'교체완료', date:todayISO(), dateMode:'today', odo:mf.odo||curOdo(), custom:''};
   renderMaint();
 }
 
@@ -5263,7 +5281,7 @@ const EXP_KINDS = [
   {k:'주차', ic:'🅿️', opts:[[1000,'1천'],[2000,'2천'],[3000,'3천'],[5000,'5천']]},
   {k:'보험/자동차세', ic:'📄', opts:[[50000,'5만'],[100000,'10만'],[300000,'30만']]}
 ];
-let xp = {kind:'세차', cost:10000, custom:'', date:todayISO()};
+let xp = {kind:'세차', cost:10000, custom:'', date:todayISO(), dateMode:'today'};
 
 const monKey = ts => String(ts || '').slice(0, 7);
 const thisMon = () => todayISO().slice(0, 7);
@@ -5427,10 +5445,21 @@ function renderExp(){
 }
 function drawExpForm(){
   const el = $('expForm'); if (!el) return;
+  if (!xp.date) xp.date = todayISO();
+  if (!xp.dateMode) xp.dateMode = (xp.date === ydayISO() ? 'yday' : (xp.date === todayISO() ? 'today' : 'pick'));
+  const xdm = xp.dateMode;
   const cur = EXP_KINDS.find(x => x.k === xp.kind) || EXP_KINDS[0];
   el.innerHTML = `
     <div class="frow"><span class="flab">항목</span><div class="chips" id="xpKind">${EXP_KINDS.map(x =>
       `<button type="button" data-xk="${x.k}" class="${xp.kind === x.k ? 'on' : ''}">${x.ic} ${x.k}</button>`).join('')}</div></div>
+    <div class="frow"><span class="flab">날짜</span><div class="chips" id="xpDate">
+      <button type="button" data-xd="today" class="${xdm === 'today' ? 'on' : ''}">오늘</button>
+      <button type="button" data-xd="yday" class="${xdm === 'yday' ? 'on' : ''}">어제</button>
+      <button type="button" data-xd="pick" class="${xdm === 'pick' ? 'on' : ''}">날짜 선택</button>
+      <span id="xpDateTxt" style="font-size:11.5px;color:var(--ink3);align-self:center">${xp.date}</span></div>
+      <div class="odrow" id="xpDateRow" style="display:${xdm === 'pick' ? 'flex' : 'none'};margin-top:6px">
+        <input type="date" id="xpDatePick" value="${xp.date}" aria-label="유지비 날짜">
+      </div></div>
     <div class="frow"><span class="flab">금액</span><div class="chips" id="xpCost">${cur.opts.map(([v, t]) =>
       `<button type="button" data-xc="${v}" class="${xp.cost === v ? 'on' : ''}">${t}원</button>`).join('')}
       <button type="button" data-xc="custom" class="${xp.cost === 'custom' ? 'on' : ''}">직접</button></div>
@@ -5451,15 +5480,43 @@ function drawExpForm(){
     if (v === 'custom') setTimeout(() => { const i = $('xpCustom'); if (i) i.focus(); }, 30);
   });
   const cs = $('xpCustom'); if (cs) cs.oninput = e => { xp.custom = numOnly(e.target.value); };
+  document.querySelectorAll('#xpDate [data-xd]').forEach(b => b.onclick = () => {
+    const c = $('xpCustom'); if (c) xp.custom = numOnly(c.value);
+    const d = $('xpDatePick'); if (d && d.value) xp.date = d.value;
+    const m = b.dataset.xd;
+    xp.dateMode = m;
+    if (m === 'today') xp.date = todayISO();
+    else if (m === 'yday') xp.date = ydayISO();
+    drawExpForm();
+    if (m === 'pick') {
+      const el2 = $('xpDatePick');
+      if (el2) { try { el2.focus({preventScroll:true}); } catch(_) {} try { if (el2.showPicker) el2.showPicker(); } catch(_) {} }
+    }
+  });
+  const xdp = $('xpDatePick');
+  if (xdp) {
+    const onDate = () => {
+      if (!xdp.value) return;
+      xp.date = xdp.value; xp.dateMode = 'pick';
+      const t = $('xpDateTxt'); if (t) t.textContent = xp.date;
+    };
+    xdp.onchange = onDate; xdp.oninput = onDate;
+  }
   const sv = $('xpSave'); if (sv) sv.onclick = saveExp;
 }
 function saveExp(){
+  const c = $('xpCustom'); if (c) xp.custom = numOnly(c.value);
+  const d = $('xpDatePick'); if (d && d.value) xp.date = d.value;
   const cost = xp.cost === 'custom' ? (+numOnly(xp.custom) || 0) : (+xp.cost || 0);
   if (!(cost > 0)) { toast('금액을 골라 주세요'); return; }
-  const rec = {id: uid(), ts: new Date().toISOString(), date: todayISO(), kind: xp.kind, cost: cost};
+  const date = xp.date || todayISO();
+  const rec = {id: uid(), ts: new Date(date + 'T12:00:00').toISOString(), date: date, kind: xp.kind, cost: cost};
   EXP_LOG.push(rec);
   if (!lsSet(LSEXP, EXP_LOG)) { EXP_LOG.pop(); return; }
-  toast(xp.kind + ' ' + won(cost) + '원 기록 · 이번 달 총 유지비 ' + won(monthTotals().total) + '원');
+  toast(xp.kind + ' ' + won(cost) + '원 기록 · ' + (date === todayISO()
+    ? '이번 달 총 유지비 ' + won(monthTotals().total) + '원'
+    : date + ' 기록 · 이번 달 총 유지비 ' + won(monthTotals().total) + '원'));
+  xp.date = todayISO(); xp.dateMode = 'today';
   drawExpForm(); renderExp();
 }
 
