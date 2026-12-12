@@ -397,7 +397,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 64%,#EEDFBB 64%,#
 .more button{border:1px solid var(--line2);background:var(--paper);border-radius:10px;padding:8px 18px;font-size:12.5px;cursor:pointer}
 
 /* ---------- 내 차 서랍 ---------- */
-.garage{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.garage{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:60px}
 .garage>summary{list-style:none;cursor:pointer;padding:14px 15px;display:flex;align-items:center;gap:9px}
 .garage>summary::-webkit-details-marker{display:none}
 .garage>summary .gi{font-size:18px}
@@ -1083,6 +1083,12 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
   white-space:nowrap;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px -4px rgba(90,70,30,.5)}
 .helpchip:hover{background:#FAF2E1;border-color:#D8C8A9}
 .helpchip:active{transform:translateY(1px)}
+/* 2026-12-12 · 내 차 관리 바로가기 칩 */
+.garchip{display:inline-flex;align-items:center;gap:5px;border:1px solid #BEDCC9;background:#EFF7F2;
+  color:#17694E;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:700;line-height:1.45;
+  white-space:nowrap;font-family:inherit;cursor:pointer;box-shadow:0 2px 6px -4px rgba(20,80,55,.55)}
+.garchip:hover{background:#E1F1E8;border-color:#A9D3BC}
+.garchip:active{transform:translateY(1px)}
 .modal.help{width:min(440px,93vw);padding:16px 15px 14px;max-height:86vh}
 .hhhead{font-family:var(--serif);font-size:16px;font-weight:700;letter-spacing:-.02em;padding-right:30px}
 .hhlead{margin:6px 0 12px;font-size:11.5px;line-height:1.55;color:var(--ink2)}
@@ -1145,6 +1151,7 @@ footer .frep:hover{border-bottom-color:#0F5C3E}
       <button type="button" class="sharechip" id="shareBtn">💬 카톡·링크 공유</button>
       <button type="button" class="repchip" data-repopen>💬 적립 안 됨 제보</button>
       <button type="button" class="helpchip" id="helpBtn">❓ 도움말</button>
+      <button type="button" class="garchip" id="garageJump">🧾 내 차 관리</button>
     </div>
     <!-- 2026-12-09 · 카톡 인앱브라우저에서 크롬으로 열기 (앱 설치 가능) -->
     <div class="ktbar" id="ktBar" hidden>
@@ -2009,8 +2016,10 @@ function payBadge(s, r){
   return {label:PAY_B + ' ' + r + '% · ' + pc + '%↓', sub:null,
           full:PAY_B + ' ' + r + '% · ' + pc + '%↓'};
 }
-function benefitOf(s){
-  const p = s[st.fuel];
+/* fuel 를 넘기지 않으면 화면의 선택 유종(st.fuel)을 씁니다.
+   주유 기록 시트처럼 화면 유종과 다른 유종으로 계산해야 할 때는 반드시 그 유종을 넘깁니다(2026-12-12). */
+function benefitOf(s, fuel){
+  const p = s[fuel || st.fuel];
   if(!p) return null;
   let best = null;
   const r = rateFor(s);
@@ -2052,13 +2061,14 @@ function cardCutFor(s){
   if(g !== 'ALL' && brandKeyOf(s) !== g) return 0;
   return cut;
 }
-function effPrice(s){
-  const b = benefitOf(s);
-  return b ? b.price : (s[st.fuel] || null);
+function effPrice(s, fuel){
+  const b = benefitOf(s, fuel);
+  return b ? b.price : (s[fuel || st.fuel] || null);
 }
-function savedOf(s, amt){
-  const p = s[st.fuel]; if(!p) return 0;
-  const e = effPrice(s); if(e == null) return 0;
+function savedOf(s, amt, fuel){
+  const f = fuel || st.fuel;
+  const p = s[f]; if(!p) return 0;
+  const e = effPrice(s, f); if(e == null) return 0;
   return Math.round(amt * (1 - e/p));
 }
 
@@ -4720,6 +4730,18 @@ function init(){
   $('garageBox').addEventListener('toggle', ()=>{
     if($('garageBox').open){ renderLedger(); renderMaint(); renderWallet(); if(typeof renderExp==='function') renderExp(); }
   });
+  /* 상단 [🧾 내 차 관리] — 펼치고 바로 이동 (sticky 결과바에 제목이 가리지 않게 위치 보정) */
+  const gj = $('garageJump');
+  if(gj) gj.onclick = ()=>{
+    const gb = $('garageBox'); if(!gb) return;
+    if(!gb.open) gb.open = true;
+    gb.scrollIntoView({behavior:'smooth', block:'start'});
+    requestAnimationFrame(()=>{
+      const rb = document.querySelector('.resbar');
+      const off = (rb ? rb.getBoundingClientRect().height : 0) + 10;
+      window.scrollTo({top: Math.max(0, gb.getBoundingClientRect().top + window.scrollY - off), behavior:'smooth'});
+    });
+  };
 
   /* 시작 */
   document.querySelectorAll('#fuelSeg [data-f]').forEach(b=>b.classList.toggle('on', b.dataset.f===st.fuel));
@@ -4832,9 +4854,10 @@ function drawFuelSheet(){
   $('fsCustomRow').style.display = fs.mode==='custom' ? 'flex' : 'none';
   $('fsCustom').value = fs.custom || '';
   const amt = fsAmount(), L = fsLiters(), km = fsKm();
+  const bf = benefitOf(s, fs.fuel);
   $('fsLive').innerHTML = (amt>0 && p>0)
     ? `약 <b>${L.toFixed(1)}L</b> · <b>${won(amt)}원</b>` +
-      ((benefitOf(s) ? ` · ${benefitOf(s).full} 약 <b>${won(savedOf(s,amt))}원</b> 이득` : ' · 할인 없음')) +
+      ((bf ? ` · ${bf.full} 약 <b>${won(savedOf(s,amt,fs.fuel))}원</b> 이득` : ' · 할인 없음')) +
       (km ? ` · 주행 <b>${won(km)}km</b>` : '')
     : '금액을 골라 주세요';
   document.querySelectorAll('#fsFuel [data-ff]').forEach(b=>b.onclick=()=>{ fs.fuel=b.dataset.ff; drawFuelSheet(); });
@@ -4853,9 +4876,10 @@ function saveFuel(){
   const odoRaw = +numOnly($('fsOdo').value) || null;
   const prev = lastOdoRec();
   const km = (odoRaw && prev && odoRaw>prev.odo) ? odoRaw-prev.odo : null;
+  const bf = benefitOf(s, fs.fuel);
   const rec = {id:uid(), ts:new Date().toISOString(), name:s.name, brand:s.brand, fuel:fs.fuel,
     unit:p, amount:Math.round(amt), liters:+L.toFixed(2), pay:s.pay||null,
-    odo:odoRaw, km:km, saved:savedOf(s,amt), benefit:(benefitOf(s)||{}).kind||null, eff:(km&&L>0)?+(km/L).toFixed(1):null};
+    odo:odoRaw, km:km, saved:savedOf(s,amt,fs.fuel), benefit:(bf||{}).kind||null, eff:(km&&L>0)?+(km/L).toFixed(1):null};
   FUEL_LOG.push(rec);
   if(!lsSet(LSLOG, FUEL_LOG)){ FUEL_LOG.pop(); return; }
   closeLayer('fuelSheet');
