@@ -6100,7 +6100,7 @@ async function checkFaints3(){
     const parts=(Array.isArray(B.participants)?B.participants:[]).filter(m=>m&&S.party.indexOf(m)>=0);
     if(B.me&&parts.indexOf(B.me)<0) parts.push(B.me);
     const active=parts.filter(m=>m.hp>0);
-    const fighters=active.length?active:[B.me];
+    const fighters=active.length?active:((B.me&&B.me.hp>0)?[B.me]:[]);
     const per=fighters.length?Math.max(1,Math.round(gained/fighters.length)):0;
     const benchPer=Math.max(1,Math.round(gained*0.4));
     const expPos=monCenter('p').add(new THREE.Vector3(0,1.1,0));
