@@ -2443,7 +2443,7 @@ const PLACES=[
   {id:'t1',name:'불꽃 소년 민준',kind:'trainer',tid:'t1',x:9,z:6,r:4.4},
   {id:'t2',name:'화산 등반가 태호',kind:'trainer',tid:'t2',x:-13,z:-34,r:4.6},
   {id:'fountain2',name:'회복의 샘',kind:'fountain',x:-11,z:-10,r:5.2},
-  {id:'gym',name:'불꽃 체육관',kind:'gym',x:0,z:-74,r:15},
+  {id:'gym',name:'불꽃 체육관',kind:'gym',x:24,z:-36,r:15},
   {id:'champion',name:'챔피언의 탑',kind:'champion',x:0,z:-136,r:16}
 ];
 /* 야생 몬스터가 배회하는 구역 (풀숲) */
@@ -9640,7 +9640,7 @@ DF2_g_capsule=function(){
           background:linear-gradient(160deg,#2a1208,#12060a);border:2px solid #ffb347;display:grid;place-items:center;
           font-size:30px">❔</div>`).join('')}
       </div>
-      <div class="df2g-msg" id="df2gmsg">캡슐을 돌려 행운을 노려 보세요!</div>
+      <div class="df2g-msg" id="df2gmsg">캡슐을 돌려 행운을 노려 보세요!<br><span style="font-size:9px;opacity:.75">🥚 럭키는 10회 안에 한 번 확정 등장</span></div>
       <button class="df2g-btn" id="df2gspin">🎰 캡슐 돌리기 (100🪙)</button>
       <button class="df2g-btn ghost" id="df2gback">게임코너로</button>
     </div>`);
@@ -9655,10 +9655,16 @@ DF2_g_capsule=function(){
     {w:7,icon:'💉',name:'고급상처약',item:'superpotion'},
     {w:5,icon:'🟣',name:'하이퍼볼',item:'hyperball'},
     {w:2,icon:'🍬',name:'불꽃사탕',item:'candy'},
+    {w:4,icon:'🥚',name:'럭키 등장!',mon:'p113'},
     {w:0.7,icon:'🟡',name:'마스터볼!',item:'masterball'},
     {w:0.3,icon:'🪙',name:'코인 3000!',coins:3000}
   ];
   const roll=()=>{
+    /* 10회 안에 한 번은 럭키 확정 (미니게임 전용 몬스터 획득 보장) */
+    if((S.capsuleN||0)>=10){
+      const pity=prizes.filter(p=>p.mon)[0];
+      if(pity) return pity;
+    }
     let tot=0; prizes.forEach(p=>tot+=p.w);
     let r=Math.random()*tot;
     for(const p of prizes){ r-=p.w; if(r<=0) return p; }
@@ -9667,7 +9673,7 @@ DF2_g_capsule=function(){
   const spin=document.getElementById('df2gspin');
   spin.onclick=()=>{
     if(S.coins<100){ msg.innerHTML='코인이 부족하다 (100 필요)'; return; }
-    S.coins-=100; coinEl.textContent=S.coins; writeSave(); updateHud3();
+    S.coins-=100; S.capsuleN=(S.capsuleN||0)+1; coinEl.textContent=S.coins; writeSave(); updateHud3();
     spin.disabled=true; msg.textContent='두구두구…';
     SFX&&SFX.coin&&SFX.coin();
     const res=roll();
@@ -9686,6 +9692,7 @@ DF2_g_capsule=function(){
         let txt=res.name;
         if(res.coins){ S.coins+=res.coins; coinEl.textContent=S.coins; }
         if(res.item){ addItem(res.item,res.n||1); txt+=' 획득!' }
+        if(res.mon){ try{ if(typeof DF3_giveMini==='function') txt=DF3_giveMini('capsule')||txt; }catch(e){} }
         writeSave(); updateHud3();
         msg.innerHTML='<b>'+res.icon+' '+txt+'</b>';
         try{ res.coins>1000||res.item==='masterball'?SFX&&SFX.big&&SFX.big():SFX&&SFX.success&&SFX.success(); }catch(e){}
@@ -9779,6 +9786,12 @@ DF2_g_gomoku=function(){
     if(win){
       DF2_reward(coins);
       if(Math.random()<0.35){ addItem('masterball',1); extra='🟡 마스터볼도 얻었다!'; }
+      try{
+        if(typeof DF3_giveMini==='function'){
+          const _mm=DF3_giveMini('gomoku');
+          if(_mm) extra=(extra?extra+'<br>':'')+_mm;
+        }
+      }catch(e){}
       writeSave(); updateHud3();
       try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
     }else{
@@ -9920,7 +9933,8 @@ DF2_g_hula=function(){
     if(Math.random()<0.4){ addItem('superpotion',1); }
     writeSave(); updateHud3();
     try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
-    msg.innerHTML='<b>훌라!</b> 🃏 '+rName(h.tri)+' 3장 + 연속 4장 완성! 🪙 +1500';
+    msg.innerHTML='<b>훌라!</b> 🃏 '+rName(h.tri)+' 3장 + 연속 4장 완성! 🪙 +1500'
+      +((typeof DF3_giveMini==='function')?('<br>'+String(DF3_giveMini('hula')||'')):'');
     turnEl.textContent='승리';
     render();
   }
@@ -10061,6 +10075,1055 @@ wireStarter3=function(){
   };
 };
 
+</script>
+
+<script>
+/* ================= 디지파이어 3차 대개편 (2026-12-17) ================= */
+/* =====================================================================
+   디지파이어 3차 대개편 (2026-12-17) — DF3
+   ① 스테이지 순차 잠금(게이트) ② 도감 발견/포획 분리
+   ③ 도감 발견 연동 보스 해금 루프 ④ 미니게임 전용 몬스터 ⑤ 단계적 칭호
+   ===================================================================== */
+const DF3={
+  ready:false, _gateMsgAt:0, _gateBuilt:false, gateObjs:[],
+  _base:null, _roamBase:null, _waterBase:null, _dexTab:'pk', _titleCat:'pk'
+};
+/* 3차 대개편 전용 스타일 */
+(function(){
+  const css=`
+.df3sum{margin-bottom:10px}
+.df3srow{padding:7px 8px;border-radius:10px;background:rgba(0,0,0,.22);margin-top:5px}
+.df3sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:10px;font-weight:900;color:#ffd9b0}
+.df3snum{font-size:9px;font-weight:800;color:#c9a190;white-space:nowrap}
+.df3sbars{display:flex;gap:8px;margin-top:4px}
+.df3sbar{flex:1;display:flex;align-items:center;gap:4px;min-width:0}
+.df3sbar>span{font-size:8px;line-height:1}
+.df3sbar .dp-bar{flex:1;margin:0}
+.dexcell.met{filter:saturate(.5) brightness(.82);border-color:rgba(255,210,74,.45)!important;opacity:.95}
+.dexcell .dtag{position:absolute;right:3px;top:2px;line-height:1}
+.dexcell .dtag.got{background:#2fb46a;color:#04120a}
+.dexcell .dtag.met{background:#ffd24a;color:#2a1400}
+.dtag{font-size:8px;font-weight:900;padding:1px 4px;border-radius:4px;background:rgba(255,255,255,.12);color:#ffd9b0}
+.dtag.got{background:#2fb46a;color:#04120a}
+.dtag.met{background:#ffd24a;color:#2a1400}
+.dtag.lock{background:rgba(90,58,68,.9);color:#e8b8b8}
+.df3tlist{display:flex;flex-direction:column;gap:5px}
+.df3trow{display:flex;align-items:center;gap:7px;padding:7px 8px;border-radius:10px;background:rgba(0,0,0,.2);border:1px solid rgba(255,150,80,.12)}
+.df3trow.lock{opacity:.62}
+.df3trow.on{border-color:rgba(255,210,74,.45);background:rgba(255,180,60,.09)}
+.df3tic{font-size:17px;width:24px;text-align:center;flex:0 0 auto}
+.df3tinfo{flex:1;min-width:0}
+.df3tname{font-size:11px;font-weight:900;color:#ffe0bc;display:flex;align-items:center;gap:4px}
+.df3tcond{font-size:9px;color:#c9a190;margin:1px 0 3px}
+.df3teq{min-height:30px;padding:6px 9px;font-size:10px}
+.df3teq.on{background:linear-gradient(160deg,#2fb46a,#1c7a46);border:1px solid #9dffc6;color:#fff}
+.df3gatemk{position:absolute;transform:translate(-50%,-50%);font-size:8.5px;font-weight:900;
+  padding:2px 5px;border-radius:8px;white-space:nowrap;background:rgba(10,4,8,.9);
+  border:1px solid rgba(255,150,80,.6);color:#ffd9b0;z-index:2}
+.df3gatemk.lock{border-color:rgba(255,90,90,.7);color:#ffb0b0}
+.df3gatemk.on{border-color:rgba(120,255,190,.6);color:#b8ffd8}
+.df3chipLock{opacity:.75;color:#ffb0b0!important}
+.df3titlepill{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#d9b8a6!important;font-size:10px!important}
+.df3titlepill.df3eqon{color:#ffd24a!important;border-color:rgba(255,210,74,.55)!important}
+.wright .pill{pointer-events:auto}
+#btnTitle{font-size:12px}
+`;
+  try{
+    const st=document.createElement('style');
+    st.id='df3style'; st.textContent=css;
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){}
+})();
+
+/* ---------------- 게이트 정의 ---------------- */
+DF3.gates=[
+  {z:20,  stage:2, need:'leaf', badge:'새싹배지', gym:'새싹 체육관 · 관장 풀잎',   name:'STAGE 2 · 화산 기슭'},
+  {z:-60, stage:3, need:'fire', badge:'불꽃배지', gym:'불꽃 체육관 · 관장 화염',   name:'STAGE 3 · 용암 협곡'},
+  {z:-200,stage:4, need:'lava', badge:'용암배지', gym:'용암 체육관 · 관장 이그니스', name:'STAGE 4 · 푸른 호수'}
+];
+DF3.gateOf=function(zi){ return DF3.gates.find(g=>g.stage===(zi|0)+1)||null; };
+DF3.gateOpen=function(g){ return !g?true:!!DF2_hasBadge(g.need); };
+DF3_stageNeed=function(zi){ const g=DF3.gateOf(zi); if(!g) return null; return DF3.gateOpen(g)?null:g; };
+DF3.zoneLocked=function(zi){ return !!DF3_stageNeed(zi); };
+
+/* ---------------- 미니게임 전용 5종 ---------------- */
+DF3.mini={
+  fish:   {game:'호수 낚시',   icon:'🎣', key:'p131', lv:22},
+  train:  {game:'파트너 훈련', icon:'⚡', key:'d40',  lv:22},
+  capsule:{game:'럭키 캡슐',   icon:'🎰', key:'p113', lv:20},
+  gomoku: {game:'포켓몬 오목', icon:'⚫', key:'p150', lv:30},
+  hula:   {game:'디지몬 훌라', icon:'🃏', key:'d45',  lv:26}
+};
+DF3.miniKeys=Object.keys(DF3.mini);
+DF3.miniByKey={};
+DF3.miniKeys.forEach(k=>{ DF3.miniByKey[DF3.mini[k].key]=k; });
+
+/* 스토리 중 트레이너/관장 전에서만 만날 수 있는(포획은 1차 엔딩 후 야생) 종 */
+DF3.trainerOnly={ p149:{who:'챔피언 뮤'}, d4:{who:'챔피언 뮤 · 태일'} };
+
+/* 미니게임 전용 · 전용종을 각 트레이너/관장 파티에 1마리씩 배치 (발견 경로 확보) */
+(function(){
+  const add=(arr,key,lv)=>{
+    try{ if(!arr||arr.some(p=>p&&p[0]===key)) return; arr.push([key,lv]); }catch(e){}
+  };
+  try{ add(DF2_GYMS.gym1.party,'p113',13); }catch(e){}   /* 럭키         — 새싹 관장 플잎 */
+  try{ add(DF2_GYMS.gym4.party,'p131',31); }catch(e){}   /* 라프라스     — 호수 관장 푸른물결 */
+  try{ add(TRAINERS.t2.party,'d45',12); }catch(e){}      /* 위자몬       — 화산 등반가 태호 */
+  try{ add(TRAINERS.taichi.party,'d40',30); }catch(e){}  /* 레오몬       — 챔피언 태일 */
+  try{ add(TRAINERS.champ.party,'p150',27); }catch(e){}  /* 뮤츠         — 챔피언 뮤 */
+})();
+
+/* ---------------- 종족 목록 / 진행도 ---------------- */
+DF3.keys=function(){
+  const ks=Object.keys(SPECIES);
+  return {pk:ks.filter(k=>k[0]==='p'&&k!=='p146'),
+          dg:ks.filter(k=>k[0]==='d'&&k!=='d95')};
+};
+DF3.sets=function(){
+  const caught=new Set((S&&S.dex)||[]);
+  const seen={};
+  if(S&&S.seen) for(const k in S.seen){ if(S.seen[k]) seen[k]=1; }
+  caught.forEach(k=>{ seen[k]=1; });
+  return {caught:caught, seen:seen};
+};
+DF3.stats=function(){
+  const ks=DF3.keys(), st=DF3.sets();
+  const one=list=>{
+    let c=0,s=0;
+    list.forEach(k=>{ if(st.caught.has(k)) c++; if(st.seen[k]) s++; });
+    return {total:list.length, caught:c, seen:s};
+  };
+  const p=one(ks.pk), d=one(ks.dg);
+  return {pk:p, dg:d, all:{total:p.total+d.total, caught:p.caught+d.caught, seen:p.seen+d.seen}};
+};
+DF3_markSeen=function(keys){
+  if(!S||!keys||!keys.length) return 0;
+  S.seen=S.seen||{};
+  let n=0;
+  keys.forEach(k=>{ if(k&&SPECIES[k]&&!S.seen[k]){ S.seen[k]=1; n++; } });
+  if(n){ try{ softSave(); }catch(e){} }
+  return n;
+};
+DF3.seenAll=function(which){
+  const st=DF3.stats();
+  return which==='pk'?(st.pk.seen>=st.pk.total):(st.dg.seen>=st.dg.total);
+};
+DF3.caughtAll=function(which){
+  const st=DF3.stats();
+  if(which==='pk') return st.pk.caught>=st.pk.total;
+  if(which==='dg') return st.dg.caught>=st.dg.total;
+  return st.all.caught>=st.all.total;
+};
+
+/* 역진화 표 */
+DF3.revMap=function(){
+  if(DF3._rev) return DF3._rev;
+  const rev={};
+  Object.keys(SPECIES).forEach(k=>{
+    const ev=(typeof EVO_FIX!=='undefined'&&EVO_FIX[k])||SPECIES[k].evos||[];
+    ev.forEach(e=>{ if(e&&e.to&&SPECIES[e.to]&&!rev[e.to]) rev[e.to]={from:k,lv:e.level}; });
+  });
+  return DF3._rev=rev;
+};
+
+/* ---------------- 저장 이관 ---------------- */
+DF3_migrate=function(){
+  if(!S) return;
+  S.seen=S.seen||{};
+  (S.dex||[]).forEach(k=>{ S.seen[k]=1; });     /* 기존 포획 → 발견 포함 */
+  S.miniWins=S.miniWins||{};
+  S.titles=S.titles||[];
+  S.flags=S.flags||{};
+  if(S.capsuleN==null) S.capsuleN=0;
+  /* 2차 세이브에서 도감 완성으로 자동 합류한 불사조는 격파로 인정 */
+  if((S.dex||[]).includes('p146')) S.flags.bossPWin=true;
+  if((S.dex||[]).includes('d95'))  S.flags.bossDWin=true;
+  if(S.flags.fusionWin){ S.flags.ending1=true; S.flags.dexRadar=true; S.flags.autoCatch=true; }
+  DF3_syncTitles(true);
+  try{ DF3_applySpawnFilter(); }catch(e){}
+};
+
+/* ---------------- 칭호 정의 ---------------- */
+const DF3_CATS=[
+  {id:'pk',   label:'🦅 포켓몬',  title:'포켓몬 포획'},
+  {id:'dg',   label:'🔥 디지몬',  title:'디지몬 포획'},
+  {id:'all',  label:'🌍 전체',    title:'전체 포획'},
+  {id:'story',label:'📖 스토리',  title:'스토리 · 업적'},
+  {id:'dex',  label:'🏅 도감',    title:'도감 달성'}
+];
+const DF3_T=[
+  /* 포켓몬 포획 수 */
+  {id:'pk10', cat:'pk', name:'불씨 수집가',   icon:'🔥', kind:'caught', f:'pk', n:10},
+  {id:'pk30', cat:'pk', name:'도감 수첩',     icon:'📕', kind:'caught', f:'pk', n:30},
+  {id:'pk60', cat:'pk', name:'불꽃 트레이너', icon:'🦅', kind:'caught', f:'pk', n:60},
+  {id:'pk100',cat:'pk', name:'포켓몬 마스터', icon:'🏆', kind:'caught', f:'pk', n:100},
+  {id:'pkAll',cat:'pk', name:'포켓몬 대사전', icon:'📚', kind:'caught', f:'pk', n:0},
+  /* 디지몬 포획 수 */
+  {id:'dg5',  cat:'dg', name:'디지타마 관찰자', icon:'🥚', kind:'caught', f:'dg', n:5},
+  {id:'dg15', cat:'dg', name:'디지바이스 사용자',icon:'⌚', kind:'caught', f:'dg', n:15},
+  {id:'dg30', cat:'dg', name:'디지몬 테이머',   icon:'🐉', kind:'caught', f:'dg', n:30},
+  {id:'dg45', cat:'dg', name:'디지털 정예원',   icon:'🛡', kind:'caught', f:'dg', n:45},
+  {id:'dgAll',cat:'dg', name:'디지털 세계의 주인',icon:'🌐', kind:'caught', f:'dg', n:0},
+  /* 전체 포획 수 */
+  {id:'al15', cat:'all', name:'두 세계의 입문자', icon:'✨', kind:'caught', f:'all', n:15},
+  {id:'al50', cat:'all', name:'경계의 수집가',    icon:'🌗', kind:'caught', f:'all', n:50},
+  {id:'al100',cat:'all', name:'백과의 주인',      icon:'📘', kind:'caught', f:'all', n:100},
+  {id:'al150',cat:'all', name:'불꽃과 데이터의 친구',icon:'🔥', kind:'caught', f:'all', n:150},
+  {id:'alAll',cat:'all', name:'완전한 도감',      icon:'🏆', kind:'caught', f:'all', n:0},
+  /* 스토리 · 업적 */
+  {id:'bLeaf',cat:'story', name:'새싹의 증인', icon:'🌿', kind:'badge', arg:'leaf'},
+  {id:'bFire',cat:'story', name:'불꽃의 증인', icon:'🔥', kind:'badge', arg:'fire'},
+  {id:'bLava',cat:'story', name:'용암의 증인', icon:'🌋', kind:'badge', arg:'lava'},
+  {id:'bLake',cat:'story', name:'호수의 증인', icon:'💧', kind:'badge', arg:'lake'},
+  {id:'b4',   cat:'story', name:'4색 배지 마스터', icon:'🏅', kind:'badges', n:4},
+  {id:'sato', cat:'story', name:'불꽃의 증표', icon:'🔥', kind:'flag', arg:'satoshiWin'},
+  {id:'tai',  cat:'story', name:'용기의 문장', icon:'🐉', kind:'flag', arg:'taichiWin'},
+  {id:'seenP',cat:'story', name:'포켓몬 발견왕', icon:'👀', kind:'seen', f:'pk', n:0},
+  {id:'seenD',cat:'story', name:'디지몬 발견왕', icon:'👁', kind:'seen', f:'dg', n:0},
+  {id:'fP',   cat:'story', name:'불사조를 넘은 자', icon:'🦅', kind:'flag', arg:'bossPWin'},
+  {id:'fD',   cat:'story', name:'불사조의 벗',      icon:'🕊', kind:'flag', arg:'bossDWin'},
+  {id:'z1',   cat:'story', name:'하늘의 끝에 닿은 자', icon:'🌟', kind:'flag', arg:'fusionWin'},
+  {id:'end1', cat:'story', name:'1차 엔딩 · 불꽃의 계승자', icon:'🌅', kind:'flag', arg:'ending1'},
+  {id:'end2', cat:'story', name:'진엔딩 · 불꽃의 완성자', icon:'🏆', kind:'flag', arg:'trueEnd'},
+  {id:'miniAll',cat:'story', name:'게임코너 정복자', icon:'🎮', kind:'mini', arg:null},
+  {id:'mFish',cat:'story', name:'낚시왕',   icon:'🎣', kind:'mini', arg:'fish'},
+  {id:'mTrain',cat:'story',name:'훈련왕',   icon:'⚡', kind:'mini', arg:'train'},
+  {id:'mCap', cat:'story', name:'캡슐 행운아', icon:'🎰', kind:'mini', arg:'capsule'},
+  {id:'mGom', cat:'story', name:'오목 고수', icon:'⚫', kind:'mini', arg:'gomoku'},
+  {id:'mHula',cat:'story', name:'훌라왕',   icon:'🃏', kind:'mini', arg:'hula'},
+  /* 도감 달성 보상 */
+  {id:'t30',  cat:'dex', name:'수집가',       icon:'🥇', kind:'tier', n:30},
+  {id:'t70',  cat:'dex', name:'도감광',       icon:'🥈', kind:'tier', n:70},
+  {id:'t120', cat:'dex', name:'백과사전',     icon:'🥉', kind:'tier', n:120},
+  {id:'t160', cat:'dex', name:'전설의 수집가', icon:'👑', kind:'tier', n:160}
+];
+DF3.titleById=function(id){ return DF3_T.find(t=>t.id===id)||null; };
+
+DF3_titleState=function(t){
+  const st=DF3.stats();
+  const f=(S&&S.flags)||{};
+  switch(t.kind){
+    case 'caught':{
+      const s=st[t.f], need=t.n||s.total;
+      return {cur:s.caught, need:need, ok:s.caught>=need};
+    }
+    case 'seen':{
+      const s=st[t.f], need=t.n||s.total;
+      return {cur:s.seen, need:need, ok:s.seen>=need};
+    }
+    case 'badge': return {cur:DF2_hasBadge(t.arg)?1:0, need:1, ok:DF2_hasBadge(t.arg)};
+    case 'badges':{ const c=DF2_badgeCount(); return {cur:c, need:t.n, ok:c>=t.n}; }
+    case 'flag': return {cur:f[t.arg]?1:0, need:1, ok:!!f[t.arg]};
+    case 'mini':{
+      const wins=(S&&S.miniWins)||{};
+      if(t.arg) return {cur:wins[t.arg]?1:0, need:1, ok:!!wins[t.arg]};
+      const n=DF3.miniKeys.filter(k=>wins[k]).length;
+      return {cur:n, need:DF3.miniKeys.length, ok:n>=DF3.miniKeys.length};
+    }
+    case 'tier':{
+      const ty=(S&&S.dexTiers)||[];
+      const cur=ty.length?Math.max.apply(null,ty):0;
+      return {cur:cur, need:t.n, ok:ty.indexOf(t.n)>=0};
+    }
+  }
+  return {cur:0, need:1, ok:false};
+};
+DF3_syncTitles=function(save){
+  if(!S) return 0;
+  S.titles=S.titles||[];
+  let add=0;
+  DF3_T.forEach(t=>{
+    if(S.titles.indexOf(t.name)>=0) return;
+    let st={ok:false};
+    try{ st=DF3_titleState(t); }catch(e){}
+    if(st.ok){ S.titles.push(t.name); add++; }
+  });
+  if(add&&save!==false){ try{ writeSave(); }catch(e){} }
+  return add;
+};
+DF3.equipped=function(){
+  if(!S||!S.equipTitle) return null;
+  return DF3.titleById(S.equipTitle)||null;
+};
+DF3_updateTitleHud=function(){
+  const pill=document.getElementById('df3titlePill');
+  const txt=document.getElementById('df3titleTxt');
+  if(!pill||!txt) return;
+  const t=DF3.equipped();
+  txt.textContent=t?(t.icon+' '+t.name):'🏅 칭호';
+  pill.classList.toggle('df3eqon',!!t);
+};
+
+/* =====================================================================
+   ② 도감 — 발견 / 포획 분리 UI
+   ===================================================================== */
+DF3_applySpawnFilter=function(){
+  const ending=!!(S&&S.flags&&S.flags.ending1);
+  const out={};
+  DF3.miniKeys.forEach(k=>{ out[DF3.mini[k].key]=1; });          /* 미니게임 전용은 항상 야생 제외 */
+  if(!ending) Object.keys(DF3.trainerOnly).forEach(k=>{ out[k]=1; });
+  if(DF3._base){
+    SPAWN3.forEach((pool,i)=>{
+      pool.length=0;
+      (DF3._base[i]||[]).forEach(e=>{ if(!out[e.key]) pool.push({key:e.key,tier:e.tier,w:e.w,lvBonus:e.lvBonus,depth:e.depth}); });
+    });
+    ZONES3.forEach((z,i)=>{ z.pool=SPAWN3[i].map(e=>e.key); z.spawn=SPAWN3[i]; });
+  }
+  if(DF3._roamBase&&typeof DF2_STAGE4_ROAM_KEYS!=='undefined'){
+    DF2_STAGE4_ROAM_KEYS.length=0;
+    DF3._roamBase.forEach(k=>{ if(!out[k]) DF2_STAGE4_ROAM_KEYS.push(k); });
+  }
+  if(DF3._waterBase&&typeof DF2_WATER_ROAMERS!=='undefined'){
+    DF2_WATER_ROAMERS.forEach((d,i)=>{
+      const base=DF3._waterBase[i]; if(!base) return;
+      d.keys=base.keys.filter(k=>!out[k]);
+      if(!d.keys.length) d.keys=['p129','p60'];
+    });
+  }
+};
+DF3.wildHas=function(k){
+  if((SPAWN3||[]).some(pool=>pool.some(e=>e.key===k))) return true;
+  try{ if(DF2_WATER_ROAMERS.some(d=>d.keys.indexOf(k)>=0)) return true; }catch(e){}
+  try{ if(DF2_STAGE4_ROAM_KEYS.indexOf(k)>=0) return true; }catch(e){}
+  return false;
+};
+DF3_grassOf=function(zi){
+  if(zi===3&&typeof DF2_STAGE4_GRASS!=='undefined') return DF2_STAGE4_GRASS;
+  return (typeof GRASS_PATCHES!=='undefined')?GRASS_PATCHES.filter(p=>zoneAt3(p.z)===zi):[];
+};
+/* 한 종의 정확한 획득처 */
+DF3_sourceOf=function(k){
+  const mk=DF3.miniByKey[k];
+  if(mk){ const m=DF3.mini[mk]; return {icon:m.icon, txt:'🎮 미니게임 「'+m.game+'」 승리 보상'}; }
+  if(typeof BOSS_KEYS!=='undefined'&&BOSS_KEYS.indexOf(k)>=0) return {icon:'🌟', txt:'불사조의 제단 · 보스 격파'};
+  if(DF3.trainerOnly[k]&&!DF3.wildHas(k)) return {icon:'⚔', txt:'⚔ '+DF3.trainerOnly[k].who+' 전에서 등장'};
+  const rev=DF3.revMap()[k];
+  if(rev&&!DF3.wildHas(k)) return {icon:'🧬', txt:'🧬 '+spName(rev.from)+' → Lv.'+rev.lv+' 진화'};
+  const zi=SPAWN3.findIndex(pool=>pool.some(e=>e.key===k));
+  if(zi<0){
+    if(rev) return {icon:'🧬', txt:'🧬 '+spName(rev.from)+' → Lv.'+rev.lv+' 진화'};
+    return {icon:'❔', txt:'특수 획득 · 진화 / 합체'};
+  }
+  const ziName=(typeof DF2_stageName==='function')?DF2_stageName(zi):('STAGE '+(zi+1));
+  if(DF2_isWaterKey(k)){
+    let w=null; try{ w=DF2_WATERS.find(x=>x.zone===zi); }catch(e){}
+    if(w) return {icon:'💧', txt:'💧 물가 · '+ziName+' 「'+w.name+'」 ('+Math.round(w.cx)+', '+Math.round(w.cz)+')'};
+    return {icon:'💧', txt:'💧 물가 · '+ziName};
+  }
+  const gs=DF3_grassOf(zi);
+  if(gs.length){
+    const gp=gs[(k.charCodeAt(k.length-1)+k.length)%gs.length];
+    return {icon:'📍', txt:'📍 '+ziName+' · 풀숲 ('+Math.round(gp.x)+', '+Math.round(gp.z)+')'};
+  }
+  return {icon:'📍', txt:'📍 '+ziName};
+};
+
+DF3_dexCell=function(k,caught,seen){
+  const sp=SPECIES[k]||{name:k};
+  const has=caught.has(k), met=!!seen[k];
+  const no=String(k).replace(/[^0-9]/g,'').padStart(3,'0');
+  const cls=has?'got':(met?'met':'un');
+  const nm=(has||met)?sp.name:'???';
+  const tag=has?'<span class="dtag got">✅</span>':(met?'<span class="dtag met">👀</span>':'');
+  return `<div class="dexcell ${cls}"><span class="no">${no}</span><img src="${artURL(k)}" alt=""><div class="dn">${nm}</div>${tag}</div>`;
+};
+DF3_summaryBox=function(st){
+  const bar=(cur,tot,col)=>`<div class="dp-bar" style="height:5px"><i style="width:${tot?Math.min(100,cur/tot*100):0}%;background:${col}"></i></div>`;
+  const row=(icon,label,s)=>`<div class="df3srow">
+      <div class="df3sh"><span>${icon} ${label}</span>
+        <span class="df3snum">👀 ${s.seen}/${s.total} · ✅ ${s.caught}/${s.total}</span></div>
+      <div class="df3sbars">
+        <div class="df3sbar"><span>👀</span>${bar(s.seen,s.total,'linear-gradient(90deg,#ffd24a,#ff9a3c)')}</div>
+        <div class="df3sbar"><span>✅</span>${bar(s.caught,s.total,'linear-gradient(90deg,#43d67c,#2fb46a)')}</div>
+      </div></div>`;
+  return `<div class="gsec df3sum"><h4>📊 도감 현황 <span class="dim">발견 / 포획</span></h4>
+    ${row('🦅','포켓몬',st.pk)}${row('🔥','디지몬',st.dg)}${row('🌍','전체',st.all)}</div>`;
+};
+
+DF3_openDex=function(tab){
+  if(!S) return;
+  const ks=DF3.keys(), st=DF3.stats();
+  const sets=DF3.sets(), caught=sets.caught, seen=sets.seen;
+  const radar=!!(S.flags&&S.flags.dexRadar);
+  const t=tab||DF3._dexTab||'pk';
+  DF3._dexTab=t;
+
+  const prog=(legend,got,tot,col)=>`<div class="dexprog"><div class="dp-top"><span>${legend}</span><span>${got} / ${tot}</span></div>
+    <div class="dp-bar"><i style="width:${tot?Math.min(100,got/tot*100):0}%;background:${col}"></i></div></div>`;
+
+  const pkHtml=`<div class="dfx dfx-pk">
+    <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">포켓몬 도감</div>
+      <div class="dfx-sub">NATIONAL DEX · 👀 ${st.pk.seen}/${st.pk.total} · ✅ ${st.pk.caught}/${st.pk.total}</div></div></div>
+    <div class="dfx-panel">
+      ${prog('👀 발견 (보기만 해도 기록)',st.pk.seen,st.pk.total,'linear-gradient(90deg,#ffd24a,#ff9a3c)')}
+      ${prog('✅ 포획 (직접 얻어야 기록)',st.pk.caught,st.pk.total,'linear-gradient(90deg,#43d67c,#2fb46a)')}
+      ${prog('🦅 파이어 해금까지 · 발견',st.pk.seen,st.pk.total,'linear-gradient(90deg,#ffb347,#ff5a00)')}
+      <div class="dexgrid" style="margin-top:6px">${ks.pk.map(k=>DF3_dexCell(k,caught,seen)).join('')}</div>
+    </div></div>`;
+
+  const dgHtml=`<div class="dfx dfx-dg">
+    <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">DIGIVICE · 디지바이스</div>
+      <div class="dfx-sub">DIGITAL GATE · 👀 ${st.dg.seen}/${st.dg.total} · ✅ ${st.dg.caught}/${st.dg.total}</div></div></div>
+    <div class="dfx-panel">
+      ${prog('👀 발견 (보기만 해도 기록)',st.dg.seen,st.dg.total,'linear-gradient(90deg,#ffd24a,#ff9a3c)')}
+      ${prog('✅ 포획 (직접 얻어야 기록)',st.dg.caught,st.dg.total,'linear-gradient(90deg,#43d67c,#2fb46a)')}
+      ${prog('🔥 피닉스몬 해금까지 · 발견',st.dg.seen,st.dg.total,'linear-gradient(90deg,#7ad4ff,#7a4aff)')}
+      <div class="dexgrid" style="margin-top:6px">${ks.dg.map(k=>DF3_dexCell(k,caught,seen)).join('')}</div>
+    </div></div>`;
+
+  /* ---------- 레이더 / 발견 안내 ---------- */
+  const unseen=[];
+  ks.pk.concat(ks.dg).forEach(k=>{ if(!seen[k]) unseen.push(k); });
+  const missing=[];
+  ks.pk.concat(ks.dg).forEach(k=>{ if(!caught.has(k)) missing.push(k); });
+
+  const foundHtml=`<div class="gsec"><h4>👀 발견 안내 <span class="dim">미발견 ${unseen.length}종</span></h4>
+    <div class="gtext">몬스터를 <b>한 번이라도 만나면</b> 도감에 <b>발견</b>으로 기록됩니다.<br>
+      야생 · 진화 · 트레이너/관장 · 지우·태일 전투가 모두 '발견'에 포함됩니다.</div></div>
+    ${unseen.length?`<div class="list">${unseen.map(k=>{
+      const sp=SPECIES[k]||{name:k};
+      const src=DF3_sourceOf(k);
+      return `<div class="li"><div class="bicon" style="font-size:18px;width:26px;text-align:center">${src.icon}</div>
+        <div class="info"><div class="t">??? <span class="df2tag ${k[0]==='d'?'dg':'pk'}">${k[0]==='d'?'디지몬':'포켓몬'}</span></div>
+        <div class="s">${src.txt}</div></div></div>`;
+    }).join('')}</div>`:'<div class="empty">모든 몬스터를 발견했다! 👀</div>'}`;
+
+  const radarHtml=radar
+    ? `<div class="gsec secret"><h4>📡 도감 레이더 <span class="dim">미포획 ${missing.length}종</span></h4>
+        <div class="gtext">파이널파이어의 힘으로 남은 몬스터의 <b>정확한 획득처</b>를 읽습니다.</div></div>
+      ${missing.length?`<div class="list">${missing.map(k=>{
+        const sp=SPECIES[k]||{name:k};
+        const src=DF3_sourceOf(k);
+        const met=!!seen[k];
+        return `<div class="li"><img src="${artURL(k)}" alt="" style="${met?'':'filter:grayscale(1) brightness(.45)'}">
+          <div class="info"><div class="t">${met?sp.name:'???'} <span class="df2tag ${k[0]==='d'?'dg':'pk'}">${k[0]==='d'?'디지몬':'포켓몬'}</span>
+            ${met?'<span class="dtag met">👀</span>':''}</div>
+          <div class="s">${src.txt}</div></div></div>`;
+      }).join('')}</div>`:'<div class="empty">도감이 가득 찼습니다! 🏆</div>'}`
+    : `<div class="gsec"><h4>📡 도감 레이더 <span class="dim">잠김</span></h4>
+        <div class="gtext">🔒 도감 레이더는 <b>파이널파이어</b>와 함께라면 열립니다.<br>
+          그때까지는 <b>👀 발견 안내</b> 탭에서 어디서 만나는지 확인하세요.</div></div>
+      <div class="gsec"><h4>🎁 포스트게임 예고</h4>
+        <div class="gtext">1차 엔딩 이후 — 남은 몬스터의 <b>야생 좌표 · 진화 조건 · 미니게임 보상</b>이 전부 공개됩니다.<br>
+          <b>${DF3.trainerOnlyKeys()}</b> 같은 희귀종도 야생에 다시 나타납니다.</div></div>`;
+
+  const titleHtml=DF3_titlesHtml();
+
+  const body=(t==='dg')?dgHtml:(t==='radar')?foundHtml+radarHtml:(t==='title')?titleHtml:pkHtml;
+  const head=(t==='title')?'':DF3_summaryBox(st);
+
+  openSheet('도감 · 👀 '+st.all.seen+'/'+st.all.total+' · ✅ '+st.all.caught+'/'+st.all.total, head+body,
+    {tabs:[{id:'pk',label:'포켓몬'},{id:'dg',label:'디지바이스'},{id:'radar',label:'📡 레이더'},{id:'title',label:'🏅 칭호'}],
+     onTab:(id)=>{ DF3_openDex(id); }});
+  const tabs=document.querySelectorAll('#sheetTabs .tab');
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+  if(t==='title'){ DF3_bindTitles(); }
+  DF3_syncTitles();
+};
+DF3.trainerOnlyKeys=function(){
+  return Object.keys(DF3.trainerOnly).map(k=>{
+    const rev=DF3.revMap()[k];
+    return spName(rev?rev.from:k);
+  }).join(' · ');
+};
+
+/* =====================================================================
+   ⑤ 칭호 UI
+   ===================================================================== */
+DF3_titlesHtml=function(){
+  const total=DF3_T.length;
+  let got=0;
+  DF3_T.forEach(t=>{ try{ if(DF3_titleState(t).ok) got++; }catch(e){} });
+  const eq=DF3.equipped();
+  const rows=DF3_CATS.map(cat=>{
+    const list=DF3_T.filter(t=>t.cat===cat.id);
+    const inner=list.map(t=>{
+      let st={cur:0,need:1,ok:false};
+      try{ st=DF3_titleState(t); }catch(e){}
+      const on=eq&&eq.id===t.id;
+      const pct=Math.min(100,st.need?st.cur/st.need*100:100);
+      return `<div class="df3trow ${st.ok?'on':'lock'}">
+        <div class="df3tic">${t.icon}</div>
+        <div class="df3tinfo">
+          <div class="df3tname">${t.name} ${st.ok?'<span class="dtag got">✅</span>':'<span class="dtag lock">🔒</span>'}</div>
+          <div class="df3tcond">${DF3_condText(t,st)}</div>
+          <div class="dp-bar" style="height:4px"><i style="width:${pct}%;background:${st.ok?'linear-gradient(90deg,#43d67c,#2fb46a)':'linear-gradient(90deg,#ffb347,#ff5a00)'}"></i></div>
+        </div>
+        <button class="buy df3teq ${on?'on':''}" data-eq="${t.id}" ${st.ok?'':'disabled'}>${on?'장착중':'장착'}</button>
+      </div>`;
+    }).join('');
+    return `<div class="gsec"><h4>${cat.label} <span class="dim">${cat.title}</span></h4>
+      <div class="df3tlist">${inner}</div></div>`;
+  }).join('');
+  return `<div class="gsec df3sum"><h4>🏅 칭호 <span class="dim">${got} / ${total} 획득</span></h4>
+      <div class="gtext">조건을 채우면 자동으로 열립니다. 원하는 칭호를 <b>장착</b>하면 HUD에 표시됩니다.<br>
+      현재 장착: <b>${eq?(eq.icon+' '+eq.name):'없음'}</b></div>
+      ${eq?`<button class="df2g-btn ghost" id="df3uneq" style="margin-top:8px">칭호 해제</button>`:''}
+    </div>${rows}`;
+};
+DF3_condText=function(t,st){
+  switch(t.kind){
+    case 'caught': return `포획 ${st.cur} / ${st.need}종`;
+    case 'seen': return `발견 ${st.cur} / ${st.need}종`;
+    case 'badge': return DF2_hasBadge(t.arg)?'배지 획득 완료':(DF2_badgeName(t.arg)+' 획득 필요');
+    case 'badges': return `배지 ${st.cur} / ${st.need}`;
+    case 'flag': {
+      const map={satoshiWin:'지우 격파',taichiWin:'태일 격파',bossPWin:'파이어 격파',
+        bossDWin:'피닉스몬 격파',fusionWin:'파이널파이어 격파',ending1:'1차 엔딩 달성',trueEnd:'도감 100% · 진엔딩'};
+      return (map[t.arg]||t.arg)+(st.ok?' · 달성':' · 미달성');
+    }
+    case 'mini': return t.arg?(DF3.mini[t.arg].game+' 승리 · '+(st.ok?'달성':'미달성')):('미니게임 '+st.cur+' / '+st.need+' 종 승리');
+    case 'tier': return `도감 ${st.need}종 보상 · ${st.ok?'수령 완료':'미달성'}`;
+  }
+  return '';
+};
+DF3_bindTitles=function(){
+  const body=document.getElementById('sheetBody'); if(!body) return;
+  body.querySelectorAll('[data-eq]').forEach(b=>{
+    b.onclick=()=>{
+      if(!S) return;
+      S.equipTitle=b.dataset.eq;
+      try{ writeSave(); }catch(e){}
+      try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+      DF3_updateTitleHud();
+      DF3_openDex('title');
+    };
+  });
+  const un=document.getElementById('df3uneq');
+  if(un) un.onclick=()=>{
+    if(!S) return;
+    S.equipTitle=null;
+    try{ writeSave(); }catch(e){}
+    DF3_updateTitleHud();
+    DF3_openDex('title');
+  };
+};
+
+/* =====================================================================
+   ③ 보스 해금 루프 — 불사조의 제단
+   ===================================================================== */
+DF3_grantPhoenix=function(key,lv){
+  if(!S||!key) return;
+  const isP=key==='p146';
+  S.flags=S.flags||{};
+  S.flags[isP?'bossPWin':'bossDWin']=true;
+  S.dex=S.dex||[]; S.seen=S.seen||{};
+  if(!S.dex.includes(key)) S.dex.push(key);
+  S.seen[key]=1;
+  const owned=(S.party||[]).some(m=>m.key===key)||((S.box||[]).some(m=>m.key===key));
+  if(!owned){
+    const m=makeMon(key,clamp(lv||(isP?34:36),30,60));
+    if(S.party.length<6) S.party.push(m); else S.box.push(m);
+  }
+  try{ writeSave(); updateHud3(); }catch(e){}
+  try{
+    DF2_cinema({tag:'PHOENIX DEFEATED', name:isP?'파이어':'피닉스몬',
+      line:'불사조가 너의 불꽃을 인정했다.<br><b>'+spName(key)+'</b>'+josa(spName(key),'이','가')+' 파티에 합류했다!',
+      chars:[key], dur:3800, heavy:true});
+  }catch(e){}
+  DF3_checkFinalUnlock();
+  DF3_syncTitles();
+  setTimeout(()=>{ try{ DF2_checkDexRewards(); }catch(e){} },1400);
+};
+DF3_checkFinalUnlock=function(){
+  if(!S||!S.flags) return;
+  if(!(S.flags.bossPWin&&S.flags.bossDWin)) return;
+  if(S.flags.skyAltar) return;
+  S.flags.skyAltar=true;
+  try{ writeSave(); }catch(e){}
+  setTimeout(()=>{
+    try{
+      DF2_cinemaSeq([
+        {tag:'SKY ALTAR · OPEN', name:'두 불사조가 쓰러지고 제단이 열린다',
+         line:'파이어와 피닉스몬의 불꽃이 하늘에서 하나로 겹친다.<br><b>하늘의 제단</b>이 모습을 드러냈다.',
+         chars:['p146','d95'], dur:4400, heavy:true},
+        {tag:'WARNING', name:'파이널파이어', line:'…기다렸다. 네가 진짜 불꽃인지 확인해 보자.',
+         chars:['z1'], dur:3400}
+      ]).then(()=>{ wtoast('🌟 하늘의 제단이 열렸다! 고대 신전에서 도전',3200); });
+    }catch(e){ logErr('skyaltar: '+e.message); }
+  },600);
+};
+/* DF2의 조건(증표 2개)을 3차 조건(두 불사조 격파)으로 교체 */
+DF2_checkFinalUnlock=function(){ DF3_checkFinalUnlock(); };
+
+DF3_popup=function(htmlBody){
+  openSheet('🦅 불사조의 제단', htmlBody);
+};
+
+DF3_openAltar=function(){
+  if(!S) return;
+  const st=DF3.stats();
+  const f=S.flags||{};
+  const pOK=st.pk.seen>=st.pk.total, dOK=st.dg.seen>=st.dg.total;
+  const pWon=!!f.bossPWin, dWon=!!f.bossDWin;
+  const zOK=pWon&&dWon, zWon=!!f.fusionWin;
+  const row=(o)=>{
+    const pct=Math.min(100,o.need?o.cur/o.need*100:0);
+    return `<div class="li bossrow ${o.secret?'secret':''}">
+      <div class="bicon" style="font-size:20px;width:30px;text-align:center">${o.icon}</div>
+      <div class="info">
+        <div class="t">${o.name} ${o.chip||''}</div>
+        <div class="s">${o.desc}</div>
+        <div class="dp-bar" style="height:4px;margin-top:4px"><i style="width:${o.won?100:pct}%;background:${o.ok?'linear-gradient(90deg,#43d67c,#2fb46a)':'linear-gradient(90deg,#ffb347,#ff5a00)'}"></i></div>
+        <div class="s" style="font-size:9.5px">${o.prog}</div>
+      </div>
+      <button class="buy" data-altar="${o.id}" ${(o.ok&&!o.won)?'':'disabled'}>${o.won?'격파':'도전'}</button>
+    </div>`;
+  };
+  const rows=[
+    row({id:'p146', icon:'🦅', name:(pWon?'파이어':'???'), chip:'<span class="chip" style="background:#ffd24a">포켓몬</span>',
+      ok:pOK, won:pWon, desc:pWon?'격파 완료 · 파티에 합류했다':'포켓몬 도감을 <b>전부 발견</b>하면 모습을 드러낸다 · Lv.34',
+      prog:'👀 발견 '+st.pk.seen+' / '+st.pk.total}),
+    row({id:'d95', icon:'🔥', name:(dWon?'피닉스몬':'???'), chip:'<span class="chip" style="background:#7a4aff;color:#fff">디지몬</span>',
+      ok:dOK, won:dWon, desc:dWon?'격파 완료 · 파티에 합류했다':'디지몬 도감을 <b>전부 발견</b>하면 모습을 드러낸다 · Lv.36',
+      prog:'👀 발견 '+st.dg.seen+' / '+st.dg.total}),
+    row({id:'z1', icon:zOK?'🌟':'❓', name:(zOK||zWon?'파이널파이어':'???'), secret:true,
+      chip:'<span class="chip" style="background:#b06bff">퓨전</span><span class="chip" style="background:#ffd76a;color:#2a1400">무약점</span>',
+      ok:zOK, won:zWon,
+      desc:zWon?'격파 완료 · 메인 파트너가 되었다':(zOK?'파이어와 피닉스몬을 모두 격파했다 · Lv.44':'파이어와 피닉스몬을 <b>모두</b> 격파해야 열린다'),
+      prog:zOK?'조건 달성':'파이어 '+(pWon?'✅':'🔒')+' · 피닉스몬 '+(dWon?'✅':'🔒')})
+  ].join('');
+  DF3_popup(`
+    <div class="hintbox" style="margin-bottom:9px">
+      푸른 호수 한가운데, 두 세계의 불꽃이 만나는 곳.<br>
+      <span class="dim">도감 '발견'이 곧 보스의 봉인을 푸는 열쇠입니다.</span></div>
+    <div class="list">${rows}</div>
+    <div class="hintbox" style="margin-top:9px">
+      <b>지우 · 태일</b> — STAGE 4 의 핵심 강적. 이기면 <b>불꽃의 증표</b>/<b>용기의 문장</b>으로
+      파이널파이어전 피해가 줄어듭니다. (배지 4개 필요)<br>
+      <span class="dim">현재 배지 ${DF2_badgeCount()}/4 · 증표 ${(S.flags.satoshiWin?1:0)+(S.flags.taichiWin?1:0)}/2</span></div>
+    <div class="hintbox" style="margin-top:9px">
+      <b>파이널파이어</b>는 몬스터볼로 잡히지 않습니다. 격파하면 1차 엔딩과 함께 <b>도감 레이더</b>가 열립니다.</div>`);
+  $$('#sheetBody [data-altar]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.altar;
+    try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+    closeSheet();
+    if(id==='z1') DF2_finalBattle();
+    else DF3_startPhoenix(id);
+  });
+};
+DF3_startPhoenix=function(key){
+  if(!S) return;
+  const isP=key==='p146';
+  if(S.flags[isP?'bossPWin':'bossDWin']){ wtoast('이미 이겼다! 🏆'); return; }
+  const ok=DF3.seenAll(isP?'pk':'dg');
+  if(!ok){
+    const st=DF3.stats(), s=isP?st.pk:st.dg;
+    wtoast('🔒 '+(isP?'포켓몬':'디지몬')+' 도감을 전부 발견해야 한다 ('+s.seen+'/'+s.total+')',2800);
+    return;
+  }
+  if(B.active||W3.locked||DF2.cine) return;
+  W3.locked=true;
+  const t=TRAINERS[isP?'finalP':'finalD'];
+  const go=()=>{
+    startBattle3({kind:'champ',enemy:makeMon(key,isP?34:36),
+      trainer:{id:isP?'finalP':'finalD',name:t.name,party:t.party,reward:t.reward,win:t.win},theme:isP?'champ':'sky'});
+    setTimeout(()=>setLog3('<b>'+t.name+'</b>: '+t.intro),700);
+  };
+  try{
+    DF2_cinemaSeq([
+      {tag:'ALTAR · '+(isP?'POKÉMON':'DIGIMON'), name:isP?'파이어':'피닉스몬',
+       line:isP?'도감의 모든 불꽃이 모였다.<br>하늘에서 <b>불사조</b>가 내려온다.':
+                '모든 디지털 생명의 기록이 모였다.<br>불사조가 날개를 편다.',
+       chars:[key], dur:3800, heavy:true}
+    ]).then(go);
+  }catch(e){ go(); }
+};
+/* 레거시 하늘 융합 연출 → 3차 제단 개방으로 위임 */
+playSkyMerge3=function(){ DF3_checkFinalUnlock(); };
+/* DF2의 제단 시트를 3차 제단으로 교체 */
+DF2_openTemple=function(){ DF3_openAltar(); };
+/* 챔피언의 탑 정상 → 같은 제단 (기존 진입로 유지) */
+openFinalGate3=function(){ DF3_openAltar(); };
+/* 결전 조건: 증표 2개 → 두 불사조 격파로 교체 */
+DF2_finalBattle=function(){
+  if(!S||S.flags.fusionWin){ wtoast('이미 전설을 이겼다! 🌟'); return; }
+  if(!S.flags.skyAltar){ wtoast('🔒 파이어와 피닉스몬을 모두 격파해야 열린다'); return; }
+  if(B.active||W3.locked||DF2.cine) return;
+  W3.locked=true;
+  try{
+    DF2_cinemaSeq([
+      {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
+       line:'두 불사조의 그림자가 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
+       chars:['z1'], dur:4200, heavy:true},
+      {tag:'파이널파이어', name:'약점 없음 · Lv.44',
+       line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
+       chars:['z1','p6'], dur:3600}
+    ]).then(()=>{
+      try{ startFusionBattle3(); }
+      catch(e){ logErr('final: '+e.message); W3.locked=false; }
+    });
+  }catch(e){ W3.locked=false; }
+};
+/* 1차 엔딩 직후 포스트게임 개방 */
+DF3_applyPostGame=function(){
+  if(!S) return;
+  S.flags.ending1=true; S.flags.dexRadar=true; S.flags.autoCatch=true;
+  try{ DF3_applySpawnFilter(); }catch(e){}
+  try{ writeSave(); }catch(e){}
+  DF3_syncTitles();
+};
+
+/* =====================================================================
+   ④ 미니게임 전용 몬스터
+   ===================================================================== */
+DF3_giveMini=function(kind){
+  const m=DF3.mini[kind];
+  if(!m||!S) return '';
+  S.seen=S.seen||{}; S.dex=S.dex||[];
+  S.miniWins=S.miniWins||{};
+  S.miniWins[kind]=1;
+  S.seen[m.key]=1;
+  if(kind==='capsule') S.capsuleN=0;
+  const already=S.dex.includes(m.key);
+  if(already){
+    S.coins=(S.coins||0)+(kind==='capsule'?180:250);
+    try{ addItem('candy',1); }catch(e){}
+    try{ writeSave(); updateHud3(); }catch(e){}
+    DF3_syncTitles();
+    return '🎁 이미 함께하는 <b>'+spName(m.key)+'</b> · 🪙+'+(kind==='capsule'?180:250)+' · 🍬 불꽃사탕 1';
+  }
+  S.dex.push(m.key);
+  const mon=makeMon(m.key,m.lv||20);
+  if(S.party.length<6) S.party.push(mon); else S.box.push(mon);
+  try{ writeSave(); updateHud3(); }catch(e){}
+  try{ if(typeof DF2_checkDexRewards==='function') DF2_checkDexRewards(); }catch(e){}
+  DF3_syncTitles();
+  try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+  return '🎮 <b>'+spName(m.key)+'</b> 합류! 미니게임 「'+m.game+'」 전용 보상 (Lv.'+(m.lv||20)+')';
+};
+DF3_timingReward=function(o,hits){
+  if(!o||!o.title) return '';
+  if(hits<2) return '';
+  if(/낚시/.test(o.title)) return DF3_giveMini('fish');
+  if(/훈련/.test(o.title)) return DF3_giveMini('train');
+  return '';
+};
+/* DF2_gTimingEnd 의 onEnd 결과 뒤에 미니게임 전용 몬스터 보상을 덧붙인다 */
+const _df3_gTimingEnd=DF2_gTimingEnd;
+DF2_gTimingEnd=function(tok,o,hits){
+  try{
+    const prev=o.onEnd;
+    o.onEnd=function(h){
+      let a=''; try{ a=prev?prev(h):''; }catch(e){}
+      let b=''; try{ b=DF3_timingReward(o,h)||''; }catch(e){}
+      return [a,b].filter(Boolean).join('<br>');
+    };
+  }catch(e){}
+  return _df3_gTimingEnd(tok,o,hits);
+};
+
+/* 도감 UI 교체 */
+openDex=function(tab){ DF3_openDex(tab); };
+
+/* =====================================================================
+   ① 스테이지 게이트 — 이동 차단 · 안내 · 시각물 · 빠른 이동 · 지도
+   ===================================================================== */
+DF3_gateToast=function(g,force){
+  const now=Date.now();
+  if(!force&&now-DF3._gateMsgAt<2600) return;
+  DF3._gateMsgAt=now;
+  try{ wtoast('🔒 '+g.name+' 잠김 · '+g.badge+' 필요 ('+g.gym+')',3000); }
+  catch(e){}
+};
+DF3_gateStep=function(oz){
+  if(!S||!W3||!W3.built||W3.locked||B.active) return;
+  const z=W3.pz;
+  for(const g of DF3.gates){
+    if(DF3.gateOpen(g)) continue;
+    /* 북쪽(안쪽)으로 경계를 넘으려는 시도만 막는다 */
+    if(oz>g.z+0.4&&z<=g.z+0.4){
+      W3.pz=g.z+1.0; W3.vz=Math.min(0,W3.vz)*0.2; W3.vx*=0.4;
+      W3.py=groundY3(W3.px,W3.pz);
+      if(W3.player) W3.player.position.set(W3.px,W3.py,W3.pz);
+      DF3_gateToast(g);
+      break;
+    }
+    if(Math.abs(z-g.z)<5.2) DF3_gateToast(g);
+  }
+};
+DF3_buildGates=function(sc){
+  if(DF3._gateBuilt||!sc||typeof THREE==='undefined') return;
+  DF3._gateBuilt=true;
+  DF3.gateObjs=[];
+  DF3.gates.forEach(g=>{
+    const grp=new THREE.Group();
+    grp.position.set(0,0,g.z);
+    const y0=groundY3(0,g.z);
+    const col=g.need==='leaf'?0x7ad4ff:(g.need==='fire'?0xff8a3c:0xffd24a);
+    const mat=new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.16,
+      side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+    const wall=new THREE.Mesh(new THREE.PlaneGeometry(132,12),mat);
+    wall.position.set(0,y0+6,0);
+    grp.add(wall);
+    /* 기둥 2개 + 룬 링 */
+    [-9.5,9.5].forEach(x=>{
+      const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.44,7.2,10),
+        new THREE.MeshStandardMaterial({color:0x6c7378,roughness:.7,metalness:.35}));
+      pole.position.set(x,groundY3(x,g.z)+3.6,0); pole.castShadow=true; grp.add(pole);
+      const orb=new THREE.Mesh(new THREE.SphereGeometry(0.42,14,10),
+        new THREE.MeshBasicMaterial({color:col}));
+      orb.position.set(x,groundY3(x,g.z)+7.5,0); grp.add(orb);
+    });
+    const ring=new THREE.Mesh(new THREE.TorusGeometry(3.2,0.09,6,26),
+      new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:.55,blending:THREE.AdditiveBlending}));
+    ring.position.set(0,y0+3.4,0); grp.add(ring);
+    let nm=null;
+    try{
+      nm=makeTextSprite('🔒 '+g.badge,{y:y0+9.2,scale:1.05,color:'#ffe4b0'});
+      grp.add(nm);
+    }catch(e){}
+    sc.add(grp);
+    DF3.gateObjs.push({g:g,grp:grp,wall:wall,mat:mat,ring:ring,nm:nm});
+  });
+};
+DF3_updateGates=function(t){
+  if(!DF3.gateObjs||!DF3.gateObjs.length) return;
+  DF3.gateObjs.forEach((o,i)=>{
+    const open=DF3.gateOpen(o.g);
+    o.wall.visible=!open;
+    o.mat.opacity=open?0:(0.13+Math.abs(Math.sin(t*1.6+i))*0.07);
+    o.ring.rotation.z=t*(open?0.9:0.3);
+    o.ring.material.opacity=open?0.22:0.5;
+    if(o.nm) o.nm.visible=!open;
+  });
+};
+
+/* 이동·프레임 훅 */
+const _df3_worldStep3=worldStep3;
+worldStep3=function(dt){
+  const oz=W3.pz;
+  _df3_worldStep3(dt);
+  try{ DF3_gateStep(oz); }catch(e){ logErr('df3gate: '+e.message); }
+  try{ DF3_updateGates(W3.t||0); }catch(e){}
+};
+/* 빠른 이동 차단 */
+const _df3_warp=DF2_warp;
+DF2_warp=function(x,z,name){
+  const zi=zoneAt3(z), g=DF3_stageNeed(zi);
+  if(g){
+    const cur=zoneAt3(W3.pz);
+    if(zi!==cur){
+      DF3_gateToast(g,true);
+      return;
+    }
+  }
+  return _df3_warp(x,z,name);
+};
+/* 도감 자동 합류 폐지 — 보스는 반드시 '격파'로 획득 */
+checkDexUnlock3=function(){
+  if(!S) return;
+  try{ if(typeof DF2_checkDexRewards==='function') DF2_checkDexRewards(); }catch(e){}
+};
+/* 도감 기준을 포켓몬+디지몬(보스 제외)으로 통일 */
+DF2_dexTotal=function(){ return DF3.stats().all.total; };
+DF2_caughtCount=function(){ return DF3.stats().all.caught; };
+dexProgress3=function(){
+  const st=DF3.stats(), ks=DF3.keys();
+  return {p:{got:st.pk.caught,total:st.pk.total,seen:st.pk.seen,keys:ks.pk},
+          d:{got:st.dg.caught,total:st.dg.total,seen:st.dg.seen,keys:ks.dg}};
+};
+
+/* 스폰표 후처리 (미니게임 전용 · 트레이너 전용) */
+const _df3_buildSpawnTables3=buildSpawnTables3;
+buildSpawnTables3=function(){
+  _df3_buildSpawnTables3();
+  DF3._base=SPAWN3.map(pool=>pool.map(e=>({key:e.key,tier:e.tier,w:e.w,lvBonus:e.lvBonus,depth:e.depth})));
+  DF3._roamBase=(typeof DF2_STAGE4_ROAM_KEYS!=='undefined')?DF2_STAGE4_ROAM_KEYS.slice():[];
+  DF3._waterBase=(typeof DF2_WATER_ROAMERS!=='undefined')?DF2_WATER_ROAMERS.map(d=>({w:d.w,keys:d.keys.slice(),lv:d.lv})):[];
+  try{ DF3_applySpawnFilter(); }catch(e){ logErr('df3spawn: '+e.message); }
+};
+
+/* 전체 지도 — 잠금 표시 */
+openMap3=function DF3_openFullMap(){
+  const m=DF2_drawFullMap();
+  const pts=DF2_warpPoints();
+  const lockOf=p=>DF3_stageNeed(zoneAt3(p.z));
+  const marks=pts.map(p=>{
+    const xy=m.toXY(p.x,p.z);
+    const left=xy[0]/m.W*100, top=xy[1]/m.H*100;
+    const vis=!!(S&&S.visited&&S.visited[p.id]);
+    const lk=lockOf(p);
+    const icons={fountain:'💧',shop:'🛒',df2gym:'🔥',df2gate:'⛩',df2temple:'🏛',gamecorner:'🎮'};
+    if(lk) return `<button class="df2mk lock df3locked" data-lock="${lk.badge}" style="left:${left}%;top:${top}%"
+      title="${p.name} · ${lk.badge} 필요">🔒</button>`;
+    return `<button class="df2mk ${vis?'on':'lock'}" data-warp="${p.id}" style="left:${left}%;top:${top}%"
+      title="${p.name}">${icons[p.kind]||'●'}</button>`;
+  }).join('');
+  const boss=PLACES.filter(p=>p.kind==='df2boss').map(p=>{
+    const xy=m.toXY(p.x,p.z);
+    const lk=lockOf(p);
+    return `<div class="df2mk lock" style="left:${xy[0]/m.W*100}%;top:${xy[1]/m.H*100}%;border-color:#7ad4ff">${lk?'🔒':'★'}</div>`;
+  }).join('');
+  const gmk=DF3.gates.map(g=>{
+    const xy=m.toXY(0,g.z);
+    const open=DF3.gateOpen(g);
+    return `<div class="df3gatemk ${open?'on':'lock'}" style="left:${xy[0]/m.W*100}%;top:${xy[1]/m.H*100}%">
+      ${open?'⛩ 열림':'🔒 '+g.badge}</div>`;
+  }).join('');
+  const me=(()=>{ const xy=m.toXY(W3.px,W3.pz);
+    return `<div class="df2mk me" style="left:${xy[0]/m.W*100}%;top:${xy[1]/m.H*100}%">📍</div>`; })();
+  const chips=pts.filter(p=>S&&S.visited&&S.visited[p.id]).map(p=>{
+    const lk=lockOf(p);
+    if(lk) return `<button class="df3chipLock" data-lock="${lk.badge}">🔒 ${p.name}</button>`;
+    return `<button data-warp="${p.id}">${p.name}</button>`;
+  }).join('') || '<span class="dim" style="font-size:10px">아직 방문한 거점이 없다. 마을·회복의 샘·상점에 가까이 가면 기록된다.</span>';
+  openSheet('🗺 전체 지도',`
+    <div class="df2map"><img src="${m.url}" alt="전체 지도">${me}${gmk}${marks}${boss}</div>
+    <div class="df2warpbox">
+      <div class="df2mz">⚡ 빠른 이동 <span class="dim" style="font-weight:700">· 방문한 거점은 한 번에 이동</span></div>
+      <div class="df2warprow">${chips}</div>
+    </div>
+    <div class="hintbox" style="margin-top:8px">
+      <b>📍</b> 내 위치 · <b>⛩</b> 고대의 문 · <b>🏛</b> 고대 신전 · <b>🔥</b> 체육관 · <b>🎮</b> 게임코너 · <b>🔒</b> 잠긴 구역<br>
+      <span class="dim">STAGE 는 관장 순서대로 열립니다 — 새싹 → 불꽃 → 용암 → 호수</span></div>`);
+  document.querySelectorAll('#sheetBody [data-warp]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.warp, p=PLACES.find(x=>x.id===id);
+    if(!p) return;
+    if(!(S.visited&&S.visited[id])){ toast('아직 방문하지 않은 장소다'); return; }
+    DF2_warp(p.x,p.z,p.name);
+  });
+  document.querySelectorAll('#sheetBody [data-lock]').forEach(b=>b.onclick=()=>{
+    const g=DF3.gates.find(x=>x.badge===b.dataset.lock);
+    wtoast('🔒 '+(g?g.gym+' · '+g.badge+' 필요':'잠긴 구역'),2600);
+  });
+};
+
+/* =====================================================================
+   HUD · 가이드 · 부팅
+   ===================================================================== */
+DF3_wireHud=function(){
+  const wright=document.querySelector('#scrWorld .wright');
+  if(wright&&!document.getElementById('df3titleRow')){
+    const row=document.createElement('div');
+    row.className='prow'; row.id='df3titleRow';
+    const p=document.createElement('button');
+    p.className='pill mini df3titlepill'; p.id='df3titlePill';
+    p.innerHTML='<span id="df3titleTxt">🏅 칭호</span>';
+    p.onclick=()=>{ try{ SFX&&SFX.click&&SFX.click(); }catch(e){} DF3_openDex('title'); };
+    row.appendChild(p);
+    wright.appendChild(row);
+  }
+  DF3_updateTitleHud();
+};
+/* 스토리 가이드 — 3차 흐름 */
+DF2_storySteps=function(){
+  const bc=DF2_badgeCount();
+  const f=(S&&S.flags)||{};
+  const st=DF3.stats();
+  const pOK=st.pk.seen>=st.pk.total, dOK=st.dg.seen>=st.dg.total;
+  const steps=[
+    {t:'STAGE 1 · 새싹 체육관 (관장 풀잎) → 🔒 STAGE 2 개방',done:DF2_hasBadge('leaf'),now:!DF2_hasBadge('leaf')},
+    {t:'STAGE 2 · 불꽃 체육관 (관장 화염) → 🔒 STAGE 3 개방',done:DF2_hasBadge('fire'),now:DF2_hasBadge('leaf')&&!DF2_hasBadge('fire')},
+    {t:'STAGE 3 · 용암 체육관 (관장 이그니스) → 🔒 STAGE 4 개방',done:DF2_hasBadge('lava'),now:DF2_hasBadge('fire')&&!DF2_hasBadge('lava')},
+    {t:'STAGE 4 · 호수 체육관 (관장 푸른물결)',done:DF2_hasBadge('lake'),now:DF2_hasBadge('lava')&&!DF2_hasBadge('lake')},
+    {t:'지우 · 태일 격파 → 불꽃의 증표 / 용기의 문장',done:!!(f.satoshiWin&&f.taichiWin),now:bc>=4},
+    {t:'포켓몬 도감 전부 발견 → 🦅 파이어 해금',done:pOK,now:!pOK&&st.pk.seen>=st.pk.total*0.6},
+    {t:'디지몬 도감 전부 발견 → 🔥 피닉스몬 해금',done:dOK,now:!dOK&&st.dg.seen>=st.dg.total*0.6},
+    {t:'파이어 + 피닉스몬 격파 → 🌟 하늘의 제단',done:!!f.skyAltar,now:pOK&&dOK&&!(f.bossPWin&&f.bossDWin)},
+    {t:'파이널파이어 격파 → 1차 엔딩 · 도감 레이더',done:!!f.ending1,now:!!f.skyAltar&&!f.fusionWin},
+    {t:'전 도감 포획 완료 → 진엔딩',done:!!f.trueEnd,now:!!f.ending1}
+  ];
+  return steps.map((s,i)=>{
+    const cls=s.done?'done':(s.now?'now':'lock');
+    return `<div class="df2step ${cls}"><span class="dot">${s.done?'✓':(i+1)}</span><span>${s.t}</span></div>`;
+  }).join('');
+};
+DF2_guideStory=function(){
+  const badges=DF2_BADGES.map(b=>`<span class="df2bg ${DF2_hasBadge(b.id)?'on':''}"><b>${DF2_hasBadge(b.id)?b.icon:'·'}</b>${b.name}</span>`).join('');
+  const f=(S&&S.flags)||{};
+  const blessings=(f.satoshiWin?'<span class="df2tag">🔥 불꽃의 증표</span>':'')+(f.taichiWin?'<span class="df2tag">🐉 용기의 문장</span>':'');
+  return `<div class="gsec"><h4>🏅 배지 · 게이트</h4><div class="df2badges">${badges}</div>
+    <div class="gtext">관장을 이기면 배지와 기술머신을 받고, <b>다음 스테이지의 잠금이 풀립니다</b>.<br>
+      새싹배지 → STAGE 2 · 불꽃배지 → STAGE 3 · 용암배지 → STAGE 4</div>
+    ${blessings?`<div class="gtext" style="margin-top:6px">결전 보상: ${blessings}</div>`:''}</div>
+    <div class="gsec"><h4>📖 대서사 스토리</h4>${DF2_storySteps()}</div>
+    <div class="gsec secret"><h4>🌟 불사조의 제단</h4>
+    <div class="gtext">· 도감은 <b>발견(👀)</b>과 <b>포획(✅)</b>으로 나뉩니다. 트레이너·관장·지우·태일과 싸우면 <b>발견</b>만 기록됩니다.<br>
+      · 포켓몬 <b>발견 100%</b> → 🦅 파이어 · 디지몬 <b>발견 100%</b> → 🔥 피닉스몬<br>
+      · 두 불사조를 모두 격파 → 🌟 파이널파이어<br>
+      · 파이널파이어 격파 → 1차 엔딩 + <b>도감 레이더</b>(정확한 획득처 안내) + 자동 포획<br>
+      · 전 도감 <b>포획</b> 완료 → <b>진엔딩</b></div></div>
+    <div class="gsec"><h4>🎮 미니게임 전용 몬스터</h4>
+    <div class="gtext">${DF3.miniKeys.map(k=>DF3.mini[k].icon+' '+DF3.mini[k].game+' → <b>'+spName(DF3.mini[k].key)+'</b>').join('<br>')}</div>
+    <div class="gtext dim" style="margin-top:4px">해당 몬스터는 야생에 나오지 않고, 미니게임 승리로만 포획됩니다. 발견은 관장·챔피언 전에서도 가능합니다.</div></div>`;
+};
+DF2_guideCatch3=function(){
+  return `<div class="gtext">· 적 HP가 낮을수록, <b>화상</b> 상태일 때 더 잘 잡힙니다.<br>
+    · 볼 배율: 몬스터볼 ×1.0 · 수퍼볼 ×1.6 · 하이퍼볼 ×2.4 · 마스터볼(반드시 성공)<br>
+    · 물 타입은 물가에서만, 나머지는 풀숲·배회 몬스터로 만납니다.</div>
+    <div class="gtext" style="margin-top:6px">· <b>👀 발견</b> = 한 번이라도 만나면 기록 (배틀 시작 시)<br>
+      · <b>✅ 포획</b> = 야생 포획 · 진화 · 미니게임 보상 · 합류로 직접 얻었을 때만 기록</div>`;
+};
+
+/* ---------------- 훅 연결 ---------------- */
+/* 배틀 시작 → 트레이너 파티 전체를 '발견'으로 기록 */
+const _df3_startBattle3=startBattle3;
+startBattle3=function(o){
+  let r=null;
+  try{ r=_df3_startBattle3(o); }catch(e){ throw e; }
+  try{
+    if(S){
+      const keys=[];
+      if(o&&o.enemyKey) keys.push(o.enemyKey);
+      if(o&&o.enemy&&o.enemy.key) keys.push(o.enemy.key);
+      if(o&&o.trainer&&Array.isArray(o.trainer.party)) o.trainer.party.forEach(p=>{ if(p&&p[0]) keys.push(p[0]); });
+      if(typeof B!=='undefined'&&B&&B.foe&&B.foe.key) keys.push(B.foe.key);
+      if(DF3_markSeen(keys)) DF3_syncTitles();
+    }
+  }catch(e){}
+  return r;
+};
+/* 승리 → 불사조 합류 & 조건 갱신 */
+const _df3_winBattle3=winBattle3;
+winBattle3=async function(){
+  const t=B?B.trainer:null, id=t&&t.id;
+  const foeKey=B&&B.foe?B.foe.key:null, foeLv=B&&B.foe?B.foe.lvl:0;
+  const r=await _df3_winBattle3();
+  try{
+    if(foeKey) DF3_markSeen([foeKey]);
+    if(id==='finalP') DF3_grantPhoenix('p146',foeLv);
+    if(id==='finalD') DF3_grantPhoenix('d95',foeLv);
+    DF3_syncTitles();
+    DF3_updateTitleHud();
+  }catch(e){ logErr('df3win: '+e.message); }
+  return r;
+};
+/* 1차 엔딩 → 포스트게임 개방 */
+const _df3_fusionEnding=DF2_fusionEnding;
+DF2_fusionEnding=async function(){
+  const r=await _df3_fusionEnding();
+  try{ DF3_applyPostGame(); }catch(e){ logErr('df3end: '+e.message); }
+  return r;
+};
+/* 월드 진입 */
+const _df3_enterWorld3=enterWorld3;
+enterWorld3=function(fromSave){
+  const r=_df3_enterWorld3(fromSave);
+  try{
+    DF3_migrate();
+    DF3_buildGates(W3.scene);
+    DF3_wireHud();
+    /* 잠긴 스테이지에 세이브가 있으면 경계 밖으로 */
+    for(const g of DF3.gates){
+      if(DF3.gateOpen(g)) continue;
+      if(W3.pz<g.z+1){ W3.pz=g.z+2.4; W3.py=groundY3(W3.px,W3.pz); }
+    }
+    try{ updateCamera3(1,true); }catch(e){}
+  }catch(e){ logErr('df3world: '+e.message); }
+  return r;
+};
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    try{
+      DF3_migrate();
+      DF3_wireHud();
+      if(W3.scene) DF3_buildGates(W3.scene);
+      DF3_checkFinalUnlock();
+      DF3_updateTitleHud();
+    }catch(e){ logErr('df3boot: '+e.message); }
+  },900);
+});
 </script>
 
 <script>
