@@ -11485,16 +11485,17 @@ DF3_buildGateAt=function(g){
     side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
   const wall=new THREE.Mesh(new THREE.PlaneGeometry(21,9.2),wallMat);
   wall.position.set(0,y0+4.6,0); grp.add(wall);
-  const wallFar=new THREE.Mesh(new THREE.PlaneGeometry(150,12),
-    new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:open?0.015:0.06,
+  const wallFar=new THREE.Mesh(new THREE.PlaneGeometry(21,10.5),
+    new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:open?0.02:0.075,
       side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
-  wallFar.position.set(0,y0+6,0); grp.add(wallFar);
+  wallFar.position.set(0,y0+5.4,0); grp.add(wallFar);
   /* 잠금/개방 표식 */
-  const lockSpr=DF3_signSprite(
-    open?[{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}]
-        :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
-          {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
-    {y:y0+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
+  const lockSpr=open
+    ? DF3_signSprite([{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}],
+        {y:y0+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:'rgba(6,26,16,.92)'})
+    : DF3_signSprite([{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
+        {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
+        {y:y0+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:'rgba(34,6,10,.94)'});
   grp.add(lockSpr);
   const light=new THREE.PointLight(c1,open?1.4:2.0,30,2);
   light.position.set(0,y0+4.6,1.5); grp.add(light);
@@ -11529,12 +11530,12 @@ DF3_refreshGateVisual=function(o){
   u.light.color.setHex(c1);
   try{
     u.grp.remove(u.lockSpr);
-    const spr=DF3_signSprite(
-      open?[{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}]
-          :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
-            {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
-      {y:groundY3(0,g.z)+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),
-       bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
+    const spr=open
+      ? DF3_signSprite([{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}],
+          {y:groundY3(0,g.z)+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:'rgba(6,26,16,.92)'})
+      : DF3_signSprite([{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
+          {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
+          {y:groundY3(0,g.z)+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:'rgba(34,6,10,.94)'});
     u.grp.add(spr); u.lockSpr=spr;
   }catch(e){}
 };
@@ -11545,12 +11546,20 @@ DF3_updateGates=function(t){
   DF3.gateObjs.forEach(function(o,i){
     const u=o.u; if(!u) return;
     const open=DF3.gateOpen(o.g);
-    u.wall.material.opacity=open?0.03:(0.16+Math.abs(Math.sin(t*1.7+i))*0.08);
-    u.wallFar.material.opacity=open?0.012:(0.05+Math.abs(Math.sin(t*1.1+i))*0.03);
+    u.wall.material.opacity=open?0.035:(0.17+Math.abs(Math.sin(t*1.7+i))*0.11);
+    u.wallFar.material.opacity=open?0.02:(0.06+Math.abs(Math.sin(t*1.1+i))*0.045);
     u.ring.rotation.z=t*(open?0.5:0.24);
     u.ring2.rotation.z=-t*(open?0.3:0.16);
     u.light.intensity=(open?1.1:1.7)+Math.sin(t*2.2+i)*0.25;
     if(slow) DF3_refreshGateVisual(o);
+    const nowOpen=DF3.gateOpen(o.g);
+    if(u.openState!==nowOpen){
+      u.openState=nowOpen;
+      const cc1=nowOpen?0x35e07a:0xff4a4a, cc2=nowOpen?0x9dffc4:0xffd24a;
+      u.wall.material.color.setHex(cc1); u.wallFar.material.color.setHex(cc1);
+      u.ring.material.color.setHex(cc1); u.ring2.material.color.setHex(cc2);
+      u.light.color.setHex(cc1);
+    }
   });
 };
 
