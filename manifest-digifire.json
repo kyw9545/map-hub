@@ -1,0 +1,36 @@
+{
+  "name": "디지파이어 3D · 파이어 ver.",
+  "short_name": "디지파이어",
+  "description": "포켓몬 × 디지몬 팬게임 — 3D 오픈월드 탐험, 시네마틱 배틀, 포획과 진화.",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "id": "/map-hub/digifire.html",
+  "start_url": "./digifire.html",
+  "scope": "./digifire.html",
+  "display": "standalone",
+  "display_override": ["standalone", "fullscreen", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#140603",
+  "theme_color": "#ff5a00",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    {
+      "src": "digifire-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "digifire-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "digifire-icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
