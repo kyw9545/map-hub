@@ -3678,6 +3678,7 @@ function worldInit3(){
   /* world camera */
   W3.camera=GLR.camera;
   updateCamera3(1,true);
+  W3.built=true;
 }
 
 function buildTerrain3(sc){
@@ -8193,7 +8194,7 @@ worldStep3=function(dt){
 };
 
 function DF2_tick(dt){
-  if(!W3.scene||!W3.built) return;
+  if(!W3.scene) return;
   const t=W3.t||0;
   /* 수면 애니메이션 */
   if(DF2.waterMats) DF2.waterMats.forEach((m,i)=>{
