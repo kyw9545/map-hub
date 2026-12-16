@@ -793,6 +793,239 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .sl-btns button.warn{color:#ff9d9d;border-color:rgba(255,80,80,.35)}
 .sl-btns button:active{transform:scale(.97)}
 .sl-note{font-size:10px;color:#9d8578;line-height:1.6;margin:2px 2px 0}
+/* ================= 디지파이어 2차 대개편 (2026-12-17) ================= */
+/* --- 전투 배속 --- */
+.df2-speed{position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 2px);z-index:9;
+  display:flex;align-items:center;gap:4px;padding:5px 9px;border-radius:11px;font-size:11px;font-weight:900;
+  background:rgba(28,10,14,.86);border:1px solid rgba(255,150,80,.4);color:#ffbe7a;letter-spacing:.3px}
+.df2-speed.on{background:linear-gradient(160deg,#ff8a00,#e03000);color:#fff;border-color:#ffd9a8;
+  box-shadow:0 0 14px rgba(255,120,0,.55)}
+.df2-cross{background:linear-gradient(160deg,#ffb347,#c1139a)!important;color:#fff!important;
+  border-color:#ffd9a8!important;box-shadow:0 0 16px rgba(255,90,200,.45)!important}
+.df2-cross.used{opacity:.4;filter:grayscale(.7)}
+
+/* --- 전체 지도 --- */
+.df2map{position:relative;width:100%;border-radius:14px;overflow:hidden;border:2px solid rgba(255,150,70,.35);
+  background:#0d070c}
+.df2map canvas{display:block;width:100%;height:auto}
+.df2map .df2mk{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;background:rgba(16,6,10,.86);
+  border:1.5px solid rgba(255,176,102,.75);color:#ffd9b0;box-shadow:0 2px 8px #000a}
+.df2map .df2mk.on{background:linear-gradient(160deg,#ff8a00,#e03000);border-color:#fff2c0;color:#fff;
+  box-shadow:0 0 12px rgba(255,130,0,.8)}
+.df2map .df2mk.lock{opacity:.4;filter:grayscale(.6)}
+.df2map .df2mk.me{width:22px;height:22px;font-size:14px;border:0;background:none;box-shadow:none}
+.df2mz{font-size:9.5px;font-weight:900;letter-spacing:.4px;color:#ffd0a8}
+.df2warpbox{margin-top:8px}
+.df2warprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.df2warprow button{font-size:10.5px;font-weight:800;padding:6px 9px;border-radius:9px;
+  background:rgba(255,140,60,.14);border:1px solid rgba(255,150,70,.35);color:#ffd9b0}
+.df2warprow button:active{background:rgba(255,140,60,.4)}
+
+/* --- 도감 / 디지바이스 --- */
+.dfx{padding:8px 8px 10px;border-radius:18px;position:relative}
+.dfx-pk{background:linear-gradient(165deg,#e7412f,#a71b13 46%,#74110d);border:3px solid #ff9a86;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 8px 20px #0008}
+.dfx-dg{background:linear-gradient(165deg,#4a505a,#2a2f37 42%,#14171c);border:3px solid #ffa23c;
+  box-shadow:inset 0 0 0 2px rgba(255,180,90,.22),0 8px 20px #0008}
+.dfx-top{display:flex;align-items:center;gap:7px;margin:0 2px 7px;color:#fff}
+.dfx-pk .dfx-top{color:#fff4e2}
+.dfx-dg .dfx-top{color:#ffd9a0}
+.dfx-lens{width:22px;height:22px;border-radius:50%;border:2px solid #fff8;background:radial-gradient(circle at 38% 32%,#bfefff,#2a7fd0 60%,#0d2a4a);
+  box-shadow:0 0 10px rgba(120,220,255,.7)}
+.dfx-dg .dfx-lens{background:radial-gradient(circle at 38% 32%,#ffe6a0,#ff7a10 60%,#5a1c00);box-shadow:0 0 10px rgba(255,150,50,.8)}
+.dfx-t{font-size:12px;font-weight:900;letter-spacing:.6px}
+.dfx-sub{font-size:8.5px;font-weight:800;opacity:.8;letter-spacing:1px}
+.dfx-panel{border-radius:11px;padding:7px 7px 9px}
+.dfx-pk .dfx-panel{background:linear-gradient(180deg,#fff6e2,#ffe7c4);border:2px solid #7a120c}
+.dfx-dg .dfx-panel{background:linear-gradient(180deg,#0a1a16,#061210);border:2px solid #2b6b52;
+  box-shadow:inset 0 0 14px rgba(60,255,170,.14)}
+.dfx .dexgrid{gap:6px}
+.dfx .dexcell{border-radius:9px;padding:4px 2px 3px}
+.dfx-pk .dexcell{background:rgba(120,20,10,.07);border:1px solid rgba(120,20,10,.22)}
+.dfx-pk .dexcell .dn{color:#5a1208}
+.dfx-pk .dexcell .no{color:#9a5a44}
+.dfx-dg .dexcell{background:rgba(20,60,45,.4);border:1px solid rgba(80,255,180,.22)}
+.dfx-dg .dexcell .dn{color:#a8ffd6}
+.dfx-dg .dexcell .no{color:#5fbf95}
+.dfx-dg .dexcell{filter:none}
+.dfx-dg .dexcell.un{filter:grayscale(1) brightness(.3) sepia(.4) hue-rotate(60deg);opacity:.5}
+.dfx-pk .dexcell.un{filter:grayscale(1) brightness(.4);opacity:.5}
+.dfx-pk .dexcell img{height:44px}
+.dfx-dg .dexcell img{height:44px}
+.dfx-mil{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.dfx-mrow{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:800;color:#ffd9b0;
+  background:rgba(0,0,0,.22);border-radius:8px;padding:5px 7px}
+.dfx-pop{position:absolute;right:6px;top:6px;font-size:8px;font-weight:900;padding:2px 5px;border-radius:5px;
+  background:#ffd24a;color:#2a1400}
+
+/* --- 배지 --- */
+.df2badges{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}
+.df2bg{display:flex;flex-direction:column;align-items:center;gap:2px;width:52px;padding:6px 2px;border-radius:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,150,80,.2);font-size:8px;font-weight:800;color:#c9a190}
+.df2bg b{font-size:16px;line-height:1}
+.df2bg.on{border-color:#ffd24a;background:rgba(255,180,60,.16);color:#ffe4b8;box-shadow:0 0 10px rgba(255,180,60,.3)}
+
+/* --- 시네마틱 --- */
+#df2cine{position:absolute;inset:0;z-index:95;display:none;overflow:hidden;background:#04030a}
+#df2cine.on{display:block}
+.df2c-bg{position:absolute;inset:-12%;background:
+  radial-gradient(80% 60% at 50% 62%,rgba(255,120,20,.4),rgba(60,6,0,.85) 52%,#04030a 82%);
+  animation:df2cwA 8s ease-in-out infinite alternate}
+@keyframes df2cwA{from{transform:scale(1.02)}to{transform:scale(1.12) translateY(-8px)}}
+.df2c-rays{position:absolute;inset:-30%;opacity:.35;mix-blend-mode:screen;
+  background:repeating-conic-gradient(from 0deg at 50% 70%,rgba(255,200,120,.22) 0deg 2deg,transparent 2deg 16deg);
+  animation:df2sp 28s linear infinite}
+@keyframes df2sp{to{transform:rotate(360deg)}}
+.df2c-ember{position:absolute;inset:0;pointer-events:none;
+  background:
+   radial-gradient(2px 2px at 20% 80%,rgba(255,200,120,.9),transparent),
+   radial-gradient(2px 2px at 70% 90%,rgba(255,160,60,.8),transparent),
+   radial-gradient(3px 3px at 40% 70%,rgba(255,220,150,.7),transparent),
+   radial-gradient(2px 2px at 85% 60%,rgba(255,140,60,.8),transparent);
+  animation:df2em 4.6s ease-in-out infinite alternate}
+@keyframes df2em{from{opacity:.35;transform:translateY(6px)}to{opacity:.85;transform:translateY(-14px)}}
+.df2c-bar{position:absolute;left:0;right:0;height:0;background:#000;z-index:4;transition:height .5s ease}
+.df2c-bar.t{top:0}.df2c-bar.b{bottom:0}
+#df2cine.on .df2c-bar{height:8%}
+.df2c-chars{position:absolute;left:0;right:0;bottom:8%;height:62%;display:flex;align-items:flex-end;
+  justify-content:center;gap:2px;z-index:3}
+.df2c-chars.solo{height:66%;bottom:10%}
+.df2c-char{height:100%;width:auto;max-width:56%;object-fit:contain;opacity:0;
+  filter:drop-shadow(0 12px 26px rgba(0,0,0,.85)) drop-shadow(0 0 26px rgba(255,120,0,.5));
+  animation:df2cIn .82s cubic-bezier(.2,.9,.2,1) forwards}
+.df2c-char.l{animation-delay:.1s;transform-origin:50% 100%}
+.df2c-char.r{animation-delay:.34s;transform-origin:50% 100%;scale:-1 1}
+@keyframes df2cIn{0%{opacity:0;transform:translateY(26px) scale(.86)}100%{opacity:1;transform:none}}
+.df2c-flash{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none;mix-blend-mode:screen}
+.df2c-flash.go{animation:df2cf .48s ease-out}
+@keyframes df2cf{0%{opacity:.95}30%{opacity:.1}48%{opacity:.7}100%{opacity:0}}
+.df2c-txt{position:absolute;left:0;right:0;bottom:calc(8% + 10px);z-index:6;padding:0 18px;text-align:center}
+.df2c-tag{font-size:9.5px;font-weight:900;letter-spacing:3px;color:#ffb677;opacity:.95;margin-bottom:5px}
+.df2c-name{font-size:clamp(22px,7.4vw,32px);font-weight:900;letter-spacing:-1px;line-height:1.05;
+  background:linear-gradient(180deg,#fff7d6,#ffc02e 46%,#ff4d00);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 2px 0 #5c1100) drop-shadow(0 0 18px rgba(255,120,0,.75))}
+.df2c-line{margin-top:8px;font-size:12px;line-height:1.7;color:#ffe9d4;min-height:42px;
+  text-shadow:0 2px 8px #000,0 0 12px #000;font-weight:700}
+.df2c-line b{color:#ffd24a}
+.df2c-line i{font-style:normal;color:#ffb677}
+.df2c-next{position:absolute;right:14px;bottom:calc(8% + 6px);z-index:7;font-size:10px;font-weight:900;
+  color:#ffcf9a;letter-spacing:1.5px;opacity:.85;animation:df2tick 1.4s ease-in-out infinite}
+@keyframes df2tick{0%,100%{opacity:.35}50%{opacity:1}}
+.df2c-title{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:6;text-align:center;padding:0 22px;gap:10px}
+.df2c-title .big{font-size:clamp(26px,8.6vw,40px);font-weight:900;letter-spacing:-1.5px;line-height:1.08;
+  background:linear-gradient(180deg,#fff8dc,#ffc02e 46%,#ff3d00);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 3px 0 #5c1100) drop-shadow(0 0 26px rgba(255,110,0,.8))}
+.df2c-title .small{font-size:11px;font-weight:800;letter-spacing:2.4px;color:#ffcf9a}
+.df2c-title .note{font-size:11px;line-height:1.8;color:#ffe4cc;max-width:300px}
+
+/* --- 게임코너 --- */
+.df2g-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.df2g-card{position:relative;padding:12px 10px;border-radius:14px;text-align:left;min-height:76px;
+  background:linear-gradient(150deg,rgba(255,140,60,.16),rgba(255,255,255,.03));
+  border:1px solid rgba(255,150,80,.3);overflow:hidden}
+.df2g-card:active{transform:scale(.98)}
+.df2g-card .ic{font-size:20px;line-height:1}
+.df2g-card .nm{font-size:12px;font-weight:900;margin-top:5px;color:#ffe0bc}
+.df2g-card .ds{font-size:9px;color:#c9a190;line-height:1.45;margin-top:2px}
+.df2g-card small{position:absolute;right:8px;top:8px;font-size:8px;font-weight:900;color:#2a1400;
+  background:#ffd24a;padding:2px 5px;border-radius:5px}
+.df2g-stage{padding:4px 0 8px;text-align:center}
+.df2g-hud{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:900;
+  color:#ffd9b0;background:rgba(255,255,255,.05);border-radius:9px;padding:6px 9px;margin-bottom:8px}
+.df2g-hud span b{color:#ffd24a}
+.df2g-cv{width:100%!important;max-width:320px;height:auto!important;border-radius:12px;display:block;margin:0 auto;
+  background:#0a060c;border:1px solid rgba(255,150,80,.25)}
+.df2g-btn{display:block;width:100%;margin-top:8px;min-height:44px;border-radius:12px;font-size:13px;font-weight:900;
+  background:linear-gradient(160deg,#ff8a00,#e03000);color:#fff;border:1px solid #ffd9a8}
+.df2g-btn.ghost{background:rgba(255,255,255,.07);border-color:rgba(255,150,80,.3);color:#ffd9b0}
+.df2g-msg{min-height:36px;font-size:11px;line-height:1.6;color:#ffe0c4;text-align:center;margin-top:6px}
+.df2g-msg b{color:#ffd24a}
+.df2g-bet{display:flex;gap:6px;justify-content:center;margin-top:6px}
+.df2g-bet button{font-size:10px;font-weight:900;padding:5px 9px;border-radius:8px;
+  background:rgba(255,140,60,.16);border:1px solid rgba(255,150,70,.35);color:#ffd9b0}
+.df2g-bet button.on{background:linear-gradient(160deg,#ff8a00,#e03000);color:#fff}
+.df2g-gomoku{width:100%;max-width:320px;aspect-ratio:1/1;margin:0 auto;display:grid;
+  grid-template-columns:repeat(11,1fr);grid-template-rows:repeat(11,1fr);gap:0;
+  background:linear-gradient(160deg,#d9b06a,#b98a45);border-radius:10px;padding:4px;border:2px solid #8a5f28}
+.df2g-gcell{position:relative;display:grid;place-items:center;border:1px solid rgba(90,60,20,.28)}
+.df2g-stone{width:78%;height:78%;border-radius:50%;-webkit-appearance:none;appearance:none;border:0;padding:0}
+.df2g-stone.b{background:radial-gradient(circle at 34% 30%,#fff,#d9d9d9 26%,#9a0d0d 62%,#5a0000);box-shadow:0 1px 3px #0006}
+.df2g-stone.w{background:radial-gradient(circle at 34% 30%,#fff,#f2f2f2 30%,#3560d0 66%,#122a6a);box-shadow:0 1px 3px #0006}
+.df2g-stone.last{box-shadow:0 0 0 2px #ffd24a,0 0 8px #ffb347}
+.df2g-hand{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.df2g-pcard{width:38px;height:54px;border-radius:6px;background:linear-gradient(160deg,#fff8ec,#ffe3bd);
+  border:1px solid #b0844a;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;line-height:1;color:#2a1400;box-shadow:0 2px 5px #0006}
+.df2g-pcard .st{font-size:9px;margin-top:2px}
+.df2g-pcard.red{color:#c11313}
+.df2g-pcard.sel{box-shadow:0 0 0 2px #ffd24a,0 0 8px #ffb347}
+.df2g-pcard.back{background:linear-gradient(160deg,#7a2a1a,#3a0e08);color:#ffb677}
+.df2g-deckrow{display:flex;gap:10px;justify-content:center;align-items:center;margin:6px 0}
+.df2g-deck{width:38px;height:54px;border-radius:6px;background:linear-gradient(160deg,#7a2a1a,#3a0e08);
+  border:1px solid #ffb677;display:grid;place-items:center;font-size:16px}
+.df2g-pick{font-size:10px;font-weight:900;padding:7px 10px;border-radius:9px;
+  background:rgba(255,140,60,.18);border:1px solid rgba(255,150,70,.4);color:#ffd9b0}
+.df2g-rule{font-size:9.5px;line-height:1.6;color:#c9a190;background:rgba(0,0,0,.25);border-radius:9px;padding:7px 9px;margin-top:6px}
+.df2g-rule b{color:#ffd9b0}
+
+/* --- 백업 --- */
+.df2bak{margin-top:12px;padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,150,80,.2)}
+.df2bak h5{margin:0 0 6px;font-size:11px;font-weight:900;color:#ffd9a8;letter-spacing:.3px}
+.df2bak textarea{width:100%;height:66px;border-radius:9px;background:rgba(0,0,0,.4);color:#ffd9b0;
+  border:1px solid rgba(255,150,80,.25);font-size:9px;padding:6px;font-family:monospace;resize:vertical}
+.df2bak .row{display:flex;gap:6px;margin-top:6px}
+.df2bak button{flex:1;font-size:10.5px;font-weight:900;padding:8px 6px;border-radius:9px;
+  background:linear-gradient(160deg,#ff9a00,#e03000);color:#fff}
+.df2bak button.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,150,80,.3);color:#ffd9b0}
+.df2bak .note{font-size:8.5px;color:#a98a7c;margin-top:5px;line-height:1.5}
+
+/* --- 파티 --- */
+.df2prow{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+.df2prow button{font-size:9px;font-weight:900;padding:4px 7px;border-radius:7px;
+  background:rgba(255,140,60,.16);border:1px solid rgba(255,150,70,.3);color:#ffd0a8}
+.df2prow button.on{background:linear-gradient(160deg,#ffb347,#e03000);color:#fff;border-color:#ffd9a8}
+.df2tag{font-size:8px;font-weight:900;padding:1px 5px;border-radius:4px;background:#ff5a0055;color:#ffcf9a}
+.df2tag.pk{background:#ffd24a;color:#2a1400}
+.df2tag.dg{background:#7a4aff;color:#fff}
+.df2tag.fo{background:#2fb46a;color:#062;}
+
+/* --- 스토리 진행 --- */
+.df2step{display:flex;gap:7px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed rgba(255,150,80,.14);font-size:10.5px;line-height:1.55;color:#d9b8a6}
+.df2step:last-child{border:0}
+.df2step .dot{flex:0 0 auto;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:9px;
+  background:rgba(255,255,255,.1);color:#a98a7c;font-weight:900;margin-top:1px}
+.df2step.done .dot{background:#2fb46a;color:#04120a}
+.df2step.now .dot{background:#ffb347;color:#241000;box-shadow:0 0 10px rgba(255,160,60,.7)}
+.df2step.lock{opacity:.55}
+.df2step b{color:#ffd9a8}
+
+/* --- 합체기 컷인 --- */
+.df2cut{position:absolute;inset:0;z-index:34;display:none;overflow:hidden}
+.df2cut.on{display:block}
+.df2cut-bg{position:absolute;inset:-20%;background:
+  radial-gradient(70% 60% at 50% 60%,rgba(255,220,150,.5),rgba(200,40,140,.35) 34%,rgba(20,4,14,.94) 74%);
+  animation:df2cutBg .55s ease-out forwards;transform:scale(1.1)}
+@keyframes df2cutBg{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1.06)}}
+.df2cut-a{position:absolute;left:-6%;bottom:4%;width:62%;max-width:250px;
+  filter:drop-shadow(0 0 18px rgba(255,220,150,.85)) drop-shadow(0 10px 20px #000);
+  animation:df2cutA 1.6s cubic-bezier(.16,.9,.2,1) forwards}
+.df2cut-b{position:absolute;right:-6%;bottom:4%;width:62%;max-width:250px;scale:-1 1;
+  filter:drop-shadow(0 0 18px rgba(150,220,255,.85)) drop-shadow(0 10px 20px #000);
+  animation:df2cutB 1.6s cubic-bezier(.16,.9,.2,1) forwards}
+@keyframes df2cutA{0%{opacity:0;transform:translateX(-46%) rotate(-14deg) scale(1.3)}
+  22%{opacity:1;transform:translateX(6%) rotate(-5deg) scale(1)}100%{opacity:1;transform:translateX(8%) rotate(-4deg) scale(1.04)}}
+@keyframes df2cutB{0%{opacity:0;transform:translateX(46%) rotate(14deg) scale(1.3)}
+  22%{opacity:1;transform:translateX(-6%) rotate(5deg) scale(1)}100%{opacity:1;transform:translateX(-8%) rotate(4deg) scale(1.04)}}
+.df2cut-tx{position:absolute;left:0;right:0;top:26%;text-align:center;z-index:3}
+.df2cut-tx small{display:block;font-size:9.5px;font-weight:900;letter-spacing:4px;color:#ffd9a0}
+.df2cut-tx b{display:block;margin-top:6px;font-size:clamp(22px,7.2vw,32px);font-weight:900;letter-spacing:-1px;
+  background:linear-gradient(180deg,#fff8dc,#ffd24a 42%,#ff3d00);-webkit-background-clip:text;background-clip:text;
+  color:transparent;filter:drop-shadow(0 2px 0 #5c1100) drop-shadow(0 0 22px rgba(255,120,0,.85))}
+.df2cut-tx i{display:block;margin-top:6px;font-style:normal;font-size:10.5px;color:#ffe4cc;text-shadow:0 2px 8px #000}
+
 </style>
 </head>
 <body>
@@ -979,7 +1212,7 @@ const FINALFIRE_VIDEO_SRC='data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28
 /* ================= core3d: utils / audio / state / three helpers ================= */
 const $=(s,r=document)=>r.querySelector(s);
 const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const sleep=ms=>new Promise(r=>setTimeout(r,Math.max(0,ms)/((typeof DF2!=="undefined"&&DF2&&DF2.sleepMul)?DF2.sleepMul():1)));
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const ri=(a,b)=>Math.floor(rnd(a,b+1));
@@ -2165,7 +2398,8 @@ const RARITY={
 const ZONES3=[
   {id:0,name:'STAGE 1 · 불꽃 초원',from:20,to:200,lv:[2,5],lvBonusCap:0,theme:'grass',pool:[]},
   {id:1,name:'STAGE 2 · 화산 기슭',from:-60,to:20,lv:[8,11],lvBonusCap:3,theme:'volcano',pool:[]},
-  {id:2,name:'STAGE 3 · 용암 협곡',from:-200,to:-60,lv:[18,22],lvBonusCap:6,theme:'volcano',pool:[]}
+  {id:2,name:'STAGE 3 · 용암 협곡',from:-200,to:-60,lv:[18,22],lvBonusCap:6,theme:'volcano',pool:[]},
+  {id:3,name:'STAGE 4 · 푸른 호수',from:-336,to:-200,lv:[30,36],lvBonusCap:6,theme:'lake',pool:[]}
 ];
 /* 야생 레벨: 스테이지 구간 + 진화단계 보정.
    STAGE 1(2~5)은 초반 밸런스를 위해 플레이어 최고레벨+3 상한을 두고,
@@ -3218,7 +3452,7 @@ function typeChipsHTML(types,{faction=null,small=false,key=null}={}){
 /* =====================================================================
    야생 출몰표 — 최종보스 2종을 뺀 모든 종족이 잡힌다 (희귀도 가중치)
    ===================================================================== */
-const SPAWN3=[[],[],[]];
+const SPAWN3=[[],[],[],[]];
 function h3(str){ let h=7; for(let i=0;i<str.length;i++) h=(h*31+str.charCodeAt(i))&0xffff; return h; }
 function buildSpawnTables3(){
   const all=Object.keys(SPECIES).filter(k=>k!=='d62'&&!BOSS_KEYS.includes(k));
@@ -3228,7 +3462,7 @@ function buildSpawnTables3(){
     const sp=SPECIES[k]||{}; const info=RM[k]||{dep:0,tot:0,rank:0};
     const dep=info.dep, rank=info.rank;
     /* 등급으로 스테이지 엄격 배정: 0→STAGE1, 1→STAGE2, 2·3→STAGE3 */
-    const zi=rank<=0?0:(rank===1?1:2);
+    const zi=rank<=0?0:(rank===1?1:(rank===2?2:3));
     let tier;
     if(zi===0) tier='common';
     else if(zi===1) tier=dep>=1?'uncommon':'common';
@@ -3352,6 +3586,7 @@ function zoneAt3(z){
 function zoneZBounds3(zi){
   if(zi===0) return [Math.max(22,ZONES3[0].from+2),66];
   if(zi===1) return [ZONES3[1].from+2,ZONES3[1].to-2];
+  if(zi===3) return [ZONES3[3].from+2,ZONES3[3].to-2];
   return [-140,ZONES3[2].to-2];
 }
 function zone3(){ return ZONES3[zoneAt3(W3.pz)]; }
@@ -4357,9 +4592,9 @@ function worldStep3(dt){
 
   /* ---- move + collide ---- */
   let nx=W3.px+W3.vx*dt, nz=W3.pz+W3.vz*dt;
-  nx=clamp(nx,-68,68); nz=clamp(nz,-152,76);
+  nx=clamp(nx,-68,68); nz=clamp(nz,(typeof DF2!=="undefined"&&DF2.zin!=null?DF2.zin:-152),76);
   for(const p of PLACES){
-    const rr=p.kind==='trainer'?1.3:(p.kind==='champion'?13.4:(p.kind==='gym'?13:(p.kind==='shop'?8.2:(p.kind==='fountain'?7.4:1.2))));
+    const rr=p.kind==='trainer'?1.3:(p.kind==='champion'?13.4:(p.kind==='gym'?13:(p.kind==='shop'?8.2:(p.kind==='fountain'?7.4:(p.cr||1.2)))));
     const d=Math.hypot(nx-p.x,nz-p.z);
     if(d<rr){
       const a=Math.atan2(nx-p.x,nz-p.z);
@@ -4410,7 +4645,7 @@ function worldStep3(dt){
   pn.position.z=lerp(pn.position.z,tz,Math.min(1,dt*4.6));
   pn.position.y=groundY3(pn.position.x,pn.position.z);
   /* 파트너 key sync after evolution */
-  if(S&&S.party&&S.party[0]&&S.party[0].key!==W3.partnerKey) setPartnerModel3(S.party[0].key);
+  if(S&&S.party&&S.party[0]){ const _pk=(typeof DF2!=="undefined"&&DF2.partnerKey)?DF2.partnerKey():S.party[0].key; if(_pk!==W3.partnerKey) setPartnerModel3(_pk); }
   if(pn.userData.model){
     if(pmove){ const fa=Math.atan2(pdx,pdz); pn.rotation.y=lerp(pn.rotation.y,fa,Math.min(1,dt*8)); }
     else pn.rotation.y=lerp(pn.rotation.y,W3.facing,Math.min(1,dt*2.2));
@@ -6289,7 +6524,7 @@ async function evolutionCinematic3(mon,toKey){
   W3.locked=false;
   if(W3.player) W3.player.visible=true;
   if(W3.partner) W3.partner.visible=true;
-  if(W3.partner){ W3.partnerKey=S.party[0].key; setPartnerModel3(S.party[0].key); }
+  if(W3.partner){ const _fk=(typeof DF2!=="undefined"&&DF2.partnerKey)?DF2.partnerKey():S.party[0].key; W3.partnerKey=_fk; setPartnerModel3(_fk); }
   updateCamera3(1,true);
   bgmSet('pk',0.45);
   await sleep(200);
@@ -6365,7 +6600,7 @@ function boot(){
   migrateSaveSlots();
   S=loadSaveLatest()||newSave();
   repairAllMoves();
-  W3.px=clamp(S.px||0,-68,68); W3.pz=clamp(S.pz||62,-152,76);
+  W3.px=clamp(S.px||0,-68,68); W3.pz=clamp(S.pz||62,(typeof DF2!=="undefined"&&DF2.zin!=null?DF2.zin:-152),76);
   W3.yaw=S.yaw||0;
   if(typeof buildSpawnTables3==='function') buildSpawnTables3();
   if(typeof genBossArt3==='function') genBossArt3();
@@ -6711,7 +6946,7 @@ function wireStarter3(){
 }
 function enterWorld3(fromSave){
   W3.px=clamp(S.px||0,-68,68);
-  W3.pz=clamp(S.pz||62,-152,76);
+  W3.pz=clamp(S.pz||62,(typeof DF2!=="undefined"&&DF2.zin!=null?DF2.zin:-152),76);
   W3.yaw=S.yaw||0;
   W3.vx=W3.vz=0; W3.zone=-1; W3.cool=1.5;
   if(!W3.built){ worldInit3(); }
@@ -6983,7 +7218,7 @@ function drawRadar3(dt){
   g.fillStyle=bg; g.fillRect(0,0,W,H);
   /* 준/지대 띠 */
   const zz=zoneAt3(W3.pz);
-  const bandCol=zz===0?'rgba(70,150,70,.16)':(zz===1?'rgba(190,90,50,.16)':'rgba(140,60,60,.18)');
+  const bandCol=zz===0?'rgba(70,150,70,.16)':(zz===1?'rgba(190,90,50,.16)':(zz===3?'rgba(60,120,200,.20)':'rgba(140,60,60,.18)'));
   g.fillStyle=bandCol; g.beginPath(); g.arc(cx,cy,R,0,7); g.fill();
   /* 길 */
   g.strokeStyle='rgba(206,185,150,.5)'; g.lineWidth=W*0.035; g.lineJoin='round';
@@ -7353,6 +7588,2427 @@ function openGuide3(tab='evo'){
     `<div class="guidebody">${guideTab3(tab)}</div>`,
     {tabs,onTab:(id)=>{ const b=$('#sheetBody'); if(b) b.innerHTML='<div class="guidebody">'+guideTab3(id)+'</div>'; }});
 }
+
+/* ==================================================================
+   ↑ 디지파이어 2차 대개편 (2026-12-17) — 위부터 차례대로 정의됨
+   ================================================================== */
+/* =====================================================================
+   디지파이어 2차 대개편 — 10_data
+   · 새 기술 / 기술머신 / 강·호수 / STAGE 4 / 체육관 4곳 / 지우·태일 / 합체기 / 도감 보상
+   ===================================================================== */
+const DF2={
+  zin:-336,                 /* 월드 북쪽 끝(STAGE 4) */
+  speed:1, battleSpeed:1, inBattle:false, crossUsed:false,
+  cine:null, ready:false, party:null, gomoku:null, hula:null, fish:null, train:null,
+  sleepMul:function(){ return (DF2.inBattle&&DF2.battleSpeed===2)?2:1; }
+};
+
+/* ---------------- 새 기술 ---------------- */
+Object.assign(MOVES,{
+  seedbomb:{name:'씨앗폭탄',type:'grass',cat:'phys',pow:80,pp:15,acc:100,sfx:'impact',desc:'단단한 씨앗을 터뜨린다.'},
+  hydropump:{name:'하이드로펌프',type:'water',cat:'spec',pow:110,pp:5,acc:80,cutin:true,sfx:'beam',desc:'물을 압축해 세차게 발사한다.'},
+  dragonrush:{name:'드래곤다이브',type:'dragon',cat:'phys',pow:100,pp:10,acc:75,sfx:'impact',desc:'드래곤의 몸으로 돌진한다.'},
+  lakeshine:{name:'호수의 빛',type:'water',cat:'spec',pow:85,pp:10,acc:100,sfx:'beam',desc:'호수 표면의 빛을 모아 쏜다.'},
+  crossflare:{name:'크로스 플레어',type:'holy',cat:'spec',pow:120,pp:1,acc:100,cutin:true,sfx:'beam',desc:'두 세계의 불꽃이 하나로 겹친다.'}
+});
+
+/* ---------------- 기술머신 · 마스터볼 ---------------- */
+Object.assign(ITEMS,{
+  masterball:{name:'마스터볼',icon:'🟡',price:0,kind:'ball',rate:255,desc:'어떤 몬스터든 반드시 잡는다.'},
+  tm_seedbomb:{name:'기술머신 · 씨앗폭탄',icon:'💿',price:0,kind:'tm',move:'seedbomb',desc:'파티 몬스터에게 「씨앗폭탄」을 가르친다.'},
+  tm_flamethrower:{name:'기술머신 · 화염방사',icon:'💿',price:0,kind:'tm',move:'flamethrower',desc:'파티 몬스터에게 「화염방사」를 가르친다.'},
+  tm_dragonclaw:{name:'기술머신 · 드래곤크루',icon:'💿',price:0,kind:'tm',move:'dragonclaw',desc:'파티 몬스터에게 「드래곤크루」를 가르친다.'},
+  tm_hydropump:{name:'기술머신 · 하이드로펌프',icon:'💿',price:0,kind:'tm',move:'hydropump',desc:'파티 몬스터에게 「하이드로펌프」를 가르친다.'}
+});
+
+/* ---------------- 배지 ---------------- */
+const DF2_BADGES=[
+  {id:'leaf',icon:'🌿',name:'새싹배지',gym:'gym1'},
+  {id:'fire',icon:'🔥',name:'불꽃배지',gym:'gym'},
+  {id:'lava',icon:'🌋',name:'용암배지',gym:'gym3'},
+  {id:'lake',icon:'💧',name:'호수배지',gym:'gym4'}
+];
+function DF2_hasBadge(id){
+  if(!S) return false;
+  if(id==='fire') return !!(S.flags&&S.flags.gym);
+  return !!(S.badges&&S.badges[id]);
+}
+function DF2_badgeName(id){ const b=DF2_BADGES.find(x=>x.id===id); return b?b.name:id; }
+function DF2_badgeCount(){ return DF2_BADGES.filter(b=>DF2_hasBadge(b.id)).length; }
+
+/* ---------------- 체육관 4곳 ---------------- */
+const DF2_GYMS={
+  gym1:{id:'gym1',name:'새싹 체육관',leader:'풀잎',badge:'leaf',badgeName:'새싹배지',icon:'🌿',
+    tm:'tm_seedbomb',tmName:'씨앗폭탄',need:null,theme:'grass',color:'#63c74d',
+    party:[['p43',9],['p10',10],['p3',12]],reward:900,
+    intro:'뿌리가 얕으면 바람에 뽑힌단다. 네 뿌리를 보여 봐!',
+    win:'뿌리가 깊구나… 이 새싹배지는 네 것이다!'},
+  gym3:{id:'gym3',name:'용암 체육관',leader:'이그니스',badge:'lava',badgeName:'용암배지',icon:'🌋',
+    tm:'tm_dragonclaw',tmName:'드래곤크루',need:'fire',theme:'volcano',color:'#ff6a00',
+    party:[['p126',22],['p6',24],['d2',23]],reward:2600,
+    intro:'불꽃을 이겼다고? 그럼 이번엔 용암이다. 타 버릴 준비를 해라!',
+    win:'뜨겁다… 너의 불꽃이 내 용암보다 뜨거웠다. 용암배지를 가져라!'},
+  gym4:{id:'gym4',name:'호수 체육관',leader:'푸른물결',badge:'lake',badgeName:'호수배지',icon:'💧',
+    tm:'tm_hydropump',tmName:'하이드로펌프',need:'lava',theme:'lake',color:'#4f9bff',
+    party:[['p9',31],['p131',33],['d24',32]],reward:4200,
+    intro:'호수가 조용하다고 얕보지 마라. 물은 모든 것을 삼킨다.',
+    win:'이 바다를 건너다니… 호수배지는 너의 것이다! 네가 진짜 챔피언이야.'}
+};
+Object.assign(TRAINERS,{
+  gym1:{name:'관장 풀잎',cls:'GYM LEADER',party:DF2_GYMS.gym1.party,reward:DF2_GYMS.gym1.reward,
+    intro:DF2_GYMS.gym1.intro,win:DF2_GYMS.gym1.win,lose:'물을 더 주고 다시 오렴.'},
+  gym3:{name:'관장 이그니스',cls:'GYM LEADER',party:DF2_GYMS.gym3.party,reward:DF2_GYMS.gym3.reward,
+    intro:DF2_GYMS.gym3.intro,win:DF2_GYMS.gym3.win,lose:'용암은 아직 식지 않았다.'},
+  gym4:{name:'관장 푸른물결',cls:'GYM LEADER',party:DF2_GYMS.gym4.party,reward:DF2_GYMS.gym4.reward,
+    intro:DF2_GYMS.gym4.intro,win:DF2_GYMS.gym4.win,lose:'호수는 아직 잔잔하다.'},
+
+  /* ---- STAGE 4 · 챔피언 로드 ---- */
+  satoshi:{name:'지우',cls:'CHAMPION · 불꽃의 증표',party:[['p25',30],['p6',33],['p131',32]],reward:7000,
+    intro:'여기까지 왔구나! 나와 파이카가 마지막으로 길을 열어 줄게.',
+    win:'네가 진짜 챔피언이야. 불꽃의 증표를 받아!',lose:'파이널파이어는 아직 준비가 안 됐어.'},
+  taichi:{name:'태일',cls:'CHAMPION · 용기의 문장',party:[['d1',30],['d2',32],['d4',34]],reward:7000,
+    intro:'체육관 네 곳을 모두 깼다고? 나와 아구몬이 마지막 시험이다!',
+    win:'용기의 문장을 받아라. 파이널파이어를 이길 힘은 네 안에 있어.',lose:'용기는 아직 부족해 보여.'}
+});
+
+/* ---------------- 합체 필살기 ---------------- */
+const DF2_CROSS=[
+  {id:'flare',keys:['p4','d1'],name:'더블 플레어',type:'fire',pow:95,desc:'파이리와 아구몬의 불꽃이 하나로 겹친다.'},
+  {id:'omega',keys:['p6','d4'],name:'오메가 크로스 플레어',type:'holy',pow:190,desc:'리자몽과 워그레이몬의 궁극 합체기.'},
+  {id:'solar',keys:['p146','d95'],name:'솔라 인페르노',type:'holy',pow:210,desc:'두 불사조의 태양이 터진다.'},
+  {id:'nova',keys:['z1','p6'],name:'기가 크로스 노바',type:'holy',pow:240,desc:'파이널파이어와 리자몽의 최종 합체기.'},
+  {id:'tide',keys:['p9','d24'],name:'빙해의 분노',type:'water',pow:170,desc:'거북왕과 바이킹몬의 대해일.'}
+];
+function DF2_crossFor(){
+  const keys=(S&&S.party||[]).map(m=>m.key);
+  for(const c of DF2_CROSS){
+    if(c.keys.every(k=>keys.includes(k))) return c;
+  }
+  return null;
+}
+
+/* ---------------- 도감 달성 보상 ---------------- */
+const DF2_MILESTONES=[
+  {n:30, coins:3000, balls:{masterball:1}, buff:1, title:'수집가'},
+  {n:70, coins:8000, balls:{masterball:1}, buff:2, title:'도감광'},
+  {n:120,coins:20000,balls:{masterball:2}, buff:3, title:'백과사전'},
+  {n:160,coins:40000,balls:{masterball:3}, buff:4, title:'전설의 수집가'}
+];
+function DF2_dexTotal(){
+  if(typeof SPECIES==='undefined') return 0;
+  return Object.keys(SPECIES).filter(k=>k!=='d62').length;
+}
+function DF2_caughtCount(){
+  if(!S||!S.dex) return 0;
+  const keys=Object.keys(SPECIES).filter(k=>k!=='d62');
+  const has=new Set(S.dex);
+  return keys.filter(k=>has.has(k)).length;
+}
+
+/* ---------------- 강 · 호수 ---------------- */
+/* depth: 물가에서 중앙까지 파이는 깊이, rx/rz: 타원 반지름 */
+const DF2_WATERS=[
+  {id:'lake1',name:'불꽃 호수',cx:-30,cz:38,rx:13,rz:9,depth:2.4,zone:0,color:0x2f7fd6},
+  {id:'river2',name:'재의 강',cx:38,cz:-24,rx:7,rz:34,depth:2.0,zone:1,color:0x2b6fc0},
+  {id:'river4',name:'고대 수로',cx:0,cz:-232,rx:5.5,rz:12,depth:1.8,zone:3,color:0x2466b8},
+  {id:'lake4',name:'푸른 호수',cx:0,cz:-262,rx:30,rz:20,depth:3.2,zone:3,color:0x2a74cc}
+];
+(function(){ DF2_WATERS.forEach(w=>{ w.y=null; }); })();
+
+const DF2_WATER_KEYS=new Set(['p7','p8','p9','p54','p55','p60','p61','p62','p72','p73','p79','p80',
+  'p86','p87','p90','p91','p98','p99','p116','p117','p118','p119','p120','p121','p129','p130','p131','p134',
+  'p138','p139','p140','p141','d5','d21','d22','d23','d24','d76']);
+function DF2_isWaterKey(k){
+  if(DF2_WATER_KEYS.has(k)) return true;
+  const sp=SPECIES[k]; if(!sp||!sp.types) return false;
+  return sp.types[0]==='water';
+}
+
+/* ---------------- STAGE 4 배치 ---------------- */
+const DF2_STAGE4_PLACES=[
+  {id:'s4gate',name:'고대의 문',kind:'df2gate',x:0,z:-202,r:7,cr:3.6,warp:true},
+  {id:'s4sign',name:'호수 표지판',kind:'sign',x:-9,z:-207,r:3.4,label:'STAGE 4 · 푸른 호수'},
+  {id:'s4fountain',name:'호수 회복의 샘',kind:'fountain',x:-38,z:-212,r:7.4,warp:true},
+  {id:'s4shop',name:'호수 상점',kind:'shop',x:-34,z:-228,r:8.2,warp:true},
+  {id:'gym_lake',name:'호수 체육관',kind:'df2gym',x:38,z:-216,r:13,cr:13,warp:true},
+  {id:'satoshi',name:'챔피언 지우',kind:'df2boss',x:-13,z:-296,r:4.6,cr:2.0,boss:'satoshi'},
+  {id:'taichi',name:'챔피언 태일',kind:'df2boss',x:13,z:-296,r:4.6,cr:2.0,boss:'taichi'},
+  {id:'temple',name:'고대 신전 · 하늘의 제단',kind:'df2temple',x:0,z:-320,r:14,cr:13,warp:true}
+];
+const DF2_STAGE4_GRASS=[
+  {x:-24,z:-212,r:8},{x:24,z:-210,r:8},{x:-44,z:-256,r:8},{x:44,z:-252,r:8},
+  {x:-20,z:-286,r:9},{x:20,z:-286,r:9},{x:-10,z:-306,r:8},{x:10,z:-306,r:8}
+];
+const DF2_WATER_ROAMERS=[
+  {w:'lake1',keys:['p129','p7','p60','p54'],lv:6},
+  {w:'river2',keys:['p129','p130','p118','p72'],lv:12},
+  {w:'lake4',keys:['p131','p130','p9','p87','p121','d24'],lv:32}
+];
+const DF2_STAGE4_ROAM_KEYS=['p143','p149','p145','d4','d36','p150','d64','p6','p9','d35'];
+
+/* ---------------- 기타 ---------------- */
+function DF2_monTag(key){
+  return key&&key[0]==='d'?'디지몬':'포켓몬';
+}
+function DF2_stageName(zi){
+  const z=ZONES3[clamp(zi|0,0,ZONES3.length-1)];
+  return z?z.name:'STAGE 1';
+}
+function DF2_zoneOfZ(z){ return zoneAt3(z); }
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 20_world
+   · 강·호수 지형 / STAGE 4 (푸른 호수 · 고대 신전) / 물 위 몬스터 / 빠른 이동
+   ===================================================================== */
+
+/* ---------------- 지형 높이: 물웅덩이 파기 + STAGE 4 연결 ---------------- */
+const _df2_gy0=groundY3;
+function DF2_gy4(x,z){
+  let h=Math.sin(x*0.045)*Math.cos(z*0.036)*1.15+Math.sin((x*0.02-z*0.5)*0.03)*0.9
+        +Math.sin(x*0.11+z*0.07)*0.4;
+  const d=Math.abs(x);
+  if(d>46){ const s=d-46; h+=Math.pow(s*0.055,1.8)*2.2; }
+  if(z<-300){ const s=-300-z; h+=Math.pow(s*0.04,1.7)*1.6; }
+  return h-4.2;
+}
+function DF2_baseGround(x,z){
+  let h=_df2_gy0(x,z);
+  if(z<-150){
+    const t=clamp((-150-z)/22,0,1);
+    h=lerp(h,DF2_gy4(x,z),t);
+  }
+  return h;
+}
+groundY3=function(x,z){
+  let h=DF2_baseGround(x,z);
+  for(let i=0;i<DF2_WATERS.length;i++){
+    const w=DF2_WATERS[i];
+    const d=Math.hypot((x-w.cx)/w.rx,(z-w.cz)/w.rz);
+    if(d<1.3) h-=w.depth*Math.max(0,1-d*d);
+  }
+  return h;
+};
+
+/* 물 깊이 판정: 0 안쪽(d<deep) = 깊은 물, 1 = 물 밖 */
+function DF2_waterAt(x,z,shallowIn,shallowOut){
+  for(const w of DF2_WATERS){
+    const d=Math.hypot((x-w.cx)/w.rx,(z-w.cz)/w.rz);
+    if(d<(shallowIn==null?1.0:shallowIn)) return w;
+  }
+  return null;
+}
+function DF2_waterEdge(x,z){
+  for(const w of DF2_WATERS){
+    const d=Math.hypot((x-w.cx)/w.rx,(z-w.cz)/w.rz);
+    if(d>=0.82&&d<=1.32) return w;
+  }
+  return null;
+}
+function DF2_inDeepWater(x,z){
+  for(const w of DF2_WATERS){
+    const d=Math.hypot((x-w.cx)/w.rx,(z-w.cz)/w.rz);
+    if(d<0.84) return w;
+  }
+  return null;
+}
+
+/* ---------------- 물 텍스처 / 수면 메시 ---------------- */
+function DF2_waterTex(){
+  if(DF2._wtex) return DF2._wtex;
+  const c=document.createElement('canvas'); c.width=c.height=128;
+  const g=c.getContext('2d');
+  g.fillStyle='#1b4f96'; g.fillRect(0,0,128,128);
+  for(let i=0;i<70;i++){
+    const y=Math.random()*128, x=Math.random()*128, w=8+Math.random()*34;
+    g.strokeStyle='rgba(200,238,255,'+(0.06+Math.random()*0.18)+')';
+    g.lineWidth=1+Math.random()*1.6;
+    g.beginPath(); g.moveTo(x,y);
+    g.bezierCurveTo(x+w*0.3,y-2,x+w*0.7,y+2,x+w,y);
+    g.stroke();
+  }
+  const t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,3);
+  DF2._wtex=t; return t;
+}
+function DF2_buildWater(sc){
+  DF2.waterMats=[];
+  DF2_WATERS.forEach(w=>{
+    w.y=DF2_baseGround(w.cx,w.cz)-0.28;
+    const geo=new THREE.CircleGeometry(1,56);
+    geo.rotateX(-Math.PI/2);
+    const mat=new THREE.MeshStandardMaterial({color:w.color,map:DF2_waterTex(),
+      transparent:true,opacity:.86,roughness:.12,metalness:.35,side:THREE.DoubleSide});
+    const m=new THREE.Mesh(geo,mat);
+    m.scale.set(w.rx*1.02,1,w.rz*1.02);
+    m.position.set(w.cx,w.y,w.cz);
+    m.renderOrder=1;
+    sc.add(m);
+    DF2.waterMats.push(mat);
+    w.mesh=m;
+    /* 물가 경계 (모래톱) */
+    const rg=new THREE.RingGeometry(1.0,1.12,56);
+    rg.rotateX(-Math.PI/2);
+    const rim=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:0x9a8a62,roughness:.95,
+      side:THREE.DoubleSide,transparent:true,opacity:.85}));
+    rim.scale.set(w.rx*1.02,1,w.rz*1.02);
+    rim.position.set(w.cx,w.y-0.05,w.cz);
+    sc.add(rim);
+    /* 잔잔한 빛 */
+    const glow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(140,220,255,.85)'),
+      transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.4}));
+    glow.scale.set(w.rx*1.3,w.rz*0.9,1);
+    glow.position.set(w.cx,w.y+0.5,w.cz);
+    sc.add(glow);
+    w.glow=glow;
+  });
+}
+
+/* ---------------- STAGE 4 지형 ---------------- */
+function DF2_buildStage4(sc){
+  /* 바닥 */
+  const W=200,L=182,segX=60,segZ=54;
+  const geo=new THREE.PlaneGeometry(W,L,segX,segZ);
+  geo.rotateX(-Math.PI/2);
+  const pos=geo.attributes.position, colors=[];
+  const cA=new THREE.Color(0x3f7a5e), cB=new THREE.Color(0x2c5a52), cC=new THREE.Color(0x6a8a6a);
+  const tmp=new THREE.Color();
+  for(let i=0;i<pos.count;i++){
+    const x=pos.getX(i), z=pos.getZ(i)-255;
+    pos.setY(i,groundY3(x,z));
+    pos.setZ(i,z);
+    tmp.copy(cA);
+    tmp.lerp(cB,(Math.sin(x*0.13)+Math.cos(z*0.11))*0.25+0.5);
+    const patch=Math.sin(x*0.19+z*0.09)*Math.cos(z*0.15-x*0.06);
+    tmp.lerp(cC,Math.max(0,patch)*0.35);
+    const shade=0.86+0.14*Math.sin(x*0.6+z*0.4);
+    colors.push(tmp.r*shade,tmp.g*shade,tmp.b*shade);
+  }
+  geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  geo.computeVertexNormals();
+  const mesh=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.94,metalness:.02}));
+  mesh.receiveShadow=true;
+  sc.add(mesh);
+  W3.terrain4=mesh;
+
+  /* 길 (고대의 문 → 호수 동쪽 → 신전) */
+  DF2_pathRibbon(sc,[{x:0,z:-196},{x:0,z:-214},{x:22,z:-226},{x:40,z:-240},
+    {x:44,z:-268},{x:36,z:-288},{x:16,z:-302},{x:0,z:-310}],3.4,0x8f8b80);
+  DF2_pathRibbon(sc,[{x:0,z:-214},{x:-16,z:-222},{x:-34,z:-232}],2.6,0x8a8478);
+
+  /* 고목·바위 */
+  const treeMat=matStd(0x3d5a44,{rough:.95}), trunkMat=matStd(0x4a3528,{rough:.95});
+  for(let i=0;i<34;i++){
+    const a=rnd(0,6.28), r=rnd(12,62);
+    const x=Math.cos(a)*r, z=-232+Math.sin(a)*r*1.35;
+    if(z>-200||z<-330) continue;
+    if(DF2_inDeepWater(x,z)||DF2_waterEdge(x,z)) continue;
+    const y=groundY3(x,z), s=rnd(0.8,1.5);
+    const tr=new THREE.Mesh(cap3(0.22*s,2.2*s,5,8),trunkMat);
+    tr.position.set(x,y+1.1*s,z); tr.castShadow=true; sc.add(tr);
+    const cr=new THREE.Mesh(cone3(1.5*s,3.2*s,7),treeMat);
+    cr.position.set(x,y+3.1*s,z); cr.castShadow=true; sc.add(cr);
+  }
+  for(let i=0;i<26;i++){
+    const x=rnd(-64,64), z=rnd(-330,-200);
+    if(DF2_inDeepWater(x,z)) continue;
+    const y=groundY3(x,z), s=rnd(0.5,1.4);
+    const rk=new THREE.Mesh(sph3(0.7*s,7,5),matStd(0x6a7a78,{rough:.95}));
+    rk.position.set(x,y+0.28*s,z); rk.scale.set(1.2,0.7,1); rk.castShadow=true; sc.add(rk);
+  }
+  /* 횃불 */
+  for(const z of [-206,-286,-314]){
+    [-6,6].forEach(x=>{
+      const y=groundY3(x,z);
+      const pole=new THREE.Mesh(cap3(0.08,1.5,4,8),matStd(0x3a2a20));
+      pole.position.set(x,y+0.75,z); sc.add(pole);
+      const fl=new THREE.Mesh(cone3(0.3,0.9,7),new THREE.MeshBasicMaterial({color:0xffa63c}));
+      fl.position.set(x,y+1.75,z); sc.add(fl);
+      const lt=new THREE.PointLight(0xffa050,0.9,14,2); lt.position.set(x,y+1.8,z); sc.add(lt);
+    });
+  }
+  /* 고대의 문 */
+  const gate=PLACES.find(p=>p.id==='s4gate');
+  if(gate&&gate.obj) DF2_buildGate(gate.obj);
+  /* 신전 */
+  const tp=PLACES.find(p=>p.id==='temple');
+  if(tp&&tp.obj) DF2_buildTemple(tp.obj);
+  /* 체육관 · 회복 · 상점은 기존 빌더 재사용 */
+  PLACES.forEach(p=>{
+    if(!p.obj) return;
+    if(p.kind==='df2gym'&&!p.df2built){ DF2_buildGymZone(p); p.df2built=true; }
+  });
+}
+
+function DF2_buildGymZone(p){
+  const g=p.obj, gd=DF2_GYMS[p.gym]||{};
+  const tint=gd.badge==='leaf'?0x3f8a44:(gd.badge==='lava'?0xc2401c:(gd.badge==='lake'?0x2f6fb8:0xb84a1c));
+  const stone=matStd(0x4a4a52,{rough:.86}), stone2=matStd(0x5c5c66,{rough:.8});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.1,0.7,30),stone2);
+  base.position.y=0.35; base.receiveShadow=true; g.add(base);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(5.1,5.5,4.2,26),stone);
+  body.position.y=2.5; body.castShadow=true; body.receiveShadow=true; g.add(body);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(5.0,26,16,0,Math.PI*2,0,Math.PI*0.52),
+    new THREE.MeshStandardMaterial({color:tint,roughness:.5,emissive:tint,emissiveIntensity:.35}));
+  dome.position.y=4.6; dome.castShadow=true; g.add(dome);
+  g.add(mesh3(torus3(4.85,0.16,8,32),matStd(0xffd24a,{emissive:0xff9a1a,emissiveIntensity:.5,rough:.5}),{y:4.62,rx:Math.PI/2}));
+  /* 문 */
+  const door=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.9,0.32,22,1,false,0,Math.PI),
+    new THREE.MeshStandardMaterial({color:tint,emissive:tint,emissiveIntensity:.5,roughness:.5}));
+  door.rotation.x=Math.PI/2; door.position.set(0,1.8,4.7); g.add(door);
+  /* 횃불 */
+  [-4.4,4.4].forEach(x=>{
+    const pole=new THREE.Mesh(cap3(0.1,2.0,4,8),matStd(0x3a2a20));
+    pole.position.set(x,1.2,4.9); g.add(pole);
+    const fl=new THREE.Mesh(cone3(0.34,1.0,7),new THREE.MeshBasicMaterial({color:0xffb04a}));
+    fl.position.set(x,2.6,4.9); g.add(fl);
+  });
+  const lt=new THREE.PointLight(tint,1.3,24,2); lt.position.set(0,4.2,5.4); g.add(lt);
+  const nm=makeTextSprite(gd.name||'체육관',{y:9.4,scale:1.3,color:'#ffe6c0'});
+  g.add(nm);
+  const sub=makeTextSprite((gd.leader?'관장 '+gd.leader+' · ':'')+(gd.badgeName||''),{y:8.3,scale:0.8,color:'#ffc890',
+    font:'900 28px "Apple SD Gothic Neo",system-ui'});
+  g.add(sub);
+}
+
+function DF2_pathRibbon(sc,pts,width,color){
+  /* 꺾인 점들을 일정 간격으로 다시 늘어놓고 띠 모양 지오메트리를 만든다 */
+  const line=[];
+  for(let i=0;i<pts.length-1;i++){
+    const a=pts[i], b=pts[i+1];
+    const d=Math.hypot(b.x-a.x,b.z-a.z);
+    const n=Math.max(1,Math.ceil(d/5));
+    for(let s=0;s<n;s++){
+      line.push({x:lerp(a.x,b.x,s/n), z:lerp(a.z,b.z,s/n)});
+    }
+  }
+  line.push(pts[pts.length-1]);
+  const verts=[], idxs=[];
+  const hw=width/2;
+  for(let i=0;i<line.length;i++){
+    const p=line[i], prv=line[Math.max(0,i-1)], nxt=line[Math.min(line.length-1,i+1)];
+    const dx=nxt.x-prv.x, dz=nxt.z-prv.z, len=Math.hypot(dx,dz)||1;
+    const nx=-dz/len*hw, nz=dx/len*hw;
+    const y=groundY3(p.x,p.z)+0.07;
+    verts.push(p.x+nx,y,p.z+nz, p.x-nx,y,p.z-nz);
+  }
+  for(let i=0;i<line.length-1;i++){ const a=i*2; idxs.push(a,a+1,a+2, a+1,a+3,a+2); }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+  g.setIndex(idxs); g.computeVertexNormals();
+  const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:color,roughness:.92,
+    side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  m.receiveShadow=true; sc.add(m);
+  return m;
+}
+
+function DF2_buildGate(g){
+  const stone=matStd(0x7d8a86,{rough:.9}), glowM=new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,
+    opacity:.34,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+  [-3.2,3.2].forEach(x=>{
+    const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,6.4,1.1),stone);
+    p.position.set(x,3.2,0); p.castShadow=true; g.add(p);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.5,1.5),matStd(0x9aa6a2));
+    cap.position.set(x,6.6,0); g.add(cap);
+  });
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(8.6,0.9,1.3),stone);
+  lintel.position.set(0,7.0,0); lintel.castShadow=true; g.add(lintel);
+  const portal=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.0),glowM);
+  portal.position.set(0,3.1,0); g.add(portal);
+  g.userData.portal=portal;
+  for(let i=0;i<5;i++){
+    const rune=new THREE.Mesh(new THREE.TorusGeometry(0.5+i*0.16,0.045,6,24),
+      new THREE.MeshBasicMaterial({color:0x9fe8ff,transparent:true,opacity:.5,blending:THREE.AdditiveBlending}));
+    rune.position.set(0,3.1,0.1+i*0.02); g.add(rune); g.userData['rune'+i]=rune;
+  }
+  const nm=makeTextSprite('고대의 문 · STAGE 4',{y:8.6,scale:1.05,color:'#cfeaff'});
+  g.add(nm);
+  const lt=new THREE.PointLight(0x7fd8ff,1.2,24,2); lt.position.set(0,4,1.6); g.add(lt);
+}
+
+function DF2_buildTemple(g){
+  const stone=matStd(0xb9bcb2,{rough:.85}), stone2=matStd(0x8e948c,{rough:.9});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(11,12.2,1.1,28),stone2);
+  base.position.y=0.55; base.receiveShadow=true; base.castShadow=true; g.add(base);
+  for(let i=0;i<8;i++){
+    const a=i/8*Math.PI*2;
+    const x=Math.cos(a)*8.4, z=Math.sin(a)*8.4;
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.72,7.4,12),stone);
+    col.position.set(x,4.8,z); col.castShadow=true; g.add(col);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.4,1.7),stone2);
+    cap.position.set(x,8.6,z); g.add(cap);
+  }
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(8.4,0.28,8,40),stone2);
+  ring.rotation.x=Math.PI/2; ring.position.y=8.8; g.add(ring);
+  /* 제단 */
+  const altar=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.6,1.4,18),stone2);
+  altar.position.y=1.8; altar.castShadow=true; g.add(altar);
+  const orbm=new THREE.Mesh(new THREE.IcosahedronGeometry(1.15,1),
+    new THREE.MeshStandardMaterial({color:0xfff0c0,emissive:0xff9a20,emissiveIntensity:1.4,roughness:.3,metalness:.4}));
+  orbm.position.y=4.3; g.add(orbm); g.userData.orb=orbm;
+  const orbGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,120,.95)'),transparent:true,
+    blending:THREE.AdditiveBlending,depthWrite:false,opacity:.9}));
+  orbGlow.scale.set(9,9,1); orbGlow.position.y=4.3; g.add(orbGlow);
+  const lt=new THREE.PointLight(0xffc070,1.6,30,2); lt.position.set(0,5,0); g.add(lt);
+  g.userData.orbGlow=orbGlow; g.userData.light=lt;
+  const nm=makeTextSprite('고대 신전 · 하늘의 제단',{y:11.4,scale:1.15,color:'#ffe6b8'});
+  g.add(nm);
+}
+
+/* ---------------- 새 장소 시각물 ---------------- */
+function DF2_fillPlaces(sc){
+  PLACES.forEach(p=>{
+    if(!p.obj||p.df2built) return;
+    if(p.kind==='df2boss'){ DF2_buildBossNPC(p); p.df2built=true; }
+    else if(p.kind==='df2gate'||p.kind==='df2temple'){ p.df2built=true; }
+    else if(p.kind==='df2gym'){ p.df2built=true; }
+    else if(p.kind==='gamecorner'){ DF2_buildCorner(p.obj); p.df2built=true; }
+  });
+}
+function DF2_buildBossNPC(p){
+  const g=p.obj;
+  const isP=p.boss==='satoshi';
+  const ch=buildSpriteMon3(isP?'plyr_p':'plyr_d',{h:1.9});
+  ch.position.y=0;
+  g.add(ch); p.char=ch;
+  const nm=makeTextSprite(isP?'지우':'태일',{y:2.9,scale:0.85,color:isP?'#ffe9a8':'#bfe6ff',
+    font:'900 34px "Apple SD Gothic Neo",system-ui'});
+  g.add(nm);
+  const aura=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(isP?'rgba(255,170,60,.85)':'rgba(120,210,255,.85)'),
+    transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.55}));
+  aura.scale.set(3.4,4.4,1); aura.position.y=1.6; g.add(aura);
+  const mark=makeTextSprite('★',{y:3.5,scale:0.6,color:'#ffe066',font:'900 52px system-ui'});
+  g.add(mark); p.mark=mark;
+  const lt=new THREE.PointLight(isP?0xffc070:0x8fd8ff,1.1,16,2); lt.position.set(0,2.2,1); g.add(lt);
+}
+function DF2_buildCorner(g){
+  const wall=matStd(0x5a2a3a,{rough:.8}), neon=matStd(0x2a0e18,{rough:.5,emissive:0x7a1a4a,emissiveIntensity:.7});
+  const base=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.9,0.5,26),matStd(0x3a2028));
+  base.position.y=0.25; g.add(base);
+  const body=new THREE.Mesh(new THREE.BoxGeometry(6.2,3.4,5.2),wall);
+  body.position.y=2.0; body.castShadow=true; g.add(body);
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(7.0,0.5,6.0),neon);
+  roof.position.y=3.9; g.add(roof);
+  [['🎣',-2.0],['🎰',0],['🃏',2.0]].forEach(([ic,x])=>{
+    const s=makeTextSprite(ic,{y:3.0,scale:1.0,color:'#fff',font:'900 56px system-ui'});
+    s.position.set(x,3.0,2.8); g.add(s);
+  });
+  const nm=makeTextSprite('게임코너',{y:5.4,scale:1.15,color:'#ffd9ff'});
+  g.add(nm);
+  const lt=new THREE.PointLight(0xff6ab0,1.1,16,2); lt.position.set(0,2.6,3); g.add(lt);
+}
+
+/* ---------------- 물 위 몬스터 ---------------- */
+function DF2_addRoamers(){
+  /* STAGE 4 육지 배회 */
+  const spots=[[-20,-210],[18,-208],[-8,-246],[30,-252],[-34,-252],[40,-282],[-24,-288],[20,-290],[-46,-232],[46,-224]];
+  spots.forEach(([x,z],i)=>{
+    const key=DF2_STAGE4_ROAM_KEYS[i%DF2_STAGE4_ROAM_KEYS.length];
+    const g=makeMonHolder3(1.5);
+    setMonHolderKey3(g,key,{h:1.6,lod:0});
+    const y=groundY3(x,z);
+    g.position.set(x,y,z);
+    const nm=makeTextSprite(spName(key),{y:2.2,scale:0.5,color:'#ffe4c0',font:'900 30px "Apple SD Gothic Neo",system-ui'});
+    g.add(nm); g.userData.nameTag=nm;
+    W3.scene.add(g);
+    W3.roamers.push({obj:g,key:key,zone:3,lvBonus:6,home:{x:x,z:z},t:rnd(0,6),dir:rnd(0,6.28),
+      speed:rnd(.5,1.1),dead:false,respawn:0,phase:rnd(0,6),y:y,df2s4:true});
+  });
+  /* 물 위(수영) 배회 */
+  DF2_WATER_ROAMERS.forEach(def=>{
+    const w=DF2_WATERS.find(x=>x.id===def.w); if(!w) return;
+    const n=w.id==='lake4'?4:2;
+    for(let i=0;i<n;i++){
+      const key=def.keys[i%def.keys.length];
+      const a=rnd(0,6.28), r=rnd(0.15,0.72);
+      const x=w.cx+Math.cos(a)*w.rx*r, z=w.cz+Math.sin(a)*w.rz*r;
+      const g=makeMonHolder3(1.45);
+      setMonHolderKey3(g,key,{h:1.45,lod:0});
+      g.position.set(x,w.y+0.25,z);
+      const nm=makeTextSprite(spName(key),{y:2.0,scale:0.48,color:'#c8f0ff',font:'900 28px "Apple SD Gothic Neo",system-ui'});
+      g.add(nm); g.userData.nameTag=nm;
+      W3.scene.add(g);
+      W3.roamers.push({obj:g,key:key,zone:w.zone,lvBonus:0,home:{x:x,z:z},t:rnd(0,6),dir:rnd(0,6.28),
+        speed:rnd(.35,.8),dead:false,respawn:0,phase:rnd(0,6),y:w.y,df2w:w,wx:x,wz:z});
+      /* 물결 링 */
+      const ring=new THREE.Mesh(new THREE.RingGeometry(0.7,0.95,20),
+        new THREE.MeshBasicMaterial({color:0x9fd8ff,transparent:true,opacity:.35,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2; ring.position.set(x,w.y+0.06,z);
+      W3.scene.add(ring); g.userData.ripple=ring;
+    }
+  });
+}
+
+/* ---------------- 야생 선택: 물/땅 분리 ---------------- */
+function DF2_pick(zi,onWater){
+  const pool=(SPAWN3[zi]||[]).filter(e=>DF2_isWaterKey(e.key)===!!onWater);
+  if(!pool.length){
+    const fb=onWater?['p129','p60','p54','p7']:['p19','p16','p37','p58'];
+    return {key:pick(fb),tier:'common',lvBonus:0};
+  }
+  let tot=0; pool.forEach(e=>tot+=e.w);
+  let r=Math.random()*tot;
+  for(const e of pool){ r-=e.w; if(r<=0) return e; }
+  return pool[0];
+}
+function DF2_startWaterBattle(w){
+  const zi=clamp(zoneAt3(W3.pz),0,ZONES3.length-1), z=ZONES3[zi];
+  const e=DF2_pick(zi,true);
+  const lv=wildLv3(zi,e.lvBonus||0);
+  W3.cool=4.5; W3.locked=true;
+  if(W3.particles) W3.particles.burstRing(W3.px,groundY3(W3.px,W3.pz)+0.4,W3.pz,18,
+    {color:'#8fd8ff',radius:1.8,life:.8,up:1.4});
+  SFX.ball();
+  wtoast('물속에서 '+spName(e.key)+'이(가) 튀어나왔다!',1500);
+  setTimeout(()=>startBattle3({kind:'wild',enemyKey:e.key,enemyLv:lv,theme:z.theme}),380);
+}
+
+/* ---------------- 빠른 이동 ---------------- */
+function DF2_warp(x,z,name){
+  if(B.active||W3.locked) { wtoast('지금은 이동할 수 없다'); return; }
+  closeSheet();
+  const f=document.getElementById('fadeblack');
+  if(f) f.classList.add('on');
+  setTimeout(()=>{
+    W3.px=x; W3.pz=z; W3.vx=0; W3.vz=0; W3.cool=2.2; W3.zone=-1;
+    W3.py=groundY3(x,z);
+    if(S){ S.px=x; S.pz=z; writeSave(); }
+    try{ updateCamera3(1,true); }catch(e){}
+    try{ updateHud3(); }catch(e){}
+    if(f) setTimeout(()=>f.classList.remove('on'),170);
+    wtoast('빠른 이동 · '+name,2000);
+    SFX&&SFX.select&&SFX.select();
+  },240);
+}
+
+/* ---------------- 프레임 훅 ---------------- */
+const _df2_worldStep3=worldStep3;
+worldStep3=function(dt){
+  const ox=W3.px, oz=W3.pz;
+  _df2_worldStep3(dt);
+  /* 깊은 물로는 들어갈 수 없다 */
+  if(!W3.locked&&DF2_inDeepWater(W3.px,W3.pz)){
+    W3.px=ox; W3.pz=oz; W3.vx*=-0.25; W3.vz*=-0.25;
+  }
+  try{ DF2_tick(dt); }catch(e){ logErr('df2tick: '+e.message); }
+};
+
+function DF2_tick(dt){
+  if(!W3.scene||!W3.built) return;
+  const t=W3.t||0;
+  /* 수면 애니메이션 */
+  if(DF2.waterMats) DF2.waterMats.forEach((m,i)=>{
+    if(m.map){ m.map.offset.x=Math.sin(t*0.06+i)*0.03; m.map.offset.y=((t*0.05)+i*0.2)%1; }
+    m.opacity=0.84+Math.sin(t*1.6+i)*0.04;
+  });
+  if(DF2_WATERS) DF2_WATERS.forEach(w=>{ if(w.glow) w.glow.material.opacity=0.32+Math.sin(t*1.1+w.rx)*0.1; });
+  /* 고대의 문 · 신전 반짝임 */
+  const gate=PLACES.find(p=>p.id==='s4gate');
+  if(gate&&gate.obj){
+    const u=gate.obj.userData;
+    if(u.portal) u.portal.material.opacity=0.26+Math.sin(t*1.9)*0.12;
+    for(let i=0;i<5;i++){ const r=u['rune'+i]; if(r){ r.rotation.z+=dt*(0.3+i*0.12); r.material.opacity=0.35+Math.sin(t*2+i)*0.2; } }
+  }
+  const tp=PLACES.find(p=>p.id==='temple');
+  if(tp&&tp.obj){
+    const u=tp.obj.userData;
+    if(u.orb){ u.orb.rotation.y+=dt*0.6; u.orb.position.y=4.3+Math.sin(t*1.2)*0.25; }
+    if(u.orbGlow) u.orbGlow.material.opacity=0.7+Math.sin(t*2.1)*0.2;
+  }
+  /* 물 위 몬스터는 물을 벗어나지 않는다 */
+  for(const r of W3.roamers){
+    if(!r.df2w||r.dead) continue;
+    const w=r.df2w, o=r.obj;
+    const d=Math.hypot((o.position.x-w.cx)/w.rx,(o.position.z-w.cz)/w.rz);
+    if(d>0.82){
+      const a=Math.atan2(o.position.x-w.cx,o.position.z-w.cz);
+      o.position.x=w.cx+Math.sin(a)*w.rx*0.74;
+      o.position.z=w.cz+Math.cos(a)*w.rz*0.74;
+      r.dir+=Math.PI;
+    }
+    o.position.y=w.y+0.25+Math.sin(t*1.6+r.phase)*0.06;
+    if(o.userData.ripple){ o.userData.ripple.position.set(o.position.x,w.y+0.07,o.position.z);
+      const s=0.9+Math.sin(t*2+r.phase)*0.15; o.userData.ripple.scale.set(s,s,s); }
+  }
+  if(curScreen!=='scrWorld') return;
+  /* 방문 기록 */
+  for(const p of PLACES){
+    if(p.warp&&S&&!S.visited[p.id]){
+      if(Math.hypot(W3.px-p.x,W3.pz-p.z)<(p.r+6)) { S.visited[p.id]=1; }
+    }
+  }
+  if(S){ S.zonesSeen=S.zonesSeen||{}; const zi=zoneAt3(W3.pz); S.zonesSeen[zi]=1; }
+  /* STAGE 4 첫 진입 */
+  if(S&&zoneAt3(W3.pz)===3&&!S.flags.s4seen&&!W3.locked&&!DF2.cine){
+    S.flags.s4seen=true; writeSave();
+    DF2_cinema({
+      tag:'STAGE 4 · 푸른 호수', name:'고대의 문이 열린다',
+      line:'푸른 물결 너머로 <b>고대 신전</b>의 빛이 보인다.<br>지우와 태일이 이곳에서 기다리고 있다.',
+      chars:['p131','d24'], dur:4200
+    });
+  }
+  /* 물가 조우 */
+  if(!W3.locked&&W3.moving&&!B.active&&W3.cool<=0){
+    const w=DF2_waterEdge(W3.px,W3.pz);
+    if(w){
+      W3._df2wAcc=(W3._df2wAcc||0)+dt*1.15;
+      if(W3._df2wAcc>1.55){ W3._df2wAcc=0; DF2_startWaterBattle(w); }
+    } else W3._df2wAcc=0;
+  }
+}
+
+/* ---------------- 파트너(필드) 키 ---------------- */
+DF2.partnerKey=function(){
+  if(!S) return null;
+  const want=S.followKey;
+  if(want&&S.party&&S.party.some(m=>m.key===want)) return want;
+  return (S.party&&S.party[0]&&S.party[0].key)||S.starter||'p4';
+};
+
+/* ---------------- 초기화 ---------------- */
+DF2_initWorld=function(){
+  if(DF2.ready) return;
+  DF2.ready=true;
+  try{ DF2_buildWater(W3.scene); }catch(e){ logErr('water: '+e.message); }
+  try{ DF2_buildStage4(W3.scene); }catch(e){ logErr('s4: '+e.message); }
+  try{ DF2_fillPlaces(W3.scene); }catch(e){ logErr('fill: '+e.message); }
+  try{ DF2_addRoamers(); }catch(e){ logErr('roam: '+e.message); }
+  try{
+    const part=W3.partner;
+    if(part){ const k=DF2.partnerKey(); if(k) setPartnerModel3(k); }
+  }catch(e){}
+};
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 30_ui
+   · 파티/박스/파트너 · 도감(빨간 도감 & 디지바이스) · 저장 백업 · 전체 지도/워프 · 모험 가이드
+   ===================================================================== */
+
+/* ---------------- 새 장소 등록 (worldInit3 이전에 실행됨) ---------------- */
+PLACES.push(
+  {id:'gym_leaf',name:'새싹 체육관',kind:'df2gym',gym:'gym1',x:26,z:46,r:13,cr:13,warp:true},
+  {id:'corner',name:'게임코너',kind:'gamecorner',x:-36,z:56,r:8,cr:8,warp:true},
+  {id:'sign_w',name:'물가 표지판',kind:'sign',x:-14,z:26,r:3.4,label:'물가 · 수생 몬스터'},
+  {id:'sign_s4',name:'호수 표지판',kind:'sign',x:-9,z:-207,r:3.4,label:'STAGE 4 · 푸른 호수'},
+  {id:'gym_lava',name:'용암 체육관',kind:'df2gym',gym:'gym3',x:26,z:-158,r:13,cr:13,warp:true}
+);
+DF2_STAGE4_PLACES.forEach(p=>{ if(!PLACES.some(q=>q.id===p.id)) PLACES.push(p); });
+
+Object.assign(SIGNS_HINT,{
+  sign_w:{title:'💧 물가 · 수생 몬스터',body:`
+    <div class="hi-row">물 타입 몬스터는 <b>땅에서는 절대 나오지 않습니다.</b></div>
+    <div class="hi-row">호수·강의 <b>물가(경계 30% 안쪽)</b>를 걸으면 물속에서 튀어나옵니다.</div>
+    <div class="hi-row">물 위를 헤엄치는 몬스터와 부딪혀도 배틀이 시작됩니다.</div>
+    <div class="hi-note">깊은 물로는 들어갈 수 없습니다 — 물가를 따라 돌아가세요.</div>`},
+  sign_s4:{title:'🌊 STAGE 4 · 푸른 호수',body:`
+    <div class="hi-row">호수 너머 <b>고대 신전</b>에 하늘의 제단이 있습니다.</div>
+    <div class="hi-row">체육관 4곳을 모두 깨면 <b>지우 · 태일</b>이 길을 열어 줍니다.</div>
+    <div class="hi-row">두 사람을 모두 이기면 <b>파이널파이어</b> 결전이 열립니다.</div>
+    <div class="hi-note">물가에는 라프라스·갸라도스 같은 수생 몬스터가 삽니다.</div>`}
+});
+
+/* ---------------- 파티 / 박스 / 파트너 ---------------- */
+function DF2_setLead(i){
+  if(i<=0||!S.party[i]) return;
+  const m=S.party.splice(i,1)[0];
+  S.party.unshift(m);
+  writeSave(); updateHud3();
+  try{ refreshPlayer3(); }catch(e){}
+  SFX.select();
+  toast(spName(m.key)+'을(를) 선두로 세웠다');
+  openParty();
+}
+function DF2_setPartner(i){
+  const m=S.party[i]; if(!m) return;
+  S.followKey=m.key;
+  if(W3.partner) setPartnerModel3(m.key);
+  writeSave(); SFX.select();
+  toast(spName(m.key)+'이(가) 필드 파트너가 되었다');
+  openParty();
+}
+function DF2_toBox(i){
+  if(!S.party[i]) return;
+  if(S.party.length<=1){ toast('파티에 최소 1마리는 있어야 한다'); return; }
+  const m=S.party.splice(i,1)[0];
+  S.box.push(m);
+  if(S.followKey===m.key) S.followKey=null;
+  writeSave(); updateHud3(); SFX.select();
+  toast(spName(m.key)+'을(를) 보관함으로 보냈다');
+  openParty();
+}
+function DF2_fromBox(i){
+  if(!S.box[i]) return;
+  if(S.party.length>=6){ toast('파티가 가득 찼다 (최대 6)'); return; }
+  const m=S.box.splice(i,1)[0];
+  S.party.push(m);
+  writeSave(); updateHud3(); SFX.select();
+  toast(spName(m.key)+'을(를) 파티로 데려왔다');
+  openParty();
+}
+
+openParty=function DF2_openParty(){
+  const follow=(S.followKey||DF2.partnerKey());
+  const rows=S.party.map((m,i)=>{
+    const st=monStats(m), mx=st.maxhp, hp=Math.max(0,m.hp);
+    const evo=nextEvo(m);
+    const isLead=i===0, isFollow=(follow===m.key);
+    return `<div class="li" style="align-items:flex-start">
+      <img src="${artURL(m.key)}" alt="">
+      <div class="info">
+        <div class="t">${spName(m.key)} <span style="font-size:10px;color:#ffbe7a">Lv.${m.lvl}</span>
+          <span class="df2tag ${m.key[0]==='d'?'dg':'pk'}">${DF2_monTag(m.key)}</span>
+          ${isLead?'<span class="df2tag fo">선두</span>':''}${isFollow?'<span class="df2tag">파트너</span>':''}</div>
+        <div class="s">HP <b>${hp}</b> / ${mx} · EXP ${m.exp}/${expNeed(m.lvl)}${m.burn?' · 화상':''}</div>
+        <div class="hpb" style="margin-top:4px"><i style="width:${mx?hp/mx*100:0}%" class="${hp/mx>0.5?'':(hp/mx>0.2?'mid':'low')}"></i></div>
+        <div class="s" style="margin-top:3px;color:#a8897c">${evo?('Lv.'+evo.level+' → '+spName(evo.to)+(evo.ready?' <b style="color:#ffd24a">진화 준비 완료</b>':'')):'최종 진화'}</div>
+        <div class="mvrow">${m.moves.filter(x=>MOVES[x.k]).map(x=>`<span class="mv" style="border-left:3px solid ${moveColor(x.k)}">${MOVES[x.k].name} <span style="opacity:.6">${x.pp}</span></span>`).join('')}</div>
+        <div class="df2prow">
+          ${isLead?'':`<button data-lead="${i}">⬆ 선두</button>`}
+          <button data-follow="${i}" class="${isFollow?'on':''}">👣 ${isFollow?'파트너':'파트너 지정'}</button>
+          <button data-box="${i}">📦 박스로</button>
+        </div>
+      </div></div>`;
+  }).join('');
+  const boxRows=(S.box||[]).map((m,i)=>`<div class="li"><img src="${artURL(m.key)}" alt="">
+      <div class="info"><div class="t">${spName(m.key)} <span style="font-size:10px;color:#ffbe7a">Lv.${m.lvl}</span>
+        <span class="df2tag ${m.key[0]==='d'?'dg':'pk'}">${DF2_monTag(m.key)}</span></div>
+      <div class="s">HP ${Math.max(0,m.hp)} / ${monStats(m).maxhp}</div></div>
+      <button class="buy" data-from="${i}">데려오기</button></div>`).join('');
+  const badges=DF2_BADGES.map(b=>`<span class="df2bg ${DF2_hasBadge(b.id)?'on':''}"><b>${DF2_hasBadge(b.id)?b.icon:'·'}</b>${b.name}</span>`).join('');
+  openSheet('파티 · 파트너',`
+    <div class="df2badges">${badges}</div>
+    <div class="hintbox" style="margin-bottom:8px">
+      <b>선두</b> = 배틀에 먼저 나가는 몬스터 · <b>파트너</b> = 필드에서 따라다니는 몬스터<br>
+      <span class="dim">파티 ${S.party.length}/6 · 보관함 ${(S.box||[]).length}마리 · 파트너 ${spName(follow||'p4')}</span>
+    </div>
+    <div class="list">${rows}</div>
+    ${(S.box&&S.box.length)?`<div style="margin:14px 0 6px;font-size:11px;font-weight:900;color:#ffbe7a">📦 보관함 ${S.box.length}</div>
+      <div class="list">${boxRows}</div>`:''}`);
+  const body=document.getElementById('sheetBody');
+  body.querySelectorAll('[data-lead]').forEach(b=>b.onclick=()=>DF2_setLead(+b.dataset.lead));
+  body.querySelectorAll('[data-follow]').forEach(b=>b.onclick=()=>DF2_setPartner(+b.dataset.follow));
+  body.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>DF2_toBox(+b.dataset.box));
+  body.querySelectorAll('[data-from]').forEach(b=>b.onclick=()=>DF2_fromBox(+b.dataset.from));
+};
+
+/* ---------------- 도감 / 디지바이스 ---------------- */
+function DF2_dexCell(k,caught,seen,radar){
+  const sp=SPECIES[k]||{name:k,types:[]};
+  const has=caught.has(k), met=!!seen[k];
+  const no=k.replace(/^[pd]/, '').padStart(3,'0');
+  let hint='';
+  if(radar&&!has){
+    const zi=(SPAWN3.findIndex(pool=>pool.some(e=>e.key===k)));
+    const zi2=zi<0?null:zi;
+    hint=`<div class="dn" style="font-size:7.5px;color:#ff9a3c">${zi2==null?'특수':('S'+(zi2+1))}</div>`;
+  }
+  return `<div class="dexcell${has?'':' un'}"><span class="no">${no}</span>
+    <img src="${artURL(k)}" alt=""><div class="dn">${has?sp.name:(met?'· '+sp.name:'???')}</div>${hint}</div>`;
+}
+function DF2_milestoneBox(){
+  const n=DF2_caughtCount();
+  const rows=DF2_MILESTONES.map(ms=>{
+    const done=(S.dexTiers||[]).includes(ms.n);
+    const pct=Math.min(100,n/ms.n*100);
+    return `<div class="dfx-mrow" style="flex-direction:column;align-items:stretch;gap:3px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span>${done?'✅':'•'} ${ms.n}종 · ${ms.title}</span>
+        <span style="font-size:8.5px;color:#c9a190">🪙${ms.coins} · 🟡${ms.balls.masterball} · 능력+${ms.buff*3}%</span></div>
+      <div class="dp-bar" style="height:4px;border-radius:3px;background:#3a1a1e;overflow:hidden">
+        <i style="display:block;height:100%;width:${pct}%;background:${done?'#2fb46a':'linear-gradient(90deg,#ffb347,#ff5a00)'}"></i></div>
+    </div>`;
+  }).join('');
+  return `<div class="gsec"><h4>🏅 도감 달성 보상 <span class="dim">${n}종</span></h4>
+    <div class="dfx-mil">${rows}</div>
+    <div class="gtext dim" style="margin-top:6px">보상은 달성 즉시 자동 지급. 능력 보너스는 파티 전체에 적용됩니다.</div></div>`;
+}
+openDex=function DF2_openDex(tab){
+  const keys=Object.keys(SPECIES).filter(k=>k!=='d62');
+  const P=keys.filter(k=>k[0]==='p');
+  const D=keys.filter(k=>k[0]==='d');
+  const Z=keys.filter(k=>k[0]!=='p'&&k[0]!=='d');
+  const caught=new Set(S.dex||[]), seen=S.seen||{};
+  const radar=!!(S.flags&&S.flags.dexRadar);
+  const t=tab||DF2._dexTab||'pk';
+  const pr=(typeof dexProgress3==='function')?dexProgress3():null;
+  const bar=(lbl,got,tot,color)=>`<div class="dexprog"><div class="dp-top"><span>${lbl}</span><span>${got} / ${tot}</span></div>
+    <div class="dp-bar"><i style="width:${tot?Math.min(100,got/tot*100):0}%;background:${color}"></i></div></div>`;
+
+  const pkHtml=`<div class="dfx dfx-pk">
+    <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">포켓몬 도감</div>
+      <div class="dfx-sub">NATIONAL DEX · ${P.filter(k=>caught.has(k)).length}/${P.length}</div></div></div>
+    <div class="dfx-panel">
+      ${pr?bar('🦅 파이어 해금까지',pr.p.got,pr.p.total,'linear-gradient(90deg,#ffb347,#ff5a00)'):''}
+      <div class="dexgrid" style="margin-top:6px">${P.map(k=>DF2_dexCell(k,caught,seen,radar)).join('')}</div>
+    </div></div>${DF2_milestoneBox()}`;
+
+  const dgHtml=`<div class="dfx dfx-dg">
+    <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">DIGIVICE · 디지바이스</div>
+      <div class="dfx-sub">DIGITAL GATE · ${D.filter(k=>caught.has(k)).length}/${D.length}</div></div></div>
+    <div class="dfx-panel">
+      ${pr?bar('🔥 피닉스몬 해금까지',pr.d.got,pr.d.total,'linear-gradient(90deg,#7ad4ff,#7a4aff)'):''}
+      ${Z.length?`<div style="font-size:9px;color:#ffd9a0;margin:6px 0 3px">🌟 특수 · ${Z.map(k=>caught.has(k)?spName(k):'???').join(' · ')}</div>`:''}
+      <div class="dexgrid" style="margin-top:6px">${D.map(k=>DF2_dexCell(k,caught,seen,radar)).join('')}
+        ${Z.map(k=>DF2_dexCell(k,caught,seen,radar)).join('')}</div>
+    </div></div>${DF2_milestoneBox()}`;
+
+  let radarHtml;
+  if(!radar){
+    radarHtml=`<div class="empty">🔒 도감 레이더는 <b>파이널파이어</b>와 함께라면 열립니다.<br>
+      스토리를 끝까지 진행해 보세요.</div>`;
+  }else{
+    const ziName=zi=>DF2_stageName(zi);
+    const missing=keys.filter(k=>!caught.has(k));
+    const line=k=>{
+      const sp=SPECIES[k]||{};
+      let zi=SPAWN3.findIndex(pool=>pool.some(e=>e.key===k));
+      if(zi<0) return `<div class="li"><img src="${artURL(k)}" alt=""><div class="info">
+        <div class="t">${sp.name}</div><div class="s">특수 획득 · 도감 완성 보상 / 진화 / 합체</div></div></div>`;
+      if(DF2_isWaterKey(k)){
+        const w=DF2_WATERS.find(x=>x.zone===zi)||DF2_WATERS[0];
+        return `<div class="li"><img src="${artURL(k)}" alt=""><div class="info">
+          <div class="t">${sp.name} <span class="df2tag ${k[0]==='d'?'dg':'pk'}">${DF2_monTag(k)}</span></div>
+          <div class="s">💧 물가 · STAGE ${w.zone+1} ${w.name} (${Math.round(w.cx)}, ${Math.round(w.cz)})</div></div></div>`;
+      }
+      const gs=GRASS_PATCHES.filter(p=>zoneAt3(p.z)===zi);
+      const gp=gs.length?gs[(k.charCodeAt(1)+k.length)%gs.length]:null;
+      const s4=(DF2_STAGE4_GRASS[(k.charCodeAt(1)+k.length)%DF2_STAGE4_GRASS.length]);
+      const pt=zi===3?s4:gp;
+      return `<div class="li"><img src="${artURL(k)}" alt=""><div class="info">
+        <div class="t">${sp.name} <span class="df2tag ${k[0]==='d'?'dg':'pk'}">${DF2_monTag(k)}</span></div>
+        <div class="s">📍 ${ziName(zi)}${pt?` · 풀숲 (${Math.round(pt.x)}, ${Math.round(pt.z)})`:''}</div></div></div>`;
+    };
+    radarHtml=`<div class="gsec"><h4>📡 도감 레이더 <span class="dim">미보유 ${missing.length}종</span></h4>
+      <div class="gtext">파이널파이어의 힘으로 남은 몬스터의 출현 스테이지와 좌표를 읽습니다.</div></div>
+      ${missing.length?`<div class="list">${missing.slice(0,80).map(line).join('')}</div>
+        ${missing.length>80?`<div class="gtext dim" style="margin-top:6px">… 외 ${missing.length-80}종 (가까운 곳부터 차례로 표시)</div>`:''}`
+        :'<div class="empty">도감이 가득 찼습니다! 🏆</div>'}`;
+  }
+
+  const html=t==='dg'?dgHtml:(t==='radar'?radarHtml:pkHtml);
+  openSheet('도감 · '+DF2_caughtCount()+' / '+DF2_dexTotal(), html,
+    {tabs:[{id:'pk',label:'포켓몬 도감'},{id:'dg',label:'디지바이스'},{id:'radar',label:'📡 레이더'}],
+     onTab:(id)=>{ DF2._dexTab=id; DF2_openDex(id); }});
+  const tabs=document.querySelectorAll('#sheetTabs .tab');
+  tabs.forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+};
+
+/* ---------------- 가방: 기술머신 사용 ---------------- */
+const _df2_openBag=openBag;
+openBag=function(){
+  _df2_openBag();
+  const body=document.getElementById('sheetBody'); if(!body) return;
+  const tms=Object.keys(ITEMS).filter(k=>ITEMS[k].kind==='tm'&&bagCount(k)>0);
+  if(!tms.length) return;
+  const wrap=document.createElement('div');
+  wrap.innerHTML=`<div style="margin:13px 0 6px;font-size:11px;font-weight:900;color:#ffbe7a">💿 기술머신 ${tms.length}</div>`+
+    tms.map(k=>`<div class="li"><div style="font-size:20px;width:30px;text-align:center">💿</div>
+      <div class="info"><div class="t">${ITEMS[k].name} <span style="font-size:10px;color:#c9a190">×${bagCount(k)}</span></div>
+      <div class="s">${ITEMS[k].desc}</div></div><button class="buy" data-tm="${k}">가르치기</button></div>`).join('');
+  body.appendChild(wrap);
+  wrap.querySelectorAll('[data-tm]').forEach(b=>b.onclick=()=>DF2_openTM(b.dataset.tm));
+};
+function DF2_openTM(itemKey){
+  const it=ITEMS[itemKey]; if(!it||!it.move) return;
+  const mv=MOVES[it.move];
+  const rows=S.party.map((m,i)=>`<div class="li"><img src="${artURL(m.key)}" alt="">
+    <div class="info"><div class="t">${spName(m.key)} <span style="font-size:10px;color:#ffbe7a">Lv.${m.lvl}</span></div>
+    <div class="s">${m.moves.filter(x=>MOVES[x.k]).map(x=>MOVES[x.k].name).join(' / ')}</div></div>
+    <button class="buy" data-teach="${i}">${m.moves.some(x=>x.k===it.move)?'보유':'가르치기'}</button></div>`).join('');
+  openSheet('💿 '+it.name,`<div class="hintbox" style="margin-bottom:8px">
+      <b>${mv.name}</b> (${TYPE_KO[mv.type]} · 위력 ${mv.pow||'-'})<br>${mv.desc}<br>
+      <span class="dim">기술이 4개면 가장 약한 기술을 잊고 배웁니다.</span></div>
+    <div class="list">${rows}</div>`);
+  document.querySelectorAll('#sheetBody [data-teach]').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.teach, m=S.party[i]; if(!m) return;
+    if(m.moves.some(x=>x.k===it.move)){ toast('이미 배운 기술이다'); return; }
+    if(m.moves.length>=4){
+      let wi=0,worst=1e9;
+      m.moves.forEach((x,ix)=>{ const q=MOVES[x.k]; const sc=q.cat==='status'?15:q.pow; if(sc<worst){worst=sc;wi=ix;} });
+      m.moves[wi]={k:it.move,pp:mv.pp};
+    } else m.moves.push({k:it.move,pp:mv.pp});
+    S.bag[itemKey]=Math.max(0,bagCount(itemKey)-1);
+    writeSave(); SFX.levelup();
+    openSheet('💿 '+it.name,`<div class="bossgift"><div class="bg-title">TM LEARNED</div>
+      <div class="bg-name">${spName(m.key)}</div>
+      <div class="bg-desc"><b>${mv.name}</b>을(를) 익혔다!</div></div>`);
+  });
+}
+
+/* ---------------- 배틀 가방 (기술머신 제외) ---------------- */
+openBattleBag3=async function(){
+  const rows=Object.keys(ITEMS).filter(k=>bagCount(k)>0&&ITEMS[k].kind!=='tm').map(k=>{
+    const it=ITEMS[k];
+    return `<div class="li"><div style="font-size:22px;width:34px;text-align:center">${it.icon}</div>
+      <div class="info"><div class="t">${it.name} <span style="font-size:10px;color:#c9a190">×${bagCount(k)}</span></div>
+      <div class="s">${it.desc}</div></div>
+      <button class="buy" data-use="${k}">사용</button></div>`;
+  }).join('');
+  openSheet('가방',rows?`<div class="list">${rows}</div>`:'<div class="empty">가방이 비어 있다.<br>불꽃 상점에서 사자.</div>');
+  document.querySelectorAll('#sheetBody [data-use]').forEach(b=>b.onclick=()=>{
+    const k=b.dataset.use; closeSheet();
+    if(!B.resolve) return;
+    const r=B.resolve; B.resolve=null; r({type:'bag',item:k});
+  });
+};
+
+/* ---------------- 저장 백업 (내보내기 / 가져오기) ---------------- */
+function DF2_exportData(){
+  const out={app:'digifire',v:2,at:Date.now(),slots:{}};
+  [0,1,2].forEach(i=>{ const o=readSlot(i); if(o) out.slots[i+1]=o; });
+  return out;
+}
+function DF2_encode(obj){
+  const s=JSON.stringify(obj);
+  return btoa(unescape(encodeURIComponent(s)));
+}
+function DF2_decode(txt){
+  txt=String(txt||'').trim();
+  if(!txt) throw new Error('empty');
+  if(txt[0]==='{') return JSON.parse(txt);
+  const s=decodeURIComponent(escape(atob(txt)));
+  return JSON.parse(s);
+}
+function DF2_downloadBackup(){
+  try{
+    const data=DF2_exportData();
+    const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    const d=new Date(), p=n=>String(n).padStart(2,'0');
+    a.href=url;
+    a.download='digifire_save_'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes())+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),4000);
+    toast('저장 파일을 내보냈다');
+  }catch(e){ toast('내보내기 실패: '+e.message); }
+}
+function DF2_copyBackup(){
+  const code=DF2_encode(DF2_exportData());
+  const ta=document.getElementById('df2bakCode');
+  if(ta){ ta.value=code; ta.focus(); ta.select(); }
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(()=>toast('백업 코드를 복사했다'),()=>{});
+  }catch(e){}
+  toast('백업 코드 생성 (' + Math.round(code.length/1024) + 'KB)');
+}
+function DF2_importBackup(txt){
+  let data=null;
+  try{ data=DF2_decode(txt); }catch(e){ toast('백업 코드를 읽을 수 없다'); return; }
+  if(!data||!data.slots||typeof data.slots!=='object'){ toast('백업 형식이 아니다'); return; }
+  let n=0;
+  try{
+    Object.keys(data.slots).forEach(k=>{
+      const i=+k-1;
+      if(i<0||i>2) return;
+      const o=data.slots[k];
+      if(_validSave(o)){ localStorage.setItem(slotKey(i),JSON.stringify(o)); n++; }
+    });
+  }catch(e){ toast('불러오기 실패: '+e.message); return; }
+  if(!n){ toast('가져올 저장이 없다'); return; }
+  toast('백업 '+n+'개 슬롯을 불러왔다');
+  const next=readSlot(ACTIVE_SLOT);
+  if(next){ S=next; S.slot=ACTIVE_SLOT+1; repairAllMoves(); DF2_migrate(); writeSave(); updateHud3(); }
+  closeSheet();
+  if(curScreen==='scrWorld'){ try{ enterWorld3(true); }catch(e){} }
+}
+
+const _df2_openSlots=openSlots;
+openSlots=function(ctx){
+  _df2_openSlots(ctx);
+  const body=document.getElementById('sheetBody'); if(!body) return;
+  const box=document.createElement('div');
+  box.className='df2bak';
+  box.innerHTML=`<h5>📤 저장 백업 (브라우저를 옮길 때)</h5>
+    <textarea id="df2bakCode" placeholder="백업 코드가 여기에 표시됩니다. 다른 기기에서는 이 코드를 붙여넣고 [가져오기]."></textarea>
+    <div class="row">
+      <button id="df2bakCopy">코드 만들기</button>
+      <button id="df2bakFile">파일로 저장</button>
+    </div>
+    <div class="row">
+      <button class="ghost" id="df2bakImport">붙여넣은 코드 가져오기</button>
+      <button class="ghost" id="df2bakUpload">파일 가져오기</button>
+    </div>
+    <input type="file" id="df2bakFileInput" accept=".json,application/json" style="display:none">
+    <div class="note">백업은 3개 슬롯 전체를 담습니다. 가져오면 기존 슬롯이 덮어써집니다.</div>`;
+  body.appendChild(box);
+  const ta=box.querySelector('#df2bakCode');
+  box.querySelector('#df2bakCopy').onclick=()=>{ DF2_copyBackup(); };
+  box.querySelector('#df2bakFile').onclick=()=>{ DF2_downloadBackup(); };
+  box.querySelector('#df2bakImport').onclick=()=>{
+    const v=ta.value.trim();
+    if(!v){ toast('먼저 백업 코드를 붙여넣어 주세요'); return; }
+    DF2_importBackup(v);
+  };
+  box.querySelector('#df2bakUpload').onclick=()=>{ box.querySelector('#df2bakFileInput').click(); };
+  box.querySelector('#df2bakFileInput').onchange=(e)=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return;
+    const rd=new FileReader();
+    rd.onload=()=>DF2_importBackup(String(rd.result||''));
+    rd.readAsText(f);
+  };
+};
+
+/* ---------------- 전체 지도 + 빠른 이동 ---------------- */
+function DF2_warpPoints(){
+  return PLACES.filter(p=>p.warp);
+}
+function DF2_drawFullMap(){
+  const W=320,H=430;
+  const c=document.createElement('canvas'); c.width=W; c.height=H;
+  const g=c.getContext('2d');
+  const toXY=(x,z)=>[(x+70)/140*W,(z+336)/422*H];
+  g.fillStyle='#0b0710'; g.fillRect(0,0,W,H);
+  /* 스테이지 띠 */
+  const bands=[[86,20,'rgba(60,120,50,.20)'],[20,-60,'rgba(150,80,45,.20)'],
+    [-60,-200,'rgba(120,50,45,.22)'],[-200,-336,'rgba(40,80,140,.24)']];
+  bands.forEach(([z0,z1,col],i)=>{
+    const [,y0]=toXY(0,z0), [,y1]=toXY(0,z1);
+    g.fillStyle=col; g.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0));
+    g.fillStyle='rgba(255,215,180,.5)'; g.font='900 8px system-ui'; g.textAlign='left';
+    g.fillText('STAGE '+(i+1),6,Math.min(y0,y1)+11);
+  });
+  /* 물 */
+  DF2_WATERS.forEach(w=>{
+    const [cx,cy]=toXY(w.cx,w.cz);
+    g.fillStyle='rgba(60,140,230,.55)';
+    g.beginPath(); g.ellipse(cx,cy,w.rx/140*W,w.rz/422*H,0,0,7); g.fill();
+    g.strokeStyle='rgba(150,220,255,.6)'; g.lineWidth=1; g.stroke();
+    g.fillStyle='#bfe6ff'; g.font='700 7px system-ui'; g.textAlign='center';
+    g.fillText(w.name,cx,cy+2);
+  });
+  /* 길 */
+  g.strokeStyle='rgba(220,200,160,.55)'; g.lineWidth=2.4; g.beginPath();
+  let first=true;
+  for(let z=80;z>-156;z-=6){ const [px,py]=toXY(pathX3(z),z); if(first){g.moveTo(px,py);first=false;} else g.lineTo(px,py); }
+  g.stroke();
+  g.beginPath(); first=true;
+  [[0,-198],[0,-214],[22,-226],[40,-240],[44,-268],[36,-288],[16,-302],[0,-312]].forEach(([x,z])=>{
+    const [px,py]=toXY(x,z); if(first){g.moveTo(px,py);first=false;} else g.lineTo(px,py);
+  });
+  g.stroke();
+  /* 풀숲 */
+  g.fillStyle='rgba(110,190,80,.35)';
+  GRASS_PATCHES.forEach(p=>{ const [px,py]=toXY(p.x,p.z);
+    g.beginPath(); g.ellipse(px,py,p.r/140*W,p.r/422*H,0,0,7); g.fill(); });
+  DF2_STAGE4_GRASS.forEach(p=>{ const [px,py]=toXY(p.x,p.z);
+    g.beginPath(); g.ellipse(px,py,p.r/140*W,p.r/422*H,0,0,7); g.fill(); });
+  /* 시설 점 */
+  const icons={fountain:'💧',shop:'🛒',gym:'🔥',champion:'👑',sign:'🪧',trainer:'⚔',df2gym:'🔥',
+    df2gate:'⛩',df2temple:'🏛',df2boss:'★',gamecorner:'🎮'};
+  g.textAlign='center'; g.textBaseline='middle';
+  PLACES.forEach(p=>{
+    const [px,py]=toXY(p.x,p.z);
+    g.fillStyle=p.kind==='df2temple'?'rgba(255,220,120,.95)':'rgba(255,190,110,.9)';
+    g.beginPath(); g.arc(px,py,6,0,7); g.fill();
+    g.fillStyle='#180a06'; g.font='900 7px system-ui'; g.fillText(icons[p.kind]||'●',px,py+.5);
+  });
+  /* 나 */
+  const [mx,my]=toXY(W3.px,W3.pz);
+  g.font='900 14px system-ui'; g.fillText('📍',mx,my-2);
+  g.strokeStyle='rgba(255,255,255,.22)'; g.strokeRect(.5,.5,W-1,H-1);
+  return {url:c.toDataURL(),toXY:toXY,W:W,H:H};
+}
+openMap3=function DF2_openFullMap(){
+  const m=DF2_drawFullMap();
+  const pts=DF2_warpPoints();
+  const marks=pts.map(p=>{
+    const xy=m.toXY(p.x,p.z);
+    const left=xy[0]/m.W*100, top=xy[1]/m.H*100;
+    const vis=S&&S.visited&&S.visited[p.id];
+    const icons={fountain:'💧',shop:'🛒',df2gym:'🔥',df2gate:'⛩',df2temple:'🏛',gamecorner:'🎮'};
+    return `<button class="df2mk ${vis?'on':'lock'}" data-warp="${p.id}" style="left:${left}%;top:${top}%"
+      title="${p.name}">${icons[p.kind]||'●'}</button>`;
+  }).join('');
+  const boss=PLACES.filter(p=>p.kind==='df2boss').map(p=>{
+    const xy=m.toXY(p.x,p.z);
+    return `<div class="df2mk lock" style="left:${xy[0]/m.W*100}%;top:${xy[1]/m.H*100}%;border-color:#7ad4ff">★</div>`;
+  }).join('');
+  const me=(()=>{ const xy=m.toXY(W3.px,W3.pz);
+    return `<div class="df2mk me" style="left:${xy[0]/m.W*100}%;top:${xy[1]/m.H*100}%">📍</div>`; })();
+  const chips=pts.filter(p=>S&&S.visited&&S.visited[p.id]).map(p=>
+    `<button data-warp="${p.id}">${p.name}</button>`).join('') || '<span class="dim" style="font-size:10px">아직 방문한 거점이 없다. 마을·회복의 샘·상점에 가까이 가면 기록된다.</span>';
+  openSheet('🗺 전체 지도',`
+    <div class="df2map"><img src="${m.url}" alt="전체 지도">${me}${marks}${boss}</div>
+    <div class="df2warpbox">
+      <div class="df2mz">⚡ 빠른 이동 <span class="dim" style="font-weight:700">· 방문한 거점은 한 번에 이동</span></div>
+      <div class="df2warprow">${chips}</div>
+    </div>
+    <div class="hintbox" style="margin-top:8px">
+      <b>📍</b> 내 위치 · <b>⛩</b> 고대의 문 · <b>🏛</b> 고대 신전 · <b>🔥</b> 체육관 · <b>🎮</b> 게임코너<br>
+      <span class="dim">물빛 타원 = 강·호수 (물가에서만 수생 몬스터 출현)</span>
+    </div>`);
+  document.querySelectorAll('#sheetBody [data-warp]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.warp, p=PLACES.find(x=>x.id===id);
+    if(!p) return;
+    if(!(S.visited&&S.visited[id])){ toast('아직 방문하지 않은 장소다'); return; }
+    DF2_warp(p.x, p.z, p.name);
+  });
+};
+
+/* ---------------- 모험 가이드 ---------------- */
+function DF2_guideBasic(){
+  return `<div class="gsec"><h4>🕹 조작법</h4>
+    <div class="gtext big">왼쪽 <b>조이스틱</b>으로 이동, 화면을 <b>드래그</b>하면 카메라가 360° 회전합니다.</div>
+    <div class="gtext">· <b>RUN</b> 버튼을 누른 채 이동하면 달리기<br>
+      · <b>A</b> 버튼 = 말 걸기 · 회복 · 상점 · 체육관 입장<br>
+      · 오른쪽 위 <b>🗺 전체 지도</b> · <b>📖 가이드</b> · <b>🎮 게임코너</b><br>
+      · 아래 <b>파티 · 도감 · 가방 · 저장</b> 버튼으로 관리</div></div>
+    <div class="gsec"><h4>💾 저장과 백업</h4>
+    <div class="gtext">5초마다 자동 저장되고, <b>저장</b> 버튼에서 3개 슬롯을 골라 담을 수 있습니다.</div>
+    <div class="gtext">기기를 바꿀 때는 <b>📤 코드 만들기 / 파일로 저장</b>으로 백업하고, 새 기기에서 <b>📥 가져오기</b>를 누르세요.</div></div>
+    <div class="gsec"><h4>🎒 파티 · 박스 · 파트너</h4>
+    <div class="gtext">· <b>⬆ 선두</b> = 배틀에 먼저 나가는 몬스터 (파티 맨 앞)<br>
+      · <b>👣 파트너</b> = 필드에서 따라다니는 몬스터 (선두와 따로 지정 가능)<br>
+      · <b>📦 박스로</b> / <b>데려오기</b>로 파티(최대 6)와 보관함을 자유롭게 오갑니다.</div></div>
+    <div class="gsec"><h4>🎮 게임코너</h4>
+    <div class="gtext">낚시 · 파트너 훈련 · 럭키 캡슐 · 포켓몬 오목 · 디지몬 훌라. 이기면 코인과 아이템을 받습니다.</div></div>`;
+}
+function DF2_guideBattle(){
+  return `<div class="gsec"><h4>⚡ 합체 필살기 (크로스 스킬)</h4>
+    <div class="gtext">특정 <b>포켓몬 + 디지몬</b>이 파티에 함께 있으면 배틀 중 <b>🔗 합체기</b> 버튼이 열립니다. 배틀당 1회.</div>
+    <div class="gtext">· 파이리 + 아구몬 → <b>더블 플레어</b> (불꽃 95)<br>
+      · 리자몽 + 워그레이몬 → <b>오메가 크로스 플레어</b> (성염 190)<br>
+      · 파이어 + 피닉스몬 → <b>솔라 인페르노</b> (성염 210)<br>
+      · 거북왕 + 바이킹몬 → <b>빙해의 분노</b> (물 170)<br>
+      · 파이널파이어 + 리자몽 → <b>기가 크로스 노바</b> (성염 240)</div></div>
+    <div class="gsec"><h4>⏩ 배속과 기술머신</h4>
+    <div class="gtext">배틀 오른쪽 위 <b>×1 / ×2</b> 버튼으로 연출을 두 배 빠르게 볼 수 있습니다.</div>
+    <div class="gtext">관장을 이기면 <b>배지 + 기술머신(TM)</b>을 받습니다. 가방 → 기술머신 → <b>가르치기</b>로 파티 몬스터에게 새 기술을 가르치세요.</div></div>
+    <div class="gsec"><h4>📊 상성표</h4>${guideChart3()}</div>
+    <div class="gsec"><h4>🧬 진화</h4>${guideEvo3()}</div>
+    <div class="gsec"><h4>🎯 포획</h4>${DF2_guideCatch3()}</div>`;
+}
+function DF2_guideMap(){
+  return `<div class="gsec"><h4>🗺 지도와 워프</h4>
+    <div class="gtext">화면 왼쪽 위 <b>레이더</b>는 실시간 미니맵입니다. <b>🗺 전체 지도</b>를 열면 내 위치(📍)와 마을·샘·상점·체육관·강·호수·STAGE 1~4가 한눈에 보입니다.</div>
+    <div class="gtext">한 번이라도 가까이 간 거점은 지도에서 <b>한 번 누르면 즉시 이동</b>합니다.</div></div>
+    <div class="gsec"><h4>💧 강과 호수</h4>
+    <div class="gtext">물 타입 몬스터는 <b>땅에 나오지 않습니다.</b> 물가를 걷거나 물 위 몬스터와 부딪히면 배틀이 시작됩니다. 깊은 물로는 들어갈 수 없습니다.</div></div>
+    <div class="gsec"><h4>🌍 스테이지와 출몰</h4>${guideSpawn3()}</div>`;
+}
+function DF2_storySteps(){
+  const bc=DF2_badgeCount();
+  const steps=[
+    {t:'STAGE 1 · 새싹 체육관 (관장 풀잎)',done:DF2_hasBadge('leaf'),now:!DF2_hasBadge('leaf')},
+    {t:'STAGE 2 · 불꽃 체육관 (관장 화염)',done:DF2_hasBadge('fire'),now:DF2_hasBadge('leaf')&&!DF2_hasBadge('fire')},
+    {t:'STAGE 3 · 용암 체육관 (관장 이그니스)',done:DF2_hasBadge('lava'),now:DF2_hasBadge('fire')&&!DF2_hasBadge('lava')},
+    {t:'STAGE 4 · 호수 체육관 (관장 푸른물결)',done:DF2_hasBadge('lake'),now:DF2_hasBadge('lava')&&!DF2_hasBadge('lake')},
+    {t:'STAGE 4 · 챔피언 지우 격파 → 불꽃의 증표',done:!!(S.flags&&S.flags.satoshiWin),now:bc>=4&&!(S.flags&&S.flags.satoshiWin)},
+    {t:'STAGE 4 · 챔피언 태일 격파 → 용기의 문장',done:!!(S.flags&&S.flags.taichiWin),now:bc>=4&&!(S.flags&&S.flags.taichiWin)},
+    {t:'고대 신전 · 파이널파이어 결전',done:!!(S.flags&&S.flags.fusionWin),now:!!(S.flags&&S.flags.satoshiWin)&&!!(S.flags&&S.flags.taichiWin)&&!(S.flags&&S.flags.fusionWin)},
+    {t:'1차 엔딩 · 파이널파이어 합류 · 도감 레이더',done:!!(S.flags&&S.flags.ending1),now:!!(S.flags&&S.flags.fusionWin)&&!(S.flags&&S.flags.ending1)},
+    {t:'진엔딩 · 도감 100% 완성',done:!!(S.flags&&S.flags.trueEnd),now:DF2_caughtCount()>=DF2_dexTotal()}
+  ];
+  return steps.map((s,i)=>{
+    const cls=s.done?'done':(s.now?'now':'lock');
+    return `<div class="df2step ${cls}"><span class="dot">${s.done?'✓':(i+1)}</span><span>${s.t}</span></div>`;
+  }).join('');
+}
+function DF2_guideStory(){
+  const badges=DF2_BADGES.map(b=>`<span class="df2bg ${DF2_hasBadge(b.id)?'on':''}"><b>${DF2_hasBadge(b.id)?b.icon:'·'}</b>${b.name}</span>`).join('');
+  const blessings=(S.flags&&S.flags.satoshiWin?'<span class="df2tag">🔥 불꽃의 증표</span>':'')+
+    (S.flags&&S.flags.taichiWin?'<span class="df2tag">🐉 용기의 문장</span>':'');
+  return `<div class="gsec"><h4>🏅 배지</h4><div class="df2badges">${badges}</div>
+    <div class="gtext">관장을 이기면 배지와 기술머신을 받고, 다음 체육관이 열립니다.</div>
+    ${blessings?`<div class="gtext" style="margin-top:6px">결전 보상: ${blessings}</div>`:''}</div>
+    <div class="gsec"><h4>📖 대서사 스토리</h4>${DF2_storySteps()}</div>
+    <div class="gsec"><h4>🌟 파이널파이어</h4>
+    <div class="gtext">· 몬스터볼로는 절대 잡히지 않습니다.<br>
+      · 지우와 태일을 <b>모두</b> 이겨야 고대 신전의 제단이 열립니다.<br>
+      · 쓰러뜨리면 <b>메인 파트너로 자동 합류</b>하고 1차 엔딩.<br>
+      · 이후 <b>도감 레이더</b>와 <b>자동 포획</b>이 열립니다.<br>
+      · 도감을 100% 채우면 <b>진엔딩</b>.</div></div>`;
+}
+function DF2_guideCatch3(){
+  return `<div class="gtext">· 적 HP가 낮을수록, <b>화상</b> 상태일 때 더 잘 잡힙니다.<br>
+    · 볼 배율: 몬스터볼 ×1.0 · 수퍼볼 ×1.6 · 하이퍼볼 ×2.4 · 마스터볼(반드시 성공)<br>
+    · 물 타입은 물가에서만, 나머지는 풀숲·배회 몬스터로 만납니다.</div>`;
+}
+openGuide3=function DF2_openAdventure(tab){
+  const t=tab||'basic';
+  const tabs=[{id:'basic',label:'기본'},{id:'battle',label:'전투'},{id:'map',label:'지도'},{id:'story',label:'스토리'}];
+  const html=t==='battle'?DF2_guideBattle():(t==='map'?DF2_guideMap():(t==='story'?DF2_guideStory():DF2_guideBasic()));
+  openSheet('📖 모험 가이드',`<div class="guidebody">${html}</div>`,{tabs:tabs,onTab:(id)=>{ DF2_openAdventure(id); }});
+  document.querySelectorAll('#sheetTabs .tab').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
+};
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 35_battle
+   · ×1/×2 배속 · 합체 필살기 · 결전 보상(증표/문장) · 자동 포획 · 도감 보상
+   ===================================================================== */
+
+/* ---------------- 배속 버튼 ---------------- */
+function DF2_uiBattle(){
+  if(document.getElementById('df2speed')) return;
+  const scr=document.getElementById('scrBattle'); if(!scr) return;
+  const b=document.createElement('button');
+  b.id='df2speed'; b.className='df2-speed'; b.type='button';
+  b.textContent='⏩ ×1';
+  b.onclick=()=>{
+    DF2.battleSpeed=DF2.battleSpeed===2?1:2;
+    b.textContent=DF2.battleSpeed===2?'⏩ ×2':'⏩ ×1';
+    b.classList.toggle('on',DF2.battleSpeed===2);
+    SFX&&SFX.click&&SFX.click();
+  };
+  scr.appendChild(b);
+}
+
+/* ---------------- 합체기 버튼 ---------------- */
+const _df2_renderActions3=renderActions3;
+renderActions3=function(){
+  _df2_renderActions3();
+  const brow=document.getElementById('brow'); if(!brow) return;
+  let row=document.getElementById('df2crossrow');
+  if(!row){
+    row=document.createElement('div');
+    row.id='df2crossrow';
+    row.style.cssText='display:flex;gap:6px';
+    brow.parentNode.insertBefore(row,brow);
+  }
+  row.innerHTML='';
+  const cs=DF2_crossFor();
+  if(!cs||DF2.crossUsed||!B.active||B.over){ row.style.display='none'; return; }
+  row.style.display='flex';
+  const b=document.createElement('button');
+  b.className='bbtn df2-cross';
+  b.style.flex='1';
+  b.innerHTML='🔗 합체기 · '+cs.name;
+  b.onclick=()=>{
+    if(B.busy||!B.resolve) return;
+    SFX.select();
+    const r=B.resolve; B.resolve=null; r({type:'cross',id:cs.id});
+  };
+  row.appendChild(b);
+};
+
+/* ---------------- 합체기 연출 ---------------- */
+function DF2_cutin2(cs){
+  return new Promise(res=>{
+    let el=document.getElementById('df2cut');
+    if(!el){
+      el=document.createElement('div'); el.id='df2cut';
+      document.getElementById('stage').appendChild(el);
+    }
+    el.className='df2cut';
+    el.innerHTML=`<div class="df2cut-bg"></div>
+      <img class="df2cut-a" src="${artURL(cs.keys[0])}" alt="">
+      <img class="df2cut-b" src="${artURL(cs.keys[1])}" alt="">
+      <div class="df2cut-tx"><small>CROSS SKILL</small><b>${cs.name}</b><i>${cs.desc}</i></div>`;
+    el.classList.add('on');
+    try{ SFX&&SFX.evolve&&SFX.evolve(); }catch(e){}
+    setTimeout(()=>{ el.classList.remove('on'); res(); },1650);
+  });
+}
+async function DF2_doCross(id){
+  const cs=DF2_CROSS.find(c=>c.id===id)||DF2_crossFor();
+  if(!cs||DF2.crossUsed||!B.active||B.over||!B.foe||B.foe.hp<=0){ B.busy=false; return; }
+  DF2.crossUsed=true;
+  B.busy=true;
+  setLog3('🔗 <b>'+cs.name+'</b>! '+cs.desc);
+  await DF2_cutin2(cs);
+  const mv={name:cs.name,type:cs.type,cat:'spec',pow:cs.pow,pp:1,acc:100,cutin:true,sfx:'beam'};
+  const tgt=monCenter('e'), pos=tgt.clone().add(new THREE.Vector3(0,0.9,0.4));
+  try{
+    fireball3(monCenter('p'),tgt,TYPE_C[cs.type]||'#ffb347');
+  }catch(e){}
+  impactFlash3(true); shakeCam(.36,.5); invertFlash3();
+  shout3('<span class="rival">🔗 '+cs.name+'</span>',1500);
+  try{ ringWave3(tgt,TYPE_C[cs.type]||'#ffd24a',{r:2.4,dur:.8}); }catch(e){}
+  await sleep(280);
+  const res=calcDamage3(B.me,B.foe,mv,'p','e');
+  const dmg=Math.max(1,Math.round(res.dmg*1.25));
+  B.foe.hp=Math.max(0,B.foe.hp-dmg);
+  dmgAt(pos,dmg,res.crit?'crit':'');
+  try{ B3.particles.spawn(tgt.x,tgt.y,tgt.z,34,{color:'#ffe0a0',speed:8,life:.9,gravity:-6,up:3,size:.34}); }catch(e){}
+  try{ SFX&&SFX.big&&SFX.big(); }catch(e){}
+  refreshPlates3();
+  await sleep(700);
+  const stop=await checkFaints3();
+  if(stop||B.over) return;
+  await enemyAttackOnly3();
+}
+
+/* ---------------- 배틀 루프 훅 ---------------- */
+const _df2_resolveTurn3=resolveTurn3;
+resolveTurn3=function(choice){
+  if(choice&&choice.type==='cross') return DF2_doCross(choice.id);
+  return _df2_resolveTurn3(choice);
+};
+const _df2_startBattle3=startBattle3;
+startBattle3=function(o){
+  DF2.inBattle=true; DF2.crossUsed=false;
+  try{ DF2_uiBattle(); }catch(e){}
+  return _df2_startBattle3(o);
+};
+const _df2_endBattle3=endBattle3;
+endBattle3=async function(r){
+  await _df2_endBattle3(r);
+  DF2.inBattle=false;
+};
+const _df2_doLose3=doLose3;
+doLose3=async function(s){
+  await _df2_doLose3(s);
+  DF2.inBattle=false;
+};
+
+/* ---------------- 도감 능력치 보너스 ---------------- */
+const _df2_monStats=monStats;
+monStats=function(m){
+  const s=_df2_monStats(m);
+  try{
+    if(m&&S&&S.party&&S.party.indexOf(m)>=0&&S.dexBuff){
+      const k=1+S.dexBuff*0.03;
+      s.maxhp=Math.round(s.maxhp*k); s.atk=Math.round(s.atk*k); s.def=Math.round(s.def*k);
+      s.spa=Math.round(s.spa*k); s.sdf=Math.round(s.sdf*k); s.spe=Math.round(s.spe*k);
+    }
+  }catch(e){}
+  return s;
+};
+
+/* ---------------- 결전 보상 & 파이널파이어 강화 ---------------- */
+const _df2_calcDamage3=calcDamage3;
+calcDamage3=function(atkMon,defMon,mv,as,ds){
+  const r=_df2_calcDamage3(atkMon,defMon,mv,as,ds);
+  try{
+    if(r&&typeof r.dmg==='number'&&B&&B.active&&S){
+      const bl=S.blessings||{};
+      if(atkMon===B.me){
+        let m=1;
+        if(bl.flame&&mv&&mv.type==='fire') m*=1.15;
+        if(bl.courage) m*=1.12;
+        if(m!==1&&r.dmg>0) r.dmg=Math.max(1,Math.round(r.dmg*m));
+      }else if(atkMon===B.foe&&B.foe&&B.foe.key==='z1'){
+        let m=1.55;
+        const n=(bl.flame?1:0)+(bl.courage?1:0);
+        if(n>=2) m=1.12; else if(n===1) m=1.32;
+        if(r.dmg>0) r.dmg=Math.max(1,Math.round(r.dmg*m));
+      }
+    }
+  }catch(e){}
+  return r;
+};
+
+/* ---------------- 야생 선택 (물/땅) ---------------- */
+const _df2_pickWild3=pickWild3;
+pickWild3=function(zi){
+  let onWater=false;
+  try{ onWater=!!DF2_waterEdge(W3.px,W3.pz)||!!DF2_inDeepWater(W3.px,W3.pz); }catch(e){}
+  return DF2_pick(zi,onWater);
+};
+
+/* ---------------- 도감 달성 보상 ---------------- */
+DF2_checkDexRewards=function(){
+  if(!S) return 0;
+  S.dexTiers=S.dexTiers||[];
+  const n=DF2_caughtCount();
+  let got=0;
+  for(const ms of DF2_MILESTONES){
+    if(n<ms.n||S.dexTiers.includes(ms.n)) continue;
+    S.dexTiers.push(ms.n);
+    S.coins=(S.coins||0)+ms.coins;
+    Object.keys(ms.balls).forEach(k=>{ addItem(k,ms.balls[k]); });
+    S.dexBuff=Math.max(S.dexBuff||0,ms.buff);
+    S.titles=Array.from(new Set([...(S.titles||[]),ms.title]));
+    got++;
+    setTimeout(()=>DF2_dexRewardScene(ms,n),got===1?600:600+got*400);
+  }
+  if(got) writeSave();
+  DF2_checkTrueEnding();
+  return got;
+};
+function DF2_dexRewardScene(ms,n){
+  try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+  openSheet('🏅 도감 '+ms.n+'종 달성',`<div class="bossgift">
+    <div class="bg-title">DEX MILESTONE · ${n} / ${DF2_dexTotal()}</div>
+    <div class="bg-name">${ms.title}</div>
+    <div class="bg-desc">도감 <b>${ms.n}종</b>을 채웠다!<br>
+      🪙 ${ms.coins.toLocaleString()} 코인 · 🟡 마스터볼 ${ms.balls.masterball}개<br>
+      파티 전체 능력치 <b>+${ms.buff*3}%</b> (누적)</div>
+    <div class="bg-foot">칭호 「${ms.title}」 획득</div></div>`);
+}
+const _df2_checkDexUnlock3=checkDexUnlock3;
+checkDexUnlock3=function(){
+  _df2_checkDexUnlock3();
+  try{ DF2_checkDexRewards(); }catch(e){ logErr('dexreward: '+e.message); }
+};
+
+/* ---------------- 포획 훅 ---------------- */
+const _df2_throwBall3=throwBall3;
+throwBall3=async function(itemKey){
+  if(B.foe&&B.foe.key==='z1'){
+    setLog3('<b>파이널파이어</b>가 몬스터볼을 튕겨냈다! 볼로는 잡을 수 없다.');
+    SFX&&SFX.impact&&SFX.impact();
+    await sleep(800);
+    await enemyAttackOnly3();
+    return;
+  }
+  await _df2_throwBall3(itemKey);
+  try{ DF2_checkDexRewards(); }catch(e){}
+};
+
+/* ---------------- 자동 포획 ---------------- */
+function DF2_autoCatch(key,lvl){
+  if(!key||!S) return;
+  S.dex=S.dex||[];
+  if(S.dex.includes(key)) return;
+  S.dex.push(key);
+  const m=makeMon(key,clamp(lvl||20,2,60));
+  if(S.party.length<6) S.party.push(m); else S.box.push(m);
+  writeSave(); updateHud3();
+  try{
+    wtoast('🔥 파이널파이어의 힘! 쓰러진 '+spName(key)+'을(를) 자동 포획했다',2600);
+  }catch(e){}
+  setTimeout(()=>{ try{ DF2_checkDexRewards(); }catch(e){} },900);
+}
+
+/* ---------------- 승리 훅 ---------------- */
+const _df2_winBattle3=winBattle3;
+winBattle3=async function(){
+  const t=B.trainer;
+  const wasWild=(B.kind==='wild');
+  const foeKey=B.foe&&B.foe.key, foeLv=B.foe&&B.foe.lvl;
+  await _df2_winBattle3();
+  try{
+    if(t&&DF2_GYMS[t.id]) DF2_grantGym(t.id);
+    if(t&&t.id==='gym') DF2_grantFireGym();
+    if(t&&t.id==='satoshi') DF2_grantBlessing('satoshi');
+    if(t&&t.id==='taichi') DF2_grantBlessing('taichi');
+    if(t&&t.id==='fusion') DF2_fusionEnding();
+    if(wasWild&&foeKey&&S.flags&&S.flags.autoCatch) DF2_autoCatch(foeKey,foeLv);
+    DF2_checkDexRewards();
+  }catch(e){ logErr('win hook: '+e.message); }
+};
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 40_story
+   · 관장 대면/배지·TM · 지우·태일 · 파이널파이어 결전 · 1차 엔딩 · 진엔딩
+   ===================================================================== */
+
+/* ---------------- 시네마틱 ---------------- */
+async function DF2_cinema(o){
+  while(DF2.cine) await new Promise(r=>setTimeout(r,240));
+  return new Promise(res=>{
+    let el=document.getElementById('df2cine');
+    if(!el){ el=document.createElement('div'); el.id='df2cine'; document.getElementById('stage').appendChild(el); }
+    const chars=(o.chars||[]).map((k,i)=>
+      `<img class="df2c-char ${i?'r':'l'}" src="${artURL(k)}" alt="">`).join('');
+    const body=o.html
+      ? `<div class="df2c-title">${o.html}</div>`
+      : `<div class="df2c-txt"><div class="df2c-tag">${o.tag||''}</div>
+          <div class="df2c-name">${o.name||''}</div>
+          <div class="df2c-line" id="df2cl">${o.line||''}</div></div>`;
+    el.innerHTML=`<div class="df2c-bg"></div><div class="df2c-rays"></div><div class="df2c-ember"></div>
+      ${chars?`<div class="df2c-chars ${(o.chars||[]).length<2?'solo':''}">${chars}</div>`:''}
+      <div class="df2c-flash" id="df2cf"></div>
+      <div class="df2c-bar t"></div><div class="df2c-bar b"></div>
+      ${body}
+      <div class="df2c-next">탭하면 넘어가기 ▶</div>`;
+    el.classList.add('on');
+    DF2.cine=true;
+    try{ SFX&&SFX.evolve&&SFX.evolve(); }catch(e){}
+    setTimeout(()=>{ const f=document.getElementById('df2cf'); if(f) f.classList.add('go'); },90);
+    if(o.heavy) setTimeout(()=>{ try{ SFX&&SFX.big&&SFX.big(); }catch(e){} },900);
+    let done=false;
+    const fin=()=>{
+      if(done) return; done=true;
+      DF2.cine=false;
+      el.classList.remove('on');
+      el.onclick=null;
+      res();
+    };
+    el.onclick=fin;
+    setTimeout(fin,o.dur||3600);
+  });
+}
+async function DF2_cinemaSeq(list){
+  for(const o of list){ await DF2_cinema(o); await new Promise(r=>setTimeout(r,140)); }
+}
+
+/* ---------------- 체육관 ---------------- */
+function DF2_startGym(gid){
+  if(gid==='gym'){ startGymBattle3(); return; }
+  const g=DF2_GYMS[gid]; if(!g) return;
+  if(!S) return;
+  if(S.flags&&S.flags[gid]){ wtoast('이미 '+g.badgeName+'를 획득했다!'); return; }
+  if(g.need&&!DF2_hasBadge(g.need)){ wtoast('먼저 '+DF2_badgeName(g.need)+'를 획득하자'); return; }
+  if(B.active||W3.locked){ wtoast('지금은 도전할 수 없다'); return; }
+  W3.locked=true;
+  DF2_cinema({tag:g.name, name:'관장 '+g.leader, line:g.intro, chars:[g.party[g.party.length-1][0]], dur:3400})
+    .then(()=>{
+      startBattle3({kind:'gym',enemy:makeMon(g.party[0][0],g.party[0][1]),
+        trainer:{id:gid,name:g.leader+' · '+g.name,party:g.party,reward:g.reward,win:g.win},theme:g.theme});
+      setTimeout(()=>setLog3('<b>'+g.name+' '+g.leader+'</b>: '+g.intro),700);
+    });
+}
+function DF2_grantFireGym(){
+  if(!S) return;
+  if(S.gymTms&&S.gymTms.includes('gym')) return;
+  S.gymTms=S.gymTms||[]; S.gymTms.push('gym');
+  addItem('tm_flamethrower',1);
+  writeSave(); updateHud3();
+  setTimeout(()=>{
+    DF2_cinema({tag:'GYM CLEARED · 불꽃 체육관', name:'불꽃배지 획득!',
+      line:'<b>관장 화염</b>: 훌륭하다… 이 불꽃배지는 그대의 것이다!<br>기술머신 「화염방사」를 받았다!',
+      chars:['p126'], dur:4000});
+  },900);
+  setTimeout(()=>{
+    openSheet('🏅 불꽃배지',`<div class="bossgift">
+      <div class="bg-title">GYM BADGE · 불꽃 체육관</div>
+      <div class="bg-name">불꽃배지</div>
+      <div class="bg-desc">💿 기술머신 <b>화염방사</b> 획득<br>
+        가방 → 기술머신 → <b>가르치기</b>로 파트너에게 가르칠 수 있습니다.</div>
+      <div class="bg-foot">배지 ${DF2_badgeCount()} / 4</div></div>`);
+  },5200);
+}
+function DF2_grantGym(gid){
+  const g=DF2_GYMS[gid]; if(!g||!S) return;
+  S.badges=S.badges||{};
+  S.badges[g.badge]=1;
+  addItem(g.tm,1);
+  S.gymTms=S.gymTms||[]; if(!S.gymTms.includes(gid)) S.gymTms.push(gid);
+  writeSave(); updateHud3();
+  setTimeout(()=>{
+    DF2_cinema({tag:'GYM CLEARED · '+g.name, name:g.badgeName+' 획득!',
+      line:'<b>'+g.leader+'</b>: '+g.win+'<br>기술머신 「'+g.tmName+'」을(를) 받았다!',
+      chars:[g.party[g.party.length-1][0]], dur:4200});
+  },900);
+  setTimeout(()=>{
+    openSheet('🏅 '+g.badgeName,`<div class="bossgift">
+      <div class="bg-title">GYM BADGE · ${g.name}</div>
+      <div class="bg-name">${g.badgeName}</div>
+      <div class="bg-desc">💿 기술머신 <b>${g.tmName}</b> 획득<br>
+        가방 → 기술머신 → <b>가르치기</b>로 파티 몬스터에게 가르칠 수 있습니다.</div>
+      <div class="bg-foot">배지 ${DF2_badgeCount()} / 4</div></div>`);
+  },5400);
+}
+
+/* ---------------- 지우 · 태일 ---------------- */
+function DF2_bossBattle(which){
+  const t=TRAINERS[which]; if(!t||!S) return;
+  const done=(which==='satoshi')?!!S.flags.satoshiWin:!!S.flags.taichiWin;
+  if(done){ wtoast((which==='satoshi'?'지우':'태일')+'를 이미 이겼다!'); return; }
+  if(DF2_badgeCount()<4){
+    wtoast('체육관 배지 4개가 필요하다 (현재 '+DF2_badgeCount()+'/4)');
+    return;
+  }
+  if(B.active||W3.locked){ wtoast('지금은 도전할 수 없다'); return; }
+  W3.locked=true;
+  const isP=which==='satoshi';
+  DF2_cinema({tag:isP?'CHAMPION · 불꽃의 증표':'CHAMPION · 용기의 문장',
+    name:isP?'지우':'태일', line:t.intro,
+    chars:[isP?'p25':'d4'], dur:3800, heavy:true})
+    .then(()=>{
+      startBattle3({kind:'champ',enemy:makeMon(t.party[0][0],t.party[0][1]),
+        trainer:{id:which,name:t.name,party:t.party,reward:t.reward,win:t.win},
+        theme:isP?'champ':'sky'});
+      setTimeout(()=>setLog3('<b>'+t.name+'</b>: '+t.intro),700);
+    });
+}
+function DF2_grantBlessing(who){
+  if(!S) return;
+  S.blessings=S.blessings||{};
+  const isP=who==='satoshi';
+  const key=isP?'flame':'courage';
+  if(S.blessings[key]) return;
+  S.blessings[key]=1;
+  writeSave();
+  const t=TRAINERS[who];
+  setTimeout(()=>{
+    DF2_cinemaSeq([
+      {tag:isP?'CHAMPION DEFEATED':'CHAMPION DEFEATED', name:isP?'불꽃의 증표':'용기의 문장',
+       line:'<b>'+(isP?'지우':'태일')+'</b>: '+t.win, chars:[isP?'p25':'d4'], dur:3800, heavy:true},
+      {tag:'결전 준비', name:isP?'불꽃의 저항 +15%':'용기의 힘 +12%',
+       line:isP?'파이널파이어의 불꽃을 견딜 수 있는 <b>불꽃의 증표</b>를 얻었다.'
+              :'파이널파이어의 공격을 버틸 <b>용기의 문장</b>을 얻었다.',
+       chars:[isP?'p6':'d4'], dur:3600}
+    ]).then(()=>{ DF2_checkFinalUnlock(); });
+  },1000);
+}
+function DF2_checkFinalUnlock(){
+  if(!S||!S.flags) return;
+  const ok=!!(S.blessings&&S.blessings.flame&&S.blessings.courage);
+  if(!ok) return;
+  if(S.flags.skyAltar) return;
+  S.flags.skyAltar=true;
+  writeSave();
+  setTimeout(()=>{
+    DF2_cinemaSeq([
+      {tag:'SKY ALTAR · OPEN', name:'고대 신전의 제단이 열린다',
+       line:'불꽃의 증표와 용기의 문장이 맞물리며<br>호수 위로 <b>하늘의 제단</b>이 떠오른다.',
+       chars:['z1'], dur:4200, heavy:true},
+      {tag:'WARNING', name:'파이널파이어', line:'…기다렸다. 네가 진짜 불꽃인지 확인해 보자.',
+       chars:['z1'], dur:3400}
+    ]).then(()=>{ wtoast('🌟 고대 신전 · 하늘의 제단이 열렸다!',3200); });
+  },600);
+}
+
+/* ---------------- 고대 신전 ---------------- */
+function DF2_openTemple(){
+  if(!S) return;
+  const bc=DF2_badgeCount();
+  const bl=S.blessings||{};
+  const won=!!S.flags.fusionWin;
+  const row=(icon,name,ok,txt)=>`<div class="li bossrow">
+    <div class="bicon">${icon}</div>
+    <div class="info"><div class="t">${name} ${ok?'<span class="chip" style="background:#2fb46a">획득</span>':'<span class="chip" style="background:#5a3a44">미획득</span>'}</div>
+    <div class="s">${txt}</div></div></div>`;
+  const canOpen=!!(bl.flame&&bl.courage);
+  openSheet('🏛 고대 신전 · 하늘의 제단',`
+    <div class="hintbox" style="margin-bottom:9px">
+      푸른 호수 한가운데, 두 세계의 불꽃이 만나는 곳.<br>
+      <span class="dim">배지 ${bc}/4 · 결전 준비 ${(bl.flame?1:0)+(bl.courage?1:0)}/2</span></div>
+    <div class="list">
+      ${row('🔥','불꽃의 증표',!!bl.flame,bl.flame?'지우를 이기고 얻었다 · 불꽃 피해 +15%':'챔피언 지우를 이기면 얻는다')}
+      ${row('🐉','용기의 문장',!!bl.courage,bl.courage?'태일을 이기고 얻었다 · 공격 +12%':'챔피언 태일을 이기면 얻는다')}
+      ${row('🌟','파이널파이어',won,won?'격파 완료 · 전설이 파티에 있다':'두 증표가 모두 있어야 결전이 열린다')}
+    </div>
+    <div class="hintbox" style="margin-top:9px">
+      <b>파이널파이어</b> — 불꽃/성염 · 약점 없음 · Lv.44<br>
+      <span class="dim">몬스터볼로는 잡히지 않습니다. 쓰러뜨리면 메인 파트너가 됩니다.</span></div>
+    <button class="df2g-btn ${(canOpen&&!won)?'':'ghost'}" id="df2templeGo" ${(canOpen&&!won)?'':'disabled'}>
+      ${won?'전설을 이미 이겼다':(canOpen?'🔥 파이널파이어 결전':(bc<4?'배지 4개가 필요하다':'증표 2개를 모아라'))}</button>`);
+  const b=document.getElementById('df2templeGo');
+  if(b&&canOpen&&!won) b.onclick=()=>{ closeSheet(); DF2_finalBattle(); };
+}
+function DF2_finalBattle(){
+  if(!S||S.flags.fusionWin){ wtoast('이미 전설을 이겼다! 🌟'); return; }
+  if(!(S.blessings&&S.blessings.flame&&S.blessings.courage)){ wtoast('불꽃의 증표와 용기의 문장이 모두 필요하다'); return; }
+  if(B.active||W3.locked||DF2.cine){ return; }
+  W3.locked=true;
+  DF2_cinemaSeq([
+    {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
+     line:'두 불사조의 그림자가 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
+     chars:['z1'], dur:4200, heavy:true},
+    {tag:'파이널파이어', name:'약점 없음 · Lv.44',
+     line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
+     chars:['z1','p6'], dur:3600}
+  ]).then(()=>{
+    try{ startFusionBattle3(); }
+    catch(e){ logErr('final: '+e.message); W3.locked=false; }
+  });
+}
+
+/* ---------------- 파이널파이어 영입 · 1차 엔딩 ---------------- */
+async function DF2_fusionEnding(){
+  if(!S) return;
+  if(S.flags.ending1) return;
+  S.flags.ending1=true;
+  S.flags.autoCatch=true;
+  S.flags.dexRadar=true;
+  S.followKey='z1';
+  if(!S.party.some(m=>m.key==='z1')){
+    const m=makeMon('z1',44);
+    if(S.party.length<6) S.party.push(m); else S.box.push(m);
+  }
+  S.dex=Array.from(new Set([...(S.dex||[]),'z1']));
+  writeSave(); updateHud3();
+  try{ closeSheet(); }catch(e){}
+  try{ if(W3.partner) setPartnerModel3('z1'); }catch(e){}
+  await DF2_cinemaSeq([
+    {tag:'FINAL BATTLE · CLEAR', name:'파이널파이어',
+     line:'…<b>나의 패배를 인정한다.</b><br>너의 강함을 배우고 싶다.', chars:['z1'], dur:4200, heavy:true},
+    {tag:'파이널파이어', name:'너의 메인 파트너가 되다',
+     line:'두 세계의 불꽃이 하나가 되었다.<br>이제 나는 <b>너와 함께</b> 걷겠다.', chars:['z1','p6'], dur:4000},
+    {tag:'STORY ENDING · 1차', name:'불꽃의 계승자',
+     line:'불꽃의 초원에서 시작된 여행이<br>하늘의 제단에서 완성되었다.<br><b>— 1차 스토리 엔딩 —</b>',
+     chars:['p6','d4'], dur:5200, heavy:true}
+  ]);
+  setTimeout(()=>{
+    openSheet('🌟 파이널파이어 합류',`<div class="bossgift">
+      <div class="bg-title">TRUE PARTNER · POST GAME</div>
+      <div class="bg-name">파이널파이어</div>
+      <div class="bg-desc">메인 파트너로 합류했다!<br><br>
+        📡 <b>도감 레이더</b> — 미보유 몬스터의 스테이지·좌표 안내<br>
+        🟡 <b>자동 포획</b> — 쓰러뜨린 야생 몬스터가 자동으로 도감에 저장<br>
+        ❤️ <b>필드 파트너</b> — 파티 화면에서 언제든 바꿀 수 있다</div>
+      <div class="bg-foot">도감 ${DF2_caughtCount()} / ${DF2_dexTotal()} · 진엔딩은 도감 100%</div></div>`);
+  },1200);
+  try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+}
+
+/* ---------------- 진엔딩 ---------------- */
+function DF2_checkTrueEnding(){
+  if(!S||!S.flags) return;
+  if(S.flags.trueEnd) return;
+  if(!S.flags.ending1) return;
+  if(DF2_caughtCount()<DF2_dexTotal()) return;
+  S.flags.trueEnd=true; writeSave();
+  DF2_trueEnding();
+}
+async function DF2_trueEnding(){
+  try{ closeSheet(); }catch(e){}
+  await DF2_cinemaSeq([
+    {tag:'DEX COMPLETE · 200 / 200', name:'모든 불꽃을 모았다',
+     line:'포켓몬과 디지몬, 두 세계의 모든 몬스터.<br>도감이 마지막 페이지에 닿았다.',
+     chars:['p6','d4'], dur:4600, heavy:true},
+    {tag:'파이널파이어', name:'진짜 엔딩', line:'네가 모은 것은 몬스터가 아니라 <b>여행</b>이었다.',
+     chars:['z1'], dur:3600},
+    {tag:'TRUE ENDING', name:'불꽃은 계속된다',
+     line:'하늘의 제단 너머, 새로운 세계가 열린다.<br><b>— 진엔딩 · TRUE END —</b>',
+     chars:['p6','d4','z1'], dur:6200, heavy:true}
+  ]);
+  S.titles=Array.from(new Set([...(S.titles||[]),'불꽃의 완성자']));
+  writeSave();
+  setTimeout(()=>{
+    openSheet('🏆 진엔딩 · 도감 완성',`<div class="bossgift">
+      <div class="bg-title">TRUE ENDING · 100%</div>
+      <div class="bg-name">불꽃의 완성자</div>
+      <div class="bg-desc">도감 ${DF2_caughtCount()} / ${DF2_dexTotal()} 완성!<br>
+        칭호 「불꽃의 완성자」 획득</div>
+      <div class="bg-foot">1차 엔딩 · 파이널파이어 · 도감 100% 모두 달성 🏆</div></div>`);
+  },900);
+}
+
+/* ---------------- 장소 상호작용 ---------------- */
+const _df2_interact3=interact3;
+interact3=function(){
+  const o=W3.near;
+  if(o){
+    if(o.kind==='df2gym'){ SFX.select(); DF2_startGym(o.gym); return; }
+    if(o.kind==='df2boss'){ SFX.select(); DF2_bossBattle(o.boss); return; }
+    if(o.kind==='df2temple'){ SFX.select(); DF2_openTemple(); return; }
+    if(o.kind==='gamecorner'){ SFX.select(); DF2_openCorner(); return; }
+    if(o.kind==='df2gate'){
+      SFX.select();
+      DF2_cinema({tag:'STAGE 4 · 푸른 호수', name:'고대의 문',
+        line:'푸른 빛이 길을 연다. 호수 너머 <b>고대 신전</b>이 보인다.', chars:['p131'], dur:3000});
+      return;
+    }
+  }
+  return _df2_interact3();
+};
+
+/* 기존 불꽃 체육관 · 챔피언전도 짧은 대면 연출 */
+const _df2_startGymBattle3=startGymBattle3;
+startGymBattle3=function(){
+  if(!S) return;
+  if(S.flags&&S.flags.gym){ wtoast('이미 불꽃배지를 획득했다!'); return; }
+  if(B.active||W3.locked||DF2.cine) return;
+  W3.locked=true;
+  DF2_cinema({tag:'불꽃 체육관', name:'관장 화염', line:TRAINERS.gym.intro, chars:['p126'], dur:3200})
+    .then(()=>{ _df2_startGymBattle3(); });
+};
+const _df2_startChampBattle3=startChampBattle3;
+startChampBattle3=function(){
+  if(!S) return;
+  if(!S.flags.gym){ wtoast('먼저 불꽃 체육관을 깨자!'); return; }
+  if(S.flags.champ){ wtoast('이미 챔피언이다! 🏆'); return; }
+  if(B.active||W3.locked||DF2.cine) return;
+  W3.locked=true;
+  DF2_cinema({tag:'챔피언의 탑', name:'챔피언 뮤',
+    line:'전설의 불꽃과 디지털의 심장이 만나는 곳. 마지막 대결이다!',
+    chars:['p6'], dur:3200}).then(()=>{ _df2_startChampBattle3(); });
+};
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 50_minigames (🎮 게임코너 5종)
+   ① 호수 낚시 ② 파트너 훈련 ③ 코인 럭키 캡슐 ④ 포켓몬 오목 ⑤ 디지몬 훌라
+   ===================================================================== */
+DF2.gameToken=0;
+
+function DF2_gFrame(title,html){
+  DF2.gameToken++;
+  openSheet(title,html);
+  return DF2.gameToken;
+}
+function DF2_reward(coins,msg){
+  if(coins>0){ S.coins=(S.coins||0)+coins; }
+  writeSave(); updateHud3();
+  try{ SFX&&SFX.coin&&SFX.coin(); }catch(e){}
+  return msg||('🪙 '+coins+' 코인 획득!');
+}
+
+DF2_openCorner=function(){
+  openSheet('🎮 게임코너',`
+    <div class="hintbox" style="margin-bottom:9px">호수 마을의 오락실. 이기면 코인과 아이템을 받습니다.
+      <br><span class="dim">🪙 보유 ${S.coins}</span></div>
+    <div class="df2g-grid">
+      <button class="df2g-card" data-g="fish"><div class="ic">🎣</div><div class="nm">호수 낚시</div>
+        <div class="ds">타이밍에 맞춰 물고기를 낚는다</div><small>무료</small></button>
+      <button class="df2g-card" data-g="train"><div class="ic">⚡</div><div class="nm">파트너 훈련</div>
+        <div class="ds">정확한 타이밍으로 경험치</div><small>무료</small></button>
+      <button class="df2g-card" data-g="capsule"><div class="ic">🎰</div><div class="nm">럭키 캡슐</div>
+        <div class="ds">100 코인으로 대박 노리기</div><small>100🪙</small></button>
+      <button class="df2g-card" data-g="gomoku"><div class="ic">⚫⚪</div><div class="nm">포켓몬 오목</div>
+        <div class="ds">몬스터볼 돌로 AI와 대결</div><small>승리 2000🪙</small></button>
+      <button class="df2g-card" data-g="hula" style="grid-column:1/-1"><div class="ic">🃏</div><div class="nm">디지몬 훌라</div>
+        <div class="ds">7장으로 3장 같은 숫자 + 4장 같은 무늬 연속을 완성해 훌라!</div><small>승리 1500🪙</small></button>
+    </div>`);
+  document.querySelectorAll('#sheetBody [data-g]').forEach(b=>b.onclick=()=>{
+    SFX.select();
+    const g=b.dataset.g;
+    if(g==='fish') DF2_g_fish();
+    else if(g==='train') DF2_g_train();
+    else if(g==='capsule') DF2_g_capsule();
+    else if(g==='gomoku') DF2_g_gomoku();
+    else DF2_g_hula();
+  });
+};
+
+/* ---------------- 공통: 타이밍 바 ---------------- */
+function DF2_gTiming(title,opts){
+  const o=Object.assign({rounds:3,zone:[40,60],speed:74,label:'낚아채기!',okMsg:'성공!'},opts||{});
+  const tok=DF2_gFrame(title,`
+    <div class="df2g-stage">
+      <div class="df2g-hud"><span>ROUND <b id="df2gr">1</b> / ${o.rounds}</span>
+        <span>성공 <b id="df2gh">0</b></span></div>
+      <div id="df2gbar" style="position:relative;height:40px;border-radius:10px;overflow:hidden;
+        background:linear-gradient(180deg,#1a2a3a,#0d1620);border:1px solid rgba(255,150,80,.3)">
+        <div id="df2gzone" style="position:absolute;top:0;bottom:0;left:${o.zone[0]}%;width:${o.zone[1]-o.zone[0]}%;
+          background:linear-gradient(180deg,#8bf5b0,#2fb46a);opacity:.85"></div>
+        <div id="df2gmark" style="position:absolute;top:-2px;bottom:-2px;width:5px;background:#fff;
+          box-shadow:0 0 10px #fff;border-radius:3px"></div>
+      </div>
+      <div class="df2g-msg" id="df2gmsg">움직이는 막대를 초록 구간에 맞춰 멈추세요!</div>
+      <button class="df2g-btn" id="df2gbtn">${o.label}</button>
+      <button class="df2g-btn ghost" id="df2gback">게임코너로</button>
+    </div>`);
+  const bar=document.getElementById('df2gbar'), mark=document.getElementById('df2gmark');
+  const msg=document.getElementById('df2gmsg'), btn=document.getElementById('df2gbtn');
+  const rEl=document.getElementById('df2gr'), hEl=document.getElementById('df2gh');
+  document.getElementById('df2gback').onclick=()=>DF2_openCorner();
+  let pos=0,dir=1,round=1,hits=0,alive=true,locked=false;
+  const speed=o.speed;
+  let last=performance.now();
+  const step=(ts)=>{
+    if(tok!==DF2.gameToken||!document.body.contains(bar)){ alive=false; return; }
+    const dt=Math.min(0.06,(ts-last)/1000); last=ts;
+    if(!locked){
+      pos+=dir*speed*dt;
+      if(pos>100){pos=100;dir=-1;} if(pos<0){pos=0;dir=1;}
+      mark.style.left=pos+'%';
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+  btn.onclick=()=>{
+    if(!alive||locked) return;
+    locked=true;
+    const inZone=pos>=o.zone[0]&&pos<=o.zone[1];
+    const perfect=Math.abs(pos-(o.zone[0]+o.zone[1])/2)<4;
+    if(inZone){
+      hits++;
+      SFX&&SFX.success&&SFX.success();
+      msg.innerHTML=(perfect?'✨ 완벽! ':'')+o.okMsg;
+      if(o.onHit) try{ o.onHit(perfect,msg); }catch(e){}
+    }else{
+      SFX&&SFX.fail&&SFX.fail();
+      msg.innerHTML='아쉽다… 구간을 벗어났다!';
+    }
+    if(hEl) hEl.textContent=hits;
+    setTimeout(()=>{
+      if(tok!==DF2.gameToken||!alive) return;
+      round++;
+      if(round>o.rounds){ DF2_gTimingEnd(tok,o,hits); return; }
+      if(rEl) rEl.textContent=round;
+      /* 난이도: 구간이 조금씩 좁아지고 빨라짐 */
+      const w=Math.max(10,(o.zone[1]-o.zone[0])-round*2);
+      const c=50+(Math.random()*30-15);
+      const z0=Math.max(2,Math.min(98-w,c-w/2));
+      document.getElementById('df2gzone').style.left=z0+'%';
+      document.getElementById('df2gzone').style.width=w+'%';
+      o.zone=[z0,z0+w];
+      locked=false;
+      msg.textContent='다음 라운드!';
+    },760);
+  };
+  return tok;
+}
+function DF2_gTimingEnd(tok,o,hits){
+  const max=o.rounds;
+  let coins=0, txt='';
+  if(hits>=3) coins=o.prize3||900;
+  else if(hits===2) coins=o.prize2||420;
+  else if(hits===1) coins=o.prize1||150;
+  if(coins) txt=DF2_reward(coins);
+  const extra=(o.onEnd?o.onEnd(hits)||'':'');
+  openSheet(o.title||'결과',`<div class="bossgift">
+    <div class="bg-title">RESULT</div>
+    <div class="bg-name">${hits} / ${max} 성공</div>
+    <div class="bg-desc">${coins?('🪙 '+coins+' 코인 획득!'):'코인을 얻지 못했다…'}<br>${extra||''}</div>
+    <div class="bg-foot">게임코너에 다시 도전할 수 있습니다</div></div>
+    <button class="df2g-btn" id="df2gagain">한 번 더</button>
+    <button class="df2g-btn ghost" id="df2gback2">게임코너로</button>`);
+  document.getElementById('df2gagain').onclick=()=>o.restart();
+  document.getElementById('df2gback2').onclick=()=>DF2_openCorner();
+}
+
+/* ---------------- ① 호수 낚시 ---------------- */
+DF2_g_fish=function(){
+  DF2_gTiming('🎣 호수 낚시',{
+    rounds:3, zone:[36,62], speed:70, label:'낚아채기!', okMsg:'물고기가 걸렸다!',
+    prize1:150, prize2:450, prize3:1100, title:'🎣 낚시 결과',
+    restart:()=>DF2_g_fish(),
+    onEnd:(hits)=>{
+      if(!hits) return '';
+      const zi=clamp(zoneAt3(W3.pz),0,ZONES3.length-1);
+      const keys=DF2_WATER_ROAMERS.map(d=>d.keys).flat();
+      const got=[];
+      for(let i=0;i<hits;i++){
+        const k=pick(keys);
+        if(!(S.dex||[]).includes(k)){
+          S.dex.push(k); got.push(spName(k));
+          if(S.party.length<6) S.party.push(makeMon(k,wildLv3(zi,0))); else S.box.push(makeMon(k,wildLv3(zi,0)));
+        }
+      }
+      writeSave();
+      try{ DF2_checkDexRewards(); }catch(e){}
+      return got.length?('🎣 새로 낚은 몬스터: <b>'+got.join(', ')+'</b>'):'이미 도감에 있는 몬스터만 낚였다.';
+    }
+  });
+};
+
+/* ---------------- ② 파트너 훈련 ---------------- */
+DF2_g_train=function(){
+  DF2_gTiming('⚡ 파트너 훈련',{
+    rounds:4, zone:[42,58], speed:88, label:'타이밍!', okMsg:'파트너가 빛났다!',
+    prize1:120, prize2:380, prize3:760, title:'⚡ 훈련 결과',
+    restart:()=>DF2_g_train(),
+    onEnd:(hits)=>{
+      const m=S.party&&S.party[0]; if(!m||!hits) return '';
+      const per=Math.round(expNeed(m.lvl)*0.28);
+      let lines=[];
+      for(let i=0;i<hits;i++){
+        const r=gainExp(m,per);
+        lines.push('EXP +'+per+(r.levels?' → Lv.'+m.lvl:''));
+      }
+      writeSave(); updateHud3();
+      return '<b>'+spName(m.key)+'</b> '+lines.join(' · ');
+    }
+  });
+};
+
+/* ---------------- ③ 코인 럭키 캡슐 ---------------- */
+DF2_g_capsule=function(){
+  const tok=DF2_gFrame('🎰 코인 럭키 캡슐',`
+    <div class="df2g-stage">
+      <div class="df2g-hud"><span>🪙 <b id="df2gcoin">${S.coins}</b></span><span>1회 100 코인</span></div>
+      <div id="df2greels" style="display:flex;gap:6px;justify-content:center;margin:8px 0">
+        ${[0,1,2].map(i=>`<div class="df2g-reel" id="df2grl${i}" style="width:70px;height:76px;border-radius:12px;
+          background:linear-gradient(160deg,#2a1208,#12060a);border:2px solid #ffb347;display:grid;place-items:center;
+          font-size:30px">❔</div>`).join('')}
+      </div>
+      <div class="df2g-msg" id="df2gmsg">캡슐을 돌려 행운을 노려 보세요!</div>
+      <button class="df2g-btn" id="df2gspin">🎰 캡슐 돌리기 (100🪙)</button>
+      <button class="df2g-btn ghost" id="df2gback">게임코너로</button>
+    </div>`);
+  document.getElementById('df2gback').onclick=()=>DF2_openCorner();
+  const msg=document.getElementById('df2gmsg'), coinEl=document.getElementById('df2gcoin');
+  const prizes=[
+    {w:26,icon:'🪙',name:'코인 60',coins:60},
+    {w:22,icon:'🧪',name:'상처약',item:'potion'},
+    {w:16,icon:'⚪',name:'몬스터볼 3',item:'ball',n:3},
+    {w:12,icon:'🪙',name:'코인 250',coins:250},
+    {w:9,icon:'🔵',name:'수퍼볼 2',item:'superball',n:2},
+    {w:7,icon:'💉',name:'고급상처약',item:'superpotion'},
+    {w:5,icon:'🟣',name:'하이퍼볼',item:'hyperball'},
+    {w:2,icon:'🍬',name:'불꽃사탕',item:'candy'},
+    {w:0.7,icon:'🟡',name:'마스터볼!',item:'masterball'},
+    {w:0.3,icon:'🪙',name:'코인 3000!',coins:3000}
+  ];
+  const roll=()=>{
+    let tot=0; prizes.forEach(p=>tot+=p.w);
+    let r=Math.random()*tot;
+    for(const p of prizes){ r-=p.w; if(r<=0) return p; }
+    return prizes[0];
+  };
+  const spin=document.getElementById('df2gspin');
+  spin.onclick=()=>{
+    if(S.coins<100){ msg.innerHTML='코인이 부족하다 (100 필요)'; return; }
+    S.coins-=100; coinEl.textContent=S.coins; writeSave(); updateHud3();
+    spin.disabled=true; msg.textContent='두구두구…';
+    SFX&&SFX.coin&&SFX.coin();
+    const res=roll();
+    const icons=['🪙','🧪','⚪','🟡','🔵','🟣','🍬','✨'];
+    let n=0;
+    const iv=setInterval(()=>{
+      if(tok!==DF2.gameToken||!document.body.contains(spin)){ clearInterval(iv); return; }
+      for(let i=0;i<3;i++){
+        const el=document.getElementById('df2grl'+i);
+        if(el) el.textContent=icons[Math.floor(Math.random()*icons.length)];
+      }
+      n++;
+      if(n>16){
+        clearInterval(iv);
+        [0,1,2].forEach(i=>{ const el=document.getElementById('df2grl'+i); if(el) el.textContent=res.icon; });
+        let txt=res.name;
+        if(res.coins){ S.coins+=res.coins; coinEl.textContent=S.coins; }
+        if(res.item){ addItem(res.item,res.n||1); txt+=' 획득!' }
+        writeSave(); updateHud3();
+        msg.innerHTML='<b>'+res.icon+' '+txt+'</b>';
+        try{ res.coins>1000||res.item==='masterball'?SFX&&SFX.big&&SFX.big():SFX&&SFX.success&&SFX.success(); }catch(e){}
+        spin.disabled=false;
+      }
+    },90);
+  };
+};
+
+/* ---------------- ④ 포켓몬 오목 ---------------- */
+DF2_g_gomoku=function(){
+  const N=11, NEED=5;
+  const tok=DF2_gFrame('⚫⚪ 포켓몬 오목',`
+    <div class="df2g-stage">
+      <div class="df2g-hud"><span>나 <b>⚫ 몬스터볼</b></span><span id="df2gturn">내 차례</span><span>AI <b>🔵</b></span></div>
+      <div class="df2g-gomoku" id="df2gboard"></div>
+      <div class="df2g-msg" id="df2gmsg">먼저 5개를 이어 놓으면 승리! (돌을 놓으면 AI가 바로 대응합니다)</div>
+      <button class="df2g-btn ghost" id="df2grestart">다시 두기</button>
+      <button class="df2g-btn ghost" id="df2gback">게임코너로</button>
+    </div>`);
+  document.getElementById('df2gback').onclick=()=>DF2_openCorner();
+  const boardEl=document.getElementById('df2gboard'), msg=document.getElementById('df2gmsg');
+  const turnEl=document.getElementById('df2gturn');
+  let bd=new Array(N*N).fill(0); /* 0 empty, 1 player, 2 ai */
+  let over=false, lastIdx=-1, busy=false;
+  const dirs=[[1,0],[0,1],[1,1],[1,-1]];
+  function runLen(i,who,dx,dy){
+    const x=i%N, y=Math.floor(i/N);
+    let c=0;
+    let px=x+dx, py=y+dy;
+    while(px>=0&&px<N&&py>=0&&py<N&&bd[py*N+px]===who){ c++; px+=dx; py+=dy; }
+    px=x-dx; py=y-dy;
+    while(px>=0&&px<N&&py>=0&&py<N&&bd[py*N+px]===who){ c++; px-=dx; py-=dy; }
+    return c+1;
+  }
+  function winCheck(i,who){
+    for(const [dx,dy] of dirs){ if(runLen(i,who,dx,dy)>=NEED) return true; }
+    return false;
+  }
+  function scoreCell(i,who){
+    let s=0;
+    for(const [dx,dy] of dirs){
+      const l=runLen(i,who,dx,dy);
+      s+=l>=5?1e6:(l===4?6000:(l===3?520:(l===2?48:4)));
+    }
+    return s;
+  }
+  function aiMove(){
+    let best=-1,bs=-1e9;
+    for(let i=0;i<N*N;i++){
+      if(bd[i]) continue;
+      /* 주변에 돌이 있어야 후보 */
+      let near=false;
+      for(let dy=-2;dy<=2&&!near;dy++)for(let dx=-2;dx<=2;dx++){
+        const x=i%N+dx, y=Math.floor(i/N)+dy;
+        if(x<0||x>=N||y<0||y>=N) continue;
+        if(bd[y*N+x]){ near=true; break; }
+      }
+      if(!near&&bd.some(v=>v)) continue;
+      const mine=scoreCell(i,2), theirs=scoreCell(i,1);
+      const v=mine*1.08+theirs*1.0+Math.random()*6;
+      if(v>bs){ bs=v; best=i; }
+    }
+    if(best<0){ /* 첫 수 */ for(let i=0;i<N*N;i++) if(!bd[i]){ best=i; break; } }
+    return best;
+  }
+  function render(){
+    boardEl.innerHTML='';
+    for(let i=0;i<N*N;i++){
+      const c=document.createElement('div');
+      c.className='df2g-gcell';
+      if(bd[i]){
+        const s=document.createElement('button');
+        s.className='df2g-stone '+(bd[i]===1?'b':'w')+(i===lastIdx?' last':'');
+        s.disabled=true;
+        c.appendChild(s);
+      }else{
+        const s=document.createElement('button');
+        s.className='df2g-stone';
+        s.style.background='transparent'; s.style.width='100%'; s.style.height='100%';
+        s.onclick=()=>place(i);
+        c.appendChild(s);
+      }
+      boardEl.appendChild(c);
+    }
+  }
+  function finish(win){
+    over=true;
+    const coins=win?2000:0;
+    let extra='';
+    if(win){
+      DF2_reward(coins);
+      if(Math.random()<0.35){ addItem('masterball',1); extra='🟡 마스터볼도 얻었다!'; }
+      writeSave(); updateHud3();
+      try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+    }else{
+      try{ SFX&&SFX.fail&&SFX.fail(); }catch(e){}
+    }
+    msg.innerHTML=win?'<b>승리!</b> ⚫ 5개를 이었다! 🪙 +2000 '+(extra?'<br>'+extra:''):
+      '<b>AI 승리…</b> 다시 도전해 보자.';
+    turnEl.textContent='끝';
+  }
+  function place(i){
+    if(over||busy||bd[i]||tok!==DF2.gameToken) return;
+    bd[i]=1; lastIdx=i; render();
+    if(winCheck(i,1)){ finish(true); return; }
+    busy=true; turnEl.textContent='AI 생각 중…';
+    setTimeout(()=>{
+      if(tok!==DF2.gameToken||!document.body.contains(boardEl)) return;
+      const ai=aiMove();
+      if(ai>=0){ bd[ai]=2; lastIdx=ai; }
+      render(); busy=false; turnEl.textContent='내 차례';
+      if(ai>=0&&winCheck(ai,2)){ finish(false); return; }
+    },320);
+  }
+  document.getElementById('df2grestart').onclick=()=>DF2_g_gomoku();
+  render();
+};
+
+/* ---------------- ⑤ 디지몬 훌라 ---------------- */
+DF2_g_hula=function(){
+  const SUITS=[
+    {id:'fire',icon:'🔥',name:'불꽃',red:true},
+    {id:'water',icon:'💧',name:'물',red:false},
+    {id:'grass',icon:'🌿',name:'풀',red:false},
+    {id:'elec',icon:'⚡',name:'전기',red:true}
+  ];
+  const RANKS=[1,2,3,4,5,6,7,8,9,10];
+  const rName=r=>r===1?'A':(r===10?'10':String(r));
+  const buildDeck=()=>{
+    const d=[];
+    SUITS.forEach(s=>RANKS.forEach(r=>d.push({s:s.id,r:r})));
+    for(let i=d.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [d[i],d[j]]=[d[j],d[i]]; }
+    return d;
+  };
+  let deck=buildDeck(), discard=[];
+  let my=[], ai=[];
+  for(let i=0;i<7;i++){ my.push(deck.pop()); ai.push(deck.pop()); }
+  let drawn=null;      /* 이번 턴에 뽑은 카드(손패에 포함) */
+  let phase='draw';    /* draw | discard */
+  let over=false, busy=false, sel=-1;
+  const suitOf=id=>SUITS.find(s=>s.id===id)||SUITS[0];
+
+  const tok=DF2_gFrame('🃏 디지몬 훌라',`
+    <div class="df2g-stage">
+      <div class="df2g-hud"><span>🃏 덱 <b id="df2gdeckn">0</b></span><span>버린 패 <b id="df2gdiscn">0</b></span><span id="df2gturn">내 차례</span></div>
+      <div class="df2g-rule"><b>훌라 규칙</b> · 7장 중 <b>같은 숫자 3장</b> + <b>같은 무늬 연속 4장</b>(A~10)을 만들면 훌라!
+        덱이나 버린 패에서 한 장 뽑고 → 한 장 버리세요. 조건을 채우면 <b>훌라 선언</b>으로 승리.</div>
+      <div style="font-size:9.5px;color:#c9a190;margin:8px 0 2px">AI 손패 <span id="df2gain">7</span>장</div>
+      <div class="df2g-hand" id="df2ghand"></div>
+      <div class="df2g-deckrow">
+        <button class="df2g-deck" id="df2gdrawdeck" title="덱에서 뽑기">🂠</button>
+        <button class="df2g-deck" id="df2gdrawdisc" title="버린 패 가져오기" style="opacity:.9">♻️</button>
+        <button class="df2g-pick" id="df2ghula">훌라 선언!</button>
+      </div>
+      <div class="df2g-msg" id="df2gmsg">덱에서 카드를 뽑아 시작하세요.</div>
+      <button class="df2g-btn ghost" id="df2gback">게임코너로</button>
+    </div>`);
+  document.getElementById('df2gback').onclick=()=>DF2_openCorner();
+  const handEl=document.getElementById('df2ghand'), msg=document.getElementById('df2gmsg');
+  const turnEl=document.getElementById('df2gturn');
+  document.getElementById('df2gdrawdeck').onclick=()=>draw('deck');
+  document.getElementById('df2gdrawdisc').onclick=()=>draw('disc');
+  document.getElementById('df2ghula').onclick=()=>declare();
+
+  function isRun(cards){
+    if(!cards||cards.length<4) return false;
+    if(cards.length>4) return false;
+    const s=cards[0].s;
+    if(!cards.every(c=>c.s===s)) return false;
+    const rs=cards.map(c=>c.r).sort((a,b)=>a-b);
+    if(rs[rs.length-1]>10) return false;
+    for(let i=1;i<rs.length;i++) if(rs[i]!==rs[i-1]+1) return false;
+    return true;
+  }
+  function hasHula(hand){
+    /* 같은 숫자 3장을 고른 뒤 남은 4장이 같은 무늬 연속인지 검사 */
+    for(let a=0;a<hand.length;a++)for(let b=a+1;b<hand.length;b++)for(let c=b+1;c<hand.length;c++){
+      if(hand[a].r!==hand[b].r||hand[b].r!==hand[c].r) continue;
+      const rest=hand.filter((_,i)=>i!==a&&i!==b&&i!==c);
+      if(rest.length===4&&isRun(rest)) return {tri:hand[a].r,rest};
+    }
+    return null;
+  }
+  function render(){
+    handEl.innerHTML='';
+    my.forEach((c,i)=>{
+      const su=suitOf(c.s);
+      const el=document.createElement('button');
+      el.className='df2g-pcard'+(su.red?' red':'')+(sel===i?' sel':'');
+      el.innerHTML=`<span>${rName(c.r)}</span><span class="st">${su.icon}</span>`;
+      el.onclick=()=>{ sel=i; render(); if(phase==='discard') discardAt(i); };
+      handEl.appendChild(el);
+    });
+    document.getElementById('df2gdeckn').textContent=deck.length;
+    document.getElementById('df2gdiscn').textContent=discard.length;
+    document.getElementById('df2gain').textContent=ai.length;
+    document.getElementById('df2gdrawdeck').style.opacity=phase==='draw'?1:.4;
+    document.getElementById('df2gdrawdisc').style.opacity=(phase==='draw'&&discard.length)?1:.4;
+    const h=hasHula(my);
+    document.getElementById('df2ghula').style.display=h?'block':'none';
+  }
+  function draw(from){
+    if(over||busy||phase!=='draw') return;
+    if(from==='deck'){
+      if(!deck.length){ msg.textContent='덱이 비었다. 다시 시작하자.'; return; }
+      my.push(deck.pop());
+    }else{
+      if(!discard.length){ msg.textContent='버린 패가 없다.'; return; }
+      my.push(discard.pop());
+    }
+    phase='discard'; sel=-1; 
+    msg.innerHTML='카드를 뽑았다. 버릴 카드를 <b>한 장</b> 고르세요.'+(hasHula(my)?' <b>훌라 선언</b>이 가능하다!':'');
+    SFX&&SFX.click&&SFX.click();
+    render();
+  }
+  function discardAt(i){
+    if(over||busy||phase!=='discard') return;
+    const c=my.splice(i,1)[0];
+    discard.push(c);
+    sel=-1; phase='draw';
+    msg.textContent='버렸다. AI 차례…';
+    render();
+    setTimeout(aiTurn,520);
+  }
+  function declare(){
+    if(over||busy) return;
+    const h=hasHula(my);
+    if(!h){ msg.textContent='아직 훌라가 아니다!'; return; }
+    over=true; busy=false;
+    DF2_reward(1500);
+    if(Math.random()<0.4){ addItem('superpotion',1); }
+    writeSave(); updateHud3();
+    try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+    msg.innerHTML='<b>훌라!</b> 🃏 '+rName(h.tri)+' 3장 + 연속 4장 완성! 🪙 +1500';
+    turnEl.textContent='승리';
+    render();
+  }
+  function aiTurn(){
+    if(over||tok!==DF2.gameToken||!document.body.contains(handEl)) return;
+    if(!deck.length){ msg.textContent='덱이 비었다. 다시 시작하자.'; return; }
+    ai.push(deck.pop());
+    const h=hasHula(ai);
+    if(h&&Math.random()<0.86){
+      over=true;
+      try{ SFX&&SFX.fail&&SFX.fail(); }catch(e){}
+      msg.innerHTML=`<b>AI 훌라!</b> 아쉽다… 다시 도전!
+        <button class="df2g-btn" id="df2gagain2" style="margin-top:8px">한 번 더</button>`;
+      turnEl.textContent='패배';
+      const b=document.getElementById('df2gagain2'); if(b) b.onclick=()=>DF2_g_hula();
+      return;
+    }
+    /* 가장 쓸모없는 카드 버리기: 같은 숫자·연속 가능성이 낮은 카드 */
+    const useful=(card,hand)=>{
+      let sc=0;
+      hand.forEach(o=>{ if(o===card) return;
+        if(o.r===card.r) sc+=6;
+        if(o.s===card.s&&Math.abs(o.r-card.r)<=2) sc+=4;
+      });
+      sc+=card.r<=10?1:0;
+      return sc;
+    };
+    let wi=0, ws=1e9;
+    ai.forEach((c,i)=>{ const s=useful(c,ai)+Math.random()*2; if(s<ws){ws=s;wi=i;} });
+    const c=ai.splice(wi,1)[0];
+    discard.push(c);
+    phase='draw'; msg.textContent='내 차례! 덱이나 버린 패에서 뽑으세요.';
+    turnEl.textContent='내 차례';
+    render();
+  }
+  if(!deck.length) deck=buildDeck();
+  render();
+};
+
+/* =====================================================================
+   디지파이어 2차 대개편 — 60_hooks (저장 이관 · HUD 연결 · 부팅)
+   ===================================================================== */
+
+/* ---------------- 저장 데이터 이관 ---------------- */
+function DF2_migrate(){
+  if(!S) return;
+  S.bag=S.bag||{ball:5,superball:0,hyperball:0,potion:2,superpotion:0,candy:1};
+  S.box=S.box||[];
+  S.flags=S.flags||{};
+  S.badges=S.badges||{};
+  S.visited=S.visited||{};
+  S.zonesSeen=S.zonesSeen||{};
+  S.blessings=S.blessings||{};
+  S.dexTiers=S.dexTiers||[];
+  S.titles=S.titles||[];
+  S.dex=S.dex||[];
+  /* 기존 진행 → 새 체계 */
+  if(S.flags.gym) S.badges.fire=1;
+  if(S.flags.satoshiWin) S.blessings.flame=1;
+  if(S.flags.taichiWin) S.blessings.courage=1;
+  if(S.blessings.flame&&S.blessings.courage) S.flags.skyAltar=true;
+  if(S.flags.fusionWin){
+    S.flags.ending1=true; S.flags.autoCatch=true; S.flags.dexRadar=true;
+    if(!S.followKey&&S.party&&S.party.some(m=>m.key==='z1')) S.followKey='z1';
+  }
+  if(S.dexBuff==null||S.dexBuff===0){
+    let b=0;
+    DF2_MILESTONES.forEach(ms=>{ if(S.dexTiers.includes(ms.n)) b=Math.max(b,ms.buff); });
+    S.dexBuff=b;
+  }
+  /* 스타터/파티 정합 */
+  if(S.party&&S.party.length){
+    S.party.forEach(m=>{ if(typeof repairMoves==='function'){ try{ repairMoves(m); }catch(e){} } });
+  }
+  if(!S.followKey&&S.party&&S.party[0]) S.followKey=S.party[0].key;
+}
+
+/* ---------------- 월드 진입 훅 ---------------- */
+const _df2_enterWorld3=enterWorld3;
+enterWorld3=function(fromSave){
+  try{ DF2_migrate(); }catch(e){ logErr('migrate: '+e.message); }
+  const r=_df2_enterWorld3(fromSave);
+  try{ DF2_initWorld(); }catch(e){ logErr('df2world: '+e.message); }
+  try{
+    if(W3.partner){ const k=DF2.partnerKey(); if(k) setPartnerModel3(k); }
+  }catch(e){}
+  return r;
+};
+
+/* ---------------- HUD 버튼 ---------------- */
+function DF2_wireHud(){
+  const bm=document.getElementById('btnMap');
+  if(bm) bm.onclick=()=>{ SFX&&SFX.click&&SFX.click(); openMap3(); };
+  const bg=document.getElementById('btnGuide');
+  if(bg){
+    bg.innerHTML='📖 가이드';
+    bg.onclick=()=>{ SFX&&SFX.click&&SFX.click(); openGuide3('basic'); };
+  }
+  const prow=document.querySelector('#scrWorld .wright .prow:last-child');
+  if(prow&&!document.getElementById('btnGame')){
+    const b=document.createElement('button');
+    b.className='pill mini'; b.id='btnGame'; b.textContent='🎮';
+    b.onclick=()=>{ SFX&&SFX.click&&SFX.click(); DF2_openCorner(); };
+    prow.appendChild(b);
+  }
+  try{ DF2_uiBattle(); }catch(e){}
+}
+
+/* ---------------- 부팅 ---------------- */
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    try{
+      DF2_migrate();
+      DF2_wireHud();
+      if(W3.scene) DF2_initWorld();
+      DF2_checkFinalUnlock();
+    }catch(e){ logErr('df2boot: '+e.message); }
+  },500);
+});
+
+/* 최초 실행(스타터 선택)에서도 새 필드를 갖도록 */
+const _df2_startNewGame3=startNewGame3;
+startNewGame3=function(i){
+  _df2_startNewGame3(i);
+  try{ DF2_migrate(); }catch(e){}
+};
+const _df2_wireStarter3=wireStarter3;
+wireStarter3=function(){
+  _df2_wireStarter3();
+  const btn=document.getElementById('btnPick');
+  if(!btn) return;
+  const old=btn.onclick;
+  btn.onclick=()=>{
+    old&&old();
+    try{
+      if(S){ DF2_migrate(); if(!S.followKey) S.followKey=S.starter; writeSave(); }
+    }catch(e){}
+  };
+};
+
 </script>
 
 <script>
