@@ -10095,10 +10095,10 @@ const DF3={
 .df3srow{padding:7px 8px;border-radius:10px;background:rgba(0,0,0,.22);margin-top:5px}
 .df3sh{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-size:10px;font-weight:900;color:#ffd9b0}
 .df3snum{font-size:9px;font-weight:800;color:#c9a190;white-space:nowrap}
-.df3sbars{display:flex;gap:8px;margin-top:4px}
-.df3sbar{flex:1;display:flex;align-items:center;gap:4px;min-width:0}
-.df3sbar>span{font-size:8px;line-height:1}
-.df3sbar .dp-bar{flex:1;margin:0}
+.df3sbars{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.df3sbar{display:flex;align-items:center;gap:5px;min-width:0}
+.df3sbar>span{flex:0 0 auto;font-size:8.5px;line-height:1;width:34px;text-align:left}
+.df3sbar .dp-bar{flex:1 1 auto;min-width:0;margin:0}
 .dexcell.met{filter:saturate(.5) brightness(.82);border-color:rgba(255,210,74,.45)!important;opacity:.95}
 .dexcell .dtag{position:absolute;right:3px;top:2px;line-height:1}
 .dexcell .dtag.got{background:#2fb46a;color:#04120a}
@@ -10245,11 +10245,11 @@ DF3_migrate=function(){
 
 /* ---------------- 칭호 정의 ---------------- */
 const DF3_CATS=[
-  {id:'pk',   label:'🦅 포켓몬',  title:'포켓몬 포획'},
-  {id:'dg',   label:'🔥 디지몬',  title:'디지몬 포획'},
-  {id:'all',  label:'🌍 전체',    title:'전체 포획'},
-  {id:'story',label:'📖 스토리',  title:'스토리 · 업적'},
-  {id:'dex',  label:'🏅 도감',    title:'도감 달성'}
+  {id:'pk',   label:'🦅', title:'포켓몬 포획'},
+  {id:'dg',   label:'🔥', title:'디지몬 포획'},
+  {id:'all',  label:'🌍', title:'전체 포획'},
+  {id:'story',label:'📖', title:'스토리 · 업적'},
+  {id:'dex',  label:'🏅', title:'도감 달성'}
 ];
 const DF3_T=[
   /* 포켓몬 포획 수 */
