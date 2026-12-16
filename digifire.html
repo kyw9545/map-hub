@@ -11148,9 +11148,15 @@ DF3_signTexture=function(lines,o){
   c.lineWidth=o.lw||9; c.strokeStyle=o.bd||'#ffb347'; c.stroke();
   if(o.glow){ c.lineWidth=3; c.strokeStyle=o.glow; c.stroke(); }
   const n=lines.length;
+  const FONT='px "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif';
   lines.forEach(function(L,i){
-    const fs=L.size||(i===0?96:58);
-    c.font='900 '+fs+'px "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif';
+    let fs=L.size||(i===0?96:58);
+    c.font='900 '+fs+FONT;
+    try{
+      const tw=c.measureText(L.t).width;
+      const maxW=W*0.90;
+      if(tw&&tw>maxW){ fs=Math.max(16,Math.floor(fs*maxW/tw)); c.font='900 '+fs+FONT; }
+    }catch(e){}
     c.textAlign='center'; c.textBaseline='middle';
     c.shadowColor='rgba(0,0,0,.6)'; c.shadowBlur=12;
     c.fillStyle=L.color||(i===0?(o.fg||'#fff3d8'):(o.accent||'#ffd24a'));
@@ -11191,7 +11197,7 @@ DF3.emojiSprite=function(ch,size,x,y,z,color){
 
 /* ---------- ① 회복의 샘 ---------- */
 DF3_buildFountain=function(g){
-  const stone=matStd(0xb9c9d8,{rough:.72}), stone2=matStd(0x93a7b8,{rough:.8});
+  const stone=matStd(0x93a9bd,{rough:.74}), stone2=matStd(0x7fb6cf,{rough:.6,emissive:0x1d6f92,emissiveIntensity:.25});
   /* 광장 바닥 */
   const plaza=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.0,0.34,38),matStd(0xc6d3de,{rough:.92}));
   plaza.position.y=0.17; plaza.receiveShadow=true; g.add(plaza);
@@ -11204,12 +11210,13 @@ DF3_buildFountain=function(g){
   rim.rotation.x=Math.PI/2; rim.position.y=1.12; g.add(rim);
   /* 수면 */
   const water=new THREE.Mesh(new THREE.CircleGeometry(3.34,38),
-    new THREE.MeshBasicMaterial({color:0x45c2f0,transparent:true,opacity:.9}));
+    new THREE.MeshBasicMaterial({color:0x1f8fe0,transparent:true,opacity:.96}));
   water.rotation.x=-Math.PI/2; water.position.y=1.1; g.add(water);
   const water2=new THREE.Mesh(new THREE.RingGeometry(1.2,3.2,36),
     new THREE.MeshBasicMaterial({color:0xa9ecff,transparent:true,opacity:.45,
       side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
   water2.rotation.x=-Math.PI/2; water2.position.y=1.12; g.add(water2);
+  g.add(DF3.glowSprite('rgba(110,220,255,.9)',11,0,1.35,0,.34));
   /* 물줄기 */
   const jetMat=new THREE.MeshBasicMaterial({color:0xcdf2ff,transparent:true,opacity:.6});
   const jets=[];
@@ -11237,7 +11244,7 @@ DF3_buildFountain=function(g){
   const lt=new THREE.PointLight(0x7fe2ff,1.9,26,2); lt.position.y=3.4; g.add(lt);
   /* 간판 */
   g.add(DF3_signSprite([{t:'💚 회복의 샘',size:96},{t:'HEAL · 완전 회복',size:54,color:'#b6f2ff'}],
-    {y:8.3,scale:4.2,bd:'#54d8ff',glow:'rgba(120,235,255,.55)',bg:'rgba(6,24,34,.9)'}));
+    {y:7.4,scale:3.8,bd:'#54d8ff',glow:'rgba(120,235,255,.55)',bg:'rgba(6,24,34,.9)'}));
   /* 앞마당 */
   for(let i=0;i<6;i++){
     const a=-1.0+i*0.4;
@@ -11301,7 +11308,7 @@ DF3_buildShop=function(g){
   });
   /* 간판 */
   g.add(DF3_signSprite([{t:'🛒 SHOP · 상점',size:92},{t:'포켓볼 · 회복약 · 사탕',size:50,color:'#ffd9a8'}],
-    {y:5.5,scale:4.6,bd:'#ffb347',bg:'rgba(28,12,8,.92)'}));
+    {y:5.2,scale:4.2,bd:'#ffb347',bg:'rgba(28,12,8,.92)'}));
   const lt=new THREE.PointLight(0xffa048,1.4,20,2); lt.position.set(0,3.0,2.6); g.add(lt);
   g.userData.light=lt;
 };
@@ -11355,9 +11362,9 @@ DF3_buildGym=function(g,p){
     const c=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,3.6,12),archMat);
     c.position.set(x,1.8,4.2); g.add(c);
   });
-  const door=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.4),
-    new THREE.MeshBasicMaterial({color:st.glow,transparent:true,opacity:.28,
-      side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  const doorMat=new THREE.MeshBasicMaterial({color:st.glow,transparent:true,opacity:.28,
+    side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.4),doorMat);
   door.position.set(0,2.4,4.16); g.add(door);
   /* 배지 엠블럼 (회전) */
   const emblemG=new THREE.Group(); emblemG.position.set(0,9.4,0); g.add(emblemG);
@@ -11380,20 +11387,22 @@ DF3_buildGym=function(g,p){
   /* 간판 */
   g.add(DF3_signSprite([{t:'🏟 GYM · 체육관',size:86},{t:(p&&p.name)||'체육관',size:56,color:'#ffe9c0'},
     {t:st.leader+' · '+st.badge,size:44,color:DF3._css(st.glow)}],
-    {y:12.2,scale:5.4,h:320,aspect:0.62,bd:DF3._css(st.trim),bg:'rgba(14,8,10,.92)'}));
+    {y:10.9,scale:4.8,h:320,aspect:0.62,bd:DF3._css(st.trim),bg:'rgba(14,8,10,.92)'}));
   /* 잠금 연출 */
   const lockG=new THREE.Group(); lockG.visible=false; g.add(lockG);
-  const lkRing=new THREE.Mesh(torus3(2.9,0.16,8,30),
-    new THREE.MeshBasicMaterial({color:0xff4a4a,transparent:true,opacity:.85,
+  const lkRing=new THREE.Mesh(new THREE.TorusGeometry(2.95,0.24,8,32),
+    new THREE.MeshBasicMaterial({color:0xff4a4a,transparent:true,opacity:.95,
       blending:THREE.AdditiveBlending}));
-  lkRing.position.set(0,2.5,4.3); lockG.add(lkRing);
-  lockG.add(DF3.emojiSprite('🔒',1.9,0,2.5,4.35));
+  lkRing.position.set(0,2.4,4.55); lockG.add(lkRing);
+  lockG.add(DF3.emojiSprite('🔒',2.2,0,2.4,4.6));
+  lockG.add(DF3.glowSprite('rgba(255,70,70,.9)',7,0,2.4,4.7,.4));
   lockG.add(DF3_signSprite([{t:'🔒 잠김',size:88},{t:st.badge+' 필요',size:56,color:'#ffb0b0'}],
     {y:5.4,scale:3.4,bd:'#ff5a5a',bg:'rgba(40,6,10,.94)'}));
   const lockLt=new THREE.PointLight(0xff3a3a,1.2,18,2); lockLt.position.set(0,2.6,4.6); lockG.add(lockLt);
   const light=new THREE.PointLight(st.glow,1.5,26,2); light.position.set(0,4.2,4.4); g.add(light);
   const deco={emblem:emblemG,ring:ringE,lock:lockG,lockRing:lkRing,need:st.need,light:light,
-    door:door,arch:arch,accent:accent,glow:st.glow};
+    door:door,doorMat:doorMat,arch:arch,accent:accent,glow:st.glow,lockColor:0xff3a3a,
+    openColor:st.glow};
   g.userData.df3=deco;
   if(p) p.df3=deco;
 };
@@ -11482,9 +11491,10 @@ DF3_buildGateAt=function(g){
   wallFar.position.set(0,y0+6,0); grp.add(wallFar);
   /* 잠금/개방 표식 */
   const lockSpr=DF3_signSprite(
-    open?[{t:'✅ 개방',size:92},{t:g.name+' 입장 가능',size:52,color:'#b8ffd8'}]
-        :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요 · '+g.gym,size:46,color:'#ffc0c0'}],
-    {y:y0+11.4,scale:6.2,h:300,aspect:0.58,bd:DF3._css(c2),bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
+    open?[{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}]
+        :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
+          {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
+    {y:y0+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
   grp.add(lockSpr);
   const light=new THREE.PointLight(c1,open?1.4:2.0,30,2);
   light.position.set(0,y0+4.6,1.5); grp.add(light);
@@ -11520,9 +11530,10 @@ DF3_refreshGateVisual=function(o){
   try{
     u.grp.remove(u.lockSpr);
     const spr=DF3_signSprite(
-      open?[{t:'✅ 개방',size:92},{t:g.name+' 입장 가능',size:52,color:'#b8ffd8'}]
-          :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요 · '+g.gym,size:46,color:'#ffc0c0'}],
-      {y:groundY3(0,g.z)+11.4,scale:6.2,h:300,aspect:0.58,bd:DF3._css(c2),
+      open?[{t:'✅ 개방',size:92},{t:g.name,size:54,color:'#b8ffd8'}]
+          :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요',size:56,color:'#ffc0c0'},
+            {t:String(g.gym).split(' · ')[0],size:40,color:'#ffb0b0'}],
+      {y:groundY3(0,g.z)+9.9,scale:5.4,h:300,aspect:0.58,bd:DF3._css(c2),
        bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
     u.grp.add(spr); u.lockSpr=spr;
   }catch(e){}
@@ -11559,7 +11570,11 @@ DF3_updateLandmarks=function(t){
       d.emblem.rotation.y=t*0.55;
       d.emblem.position.y=9.4+Math.sin(t*1.4+p.x)*0.18;
     }
-    if(d.door) d.door.material.opacity=0.2+Math.abs(Math.sin(t*2.0))*0.14;
+    if(d.doorMat){
+      const locked=(d.lock&&d.lock.visible);
+      d.doorMat.color.setHex(locked?0xff3a3a:d.openColor);
+      d.doorMat.opacity=(locked?0.34:0.22)+Math.abs(Math.sin(t*2.0))*0.12;
+    }
     if(d.light) d.light.intensity=1.2+Math.sin(t*2.4+p.x)*0.3;
     if(d.lock){
       const need=d.need;
