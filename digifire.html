@@ -10896,6 +10896,7 @@ worldStep3=function(dt){
   _df3_worldStep3(dt);
   try{ DF3_gateStep(oz); }catch(e){ logErr('df3gate: '+e.message); }
   try{ DF3_updateGates(W3.t||0); }catch(e){}
+  try{ if(typeof DF3_updateLandmarks==='function') DF3_updateLandmarks(W3.t||0); }catch(e){}
 };
 /* 빠른 이동 차단 */
 const _df3_warp=DF2_warp;
@@ -11124,6 +11125,451 @@ window.addEventListener('load',()=>{
     }catch(e){ logErr('df3boot: '+e.message); }
   },900);
 });
+
+/* =====================================================================
+   ⑥ 3D 랜드마크 — 회복의 샘 · 상점 · 체육관 · 스테이지 관문
+   · 외부 이미지 없이 Three.js 기본 지오메트리 + 캔버스 텍스처 간판
+   · 멀리서도 실루엣과 색만으로 구분되게: 샘=푸른 물결+초록 십자, 상점=차양+SHOP,
+     체육관=아치+배지 엠블럼+GYM, 관문=기둥+빛 장벽(잠금 빨강 / 개방 초록)
+   ===================================================================== */
+DF3._signCache={};
+DF3_signTexture=function(lines,o){
+  o=o||{};
+  const W=o.w||512, H=o.h||256;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const c=cv.getContext('2d');
+  c.clearRect(0,0,W,H);
+  const r=26;
+  c.beginPath();
+  c.moveTo(r,0); c.lineTo(W-r,0); c.quadraticCurveTo(W,0,W,r); c.lineTo(W,H-r);
+  c.quadraticCurveTo(W,H,W-r,H); c.lineTo(r,H); c.quadraticCurveTo(0,H,0,H-r);
+  c.lineTo(0,r); c.quadraticCurveTo(0,0,r,0); c.closePath();
+  c.fillStyle=o.bg||'rgba(16,8,10,.9)'; c.fill();
+  c.lineWidth=o.lw||9; c.strokeStyle=o.bd||'#ffb347'; c.stroke();
+  if(o.glow){ c.lineWidth=3; c.strokeStyle=o.glow; c.stroke(); }
+  const n=lines.length;
+  lines.forEach(function(L,i){
+    const fs=L.size||(i===0?96:58);
+    c.font='900 '+fs+'px "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif';
+    c.textAlign='center'; c.textBaseline='middle';
+    c.shadowColor='rgba(0,0,0,.6)'; c.shadowBlur=12;
+    c.fillStyle=L.color||(i===0?(o.fg||'#fff3d8'):(o.accent||'#ffd24a'));
+    c.fillText(L.t, W/2, H*((i+0.5)/n)+(L.dy||0));
+  });
+  const tex=new THREE.CanvasTexture(cv);
+  try{ if(THREE.sRGBEncoding) tex.encoding=THREE.sRGBEncoding; }catch(e){}
+  return tex;
+};
+DF3_signSprite=function(lines,o){
+  o=o||{};
+  const tex=DF3_signTexture(lines,o);
+  const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false,
+    blending:o.additive?THREE.AdditiveBlending:THREE.NormalBlending}));
+  const w=o.scale||3.4;
+  spr.scale.set(w,w*(o.aspect||((o.h||256)/(o.w||512))),1);
+  spr.position.set(o.x||0,o.y||4,o.z||0);
+  return spr;
+};
+DF3.glowSprite=function(color,size,x,y,z,op){
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(color),transparent:true,
+    blending:THREE.AdditiveBlending,depthWrite:false,opacity:op==null?0.8:op}));
+  s.scale.set(size,size,1); s.position.set(x||0,y||2,z||0);
+  return s;
+};
+DF3.emojiSprite=function(ch,size,x,y,z,color){
+  const cv=document.createElement('canvas'); cv.width=128; cv.height=128;
+  const c=cv.getContext('2d');
+  c.font='900 96px "Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif';
+  c.textAlign='center'; c.textBaseline='middle';
+  if(color){ c.fillStyle=color; c.beginPath(); c.arc(64,64,58,0,7); c.fill(); }
+  c.fillStyle='#fff'; c.fillText(ch,64,70);
+  const tex=new THREE.CanvasTexture(cv);
+  const spr=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
+  spr.scale.set(size,size,1); spr.position.set(x||0,y||3,z||0);
+  return spr;
+};
+
+/* ---------- ① 회복의 샘 ---------- */
+DF3_buildFountain=function(g){
+  const stone=matStd(0xb9c9d8,{rough:.72}), stone2=matStd(0x93a7b8,{rough:.8});
+  /* 광장 바닥 */
+  const plaza=new THREE.Mesh(new THREE.CylinderGeometry(6.6,7.0,0.34,38),matStd(0xc6d3de,{rough:.92}));
+  plaza.position.y=0.17; plaza.receiveShadow=true; g.add(plaza);
+  g.add(mesh3(torus3(6.2,0.16,6,40),matStd(0x8fd6f0,{emissive:0x2f9ec8,emissiveIntensity:.6,rough:.5}),
+    {y:0.34,rx:Math.PI/2}));
+  /* 물그릇 */
+  const basin=new THREE.Mesh(new THREE.CylinderGeometry(3.7,3.25,1.0,34),stone);
+  basin.position.y=0.62; basin.castShadow=true; basin.receiveShadow=true; g.add(basin);
+  const rim=new THREE.Mesh(torus3(3.62,0.24,8,38),stone2);
+  rim.rotation.x=Math.PI/2; rim.position.y=1.12; g.add(rim);
+  /* 수면 */
+  const water=new THREE.Mesh(new THREE.CircleGeometry(3.34,38),
+    new THREE.MeshBasicMaterial({color:0x45c2f0,transparent:true,opacity:.9}));
+  water.rotation.x=-Math.PI/2; water.position.y=1.1; g.add(water);
+  const water2=new THREE.Mesh(new THREE.RingGeometry(1.2,3.2,36),
+    new THREE.MeshBasicMaterial({color:0xa9ecff,transparent:true,opacity:.45,
+      side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  water2.rotation.x=-Math.PI/2; water2.position.y=1.12; g.add(water2);
+  /* 물줄기 */
+  const jetMat=new THREE.MeshBasicMaterial({color:0xcdf2ff,transparent:true,opacity:.6});
+  const jets=[];
+  const mid=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.6,2.5,12),jetMat);
+  mid.position.y=2.3; g.add(mid); jets.push(mid);
+  [[1.5,0.6],[-1.5,-0.6],[0.6,-1.5],[-0.6,1.5]].forEach(function(p){
+    const j=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.26,1.5,8),jetMat);
+    j.position.set(p[0],1.85,p[1]); g.add(j); jets.push(j);
+  });
+  /* 기둥 + 초록 십자 (회복 표식) */
+  const col=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.8,2.2,14),stone2);
+  col.position.y=2.35; col.castShadow=true; g.add(col);
+  const healM=matStd(0x2fe07a,{rough:.35,emissive:0x18b85a,emissiveIntensity:1.5});
+  const crossA=new THREE.Mesh(new THREE.BoxGeometry(2.3,0.7,0.42),healM);
+  crossA.position.set(0,4.4,0); g.add(crossA);
+  const crossB=new THREE.Mesh(new THREE.BoxGeometry(0.7,2.3,0.42),healM);
+  crossB.position.set(0,4.4,0); g.add(crossB);
+  g.add(DF3.glowSprite('rgba(70,255,160,.95)',5.0,0,4.4,0,.75));
+  /* 떠다니는 회복 오브 (기존 연출 훅과 호환) */
+  const orb=new THREE.Mesh(new THREE.SphereGeometry(0.62,20,14),
+    new THREE.MeshBasicMaterial({color:0xd8fbff}));
+  orb.position.y=6.3; g.add(orb);
+  const orbGlow=DF3.glowSprite('rgba(140,240,255,.95)',4.2,0,6.3,0,.9);
+  g.add(orbGlow);
+  const lt=new THREE.PointLight(0x7fe2ff,1.9,26,2); lt.position.y=3.4; g.add(lt);
+  /* 간판 */
+  g.add(DF3_signSprite([{t:'💚 회복의 샘',size:96},{t:'HEAL · 완전 회복',size:54,color:'#b6f2ff'}],
+    {y:8.3,scale:4.2,bd:'#54d8ff',glow:'rgba(120,235,255,.55)',bg:'rgba(6,24,34,.9)'}));
+  /* 앞마당 */
+  for(let i=0;i<6;i++){
+    const a=-1.0+i*0.4;
+    const x=Math.sin(a)*5.9, z=Math.cos(a)*4.9;
+    g.add(mesh3(sph3(0.4,12,9),matStd(0x5aa04a,{rough:.9}),{x:x,y:0.44,z:z,sy:0.7}));
+    g.add(mesh3(sph3(0.17,10,8),matStd(0xffc0d8,{rough:.7}),{x:x*1.02,y:0.68,z:z*1.02}));
+  }
+  g.userData.orb=orb; g.userData.orbGlow=orbGlow; g.userData.light=lt;
+  g.userData.df3jets=jets; g.userData.df3water=water2;
+};
+
+/* ---------- ② 상점 ---------- */
+DF3_buildShop=function(g){
+  const wood=matStd(0x8a5a34,{rough:.85}), wood2=matStd(0x6b4028,{rough:.9});
+  const wallM=matStd(0x9c5a3c,{rough:.82});
+  /* 바닥 · 카운터 · 벽 */
+  const base=new THREE.Mesh(new THREE.BoxGeometry(9.2,0.34,7.2),matStd(0xc0a184,{rough:.92}));
+  base.position.y=0.17; base.receiveShadow=true; g.add(base);
+  const back=new THREE.Mesh(new THREE.BoxGeometry(8.2,3.0,0.5),wallM);
+  back.position.set(0,1.7,-2.4); back.castShadow=true; g.add(back);
+  const counter=new THREE.Mesh(new THREE.BoxGeometry(7.6,1.15,1.3),wood);
+  counter.position.set(0,0.92,1.5); counter.castShadow=true; g.add(counter);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(8.0,0.16,1.6),wood2);
+  top.position.set(0,1.56,1.5); g.add(top);
+  /* 기둥 */
+  [-3.9,3.9].forEach(function(x){
+    const p=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.26,3.4,12),wood2);
+    p.position.set(x,2.0,1.7); p.castShadow=true; g.add(p);
+    const l=new THREE.Mesh(new THREE.SphereGeometry(0.3,12,10),
+      matStd(0xffe08a,{emissive:0xff9a3a,emissiveIntensity:1.1,rough:.4}));
+    l.position.set(x,3.85,1.7); g.add(l);
+    g.add(DF3.glowSprite('rgba(255,190,90,.9)',2.0,x,3.85,1.7,.7));
+  });
+  /* 줄무늬 차양 */
+  for(let i=0;i<7;i++){
+    const seg=new THREE.Mesh(new THREE.BoxGeometry(1.32,0.18,3.2),
+      matStd(i%2?0xffd24a:0xff6a2a,{rough:.62}));
+    seg.position.set(-3.96+i*1.32,3.6,1.5);
+    seg.rotation.x=-0.16; seg.castShadow=true; g.add(seg);
+  }
+  const valance=new THREE.Mesh(new THREE.BoxGeometry(9.2,0.5,0.14),matStd(0xffe6b0,{rough:.7}));
+  valance.position.set(0,3.16,3.0); g.add(valance);
+  /* 진열대 · 상품 */
+  [-2.4,-0.8,0.8,2.4].forEach(function(x,i){
+    const shelf=new THREE.Mesh(new THREE.BoxGeometry(1.4,0.14,0.9),wood2);
+    shelf.position.set(x,2.2,-2.05); g.add(shelf);
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(0.32,16,12),
+      new THREE.MeshStandardMaterial({color:0xffffff,roughness:.35,metalness:.1}));
+    ball.position.set(x,2.52,-2.05); g.add(ball);
+    const cap=new THREE.Mesh(new THREE.SphereGeometry(0.325,16,10,0,Math.PI*2,0,Math.PI*0.5),
+      new THREE.MeshStandardMaterial({color:i%2?0xff5a3c:0x3f8cff,roughness:.4,emissive:i%2?0x8a1a00:0x0a2a6a,emissiveIntensity:.4}));
+    cap.position.set(x,2.52,-2.05); g.add(cap);
+  });
+  /* 카운터 위 물약 */
+  [[-2.6,0x6ee0a0],[2.6,0xa66bff]].forEach(function(p){
+    const b=new THREE.Mesh(new THREE.CylinderGeometry(0.26,0.3,0.62,12),
+      new THREE.MeshBasicMaterial({color:p[1],transparent:true,opacity:.85}));
+    b.position.set(p[0],1.95,1.5); g.add(b);
+    const n=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.16,0.24,10),matStd(0xf0e6d0,{rough:.6}));
+    n.position.set(p[0],2.36,1.5); g.add(n);
+  });
+  /* 간판 */
+  g.add(DF3_signSprite([{t:'🛒 SHOP · 상점',size:92},{t:'포켓볼 · 회복약 · 사탕',size:50,color:'#ffd9a8'}],
+    {y:5.5,scale:4.6,bd:'#ffb347',bg:'rgba(28,12,8,.92)'}));
+  const lt=new THREE.PointLight(0xffa048,1.4,20,2); lt.position.set(0,3.0,2.6); g.add(lt);
+  g.userData.light=lt;
+};
+
+/* ---------- ③ 체육관 (관장별 색 · 잠금 연출) ---------- */
+DF3.gymStyle=function(p){
+  const gid=p&&p.gym;
+  const gd=(gid&&DF2_GYMS[gid])||null;
+  const name=(p&&p.name)||'';
+  if(gid==='gym1'||/새싹/.test(name))
+    return {main:0x2f8a44,trim:0x63c74d,glow:0x7dff9a,icon:'🌿',badge:'새싹배지',leader:'관장 풀잎',need:null};
+  if(gid==='gym3'||/용암/.test(name))
+    return {main:0x8a2a12,trim:0xff6a00,glow:0xffa040,icon:'🌋',badge:'용암배지',leader:'관장 이그니스',need:'fire'};
+  if(gid==='gym4'||/호수/.test(name))
+    return {main:0x1c4a8a,trim:0x4f9bff,glow:0x9fd8ff,icon:'💧',badge:'호수배지',leader:'관장 푸른물결',need:'lava'};
+  return {main:0x7a2a1c,trim:0xff6a2a,glow:0xffb060,icon:'🔥',
+    badge:(gd&&gd.badgeName)||'불꽃배지',leader:(gd&&'관장 '+gd.leader)||'관장 화염',need:(gd&&gd.need)||null};
+};
+DF3_buildGym=function(g,p){
+  const st=DF3.gymStyle(p);
+  const stone=matStd(0x4c4a52,{rough:.86}), stone2=matStd(0x63616c,{rough:.8});
+  const accent=matStd(st.trim,{rough:.5,emissive:st.trim,emissiveIntensity:.45});
+  /* 계단 기단 */
+  const b1=new THREE.Mesh(new THREE.CylinderGeometry(8.6,9.2,0.44,34),stone2);
+  b1.position.y=0.22; b1.receiveShadow=true; g.add(b1);
+  const b2=new THREE.Mesh(new THREE.CylinderGeometry(7.4,8.0,0.44,32),stone);
+  b2.position.y=0.64; b2.receiveShadow=true; g.add(b2);
+  /* 본체 */
+  const body=new THREE.Mesh(new THREE.BoxGeometry(9.6,4.6,8.2),stone);
+  body.position.y=3.2; body.castShadow=true; body.receiveShadow=true; g.add(body);
+  /* 기둥 4개 */
+  [[-4.2,3.5],[4.2,3.5],[-4.2,-3.2],[4.2,-3.2]].forEach(function(q){
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.52,0.6,4.8,14),stone2);
+    c.position.set(q[0],3.2,q[1]); c.castShadow=true; g.add(c);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.36,1.5),accent);
+    cap.position.set(q[0],5.72,q[1]); g.add(cap);
+  });
+  /* 지붕 + 돔 */
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(11.2,0.5,9.6),stone2);
+  roof.position.y=5.9; roof.castShadow=true; g.add(roof);
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(4.6,26,16,0,Math.PI*2,0,Math.PI*0.5),
+    new THREE.MeshStandardMaterial({color:st.main,roughness:.5,emissive:st.main,emissiveIntensity:.4}));
+  dome.position.y=6.1; dome.castShadow=true; g.add(dome);
+  g.add(mesh3(torus3(4.62,0.16,8,32),accent,{y:6.12,rx:Math.PI/2}));
+  g.add(DF3.glowSprite(DF3._rgba(st.glow,.85),9,0,8.4,0,.5));
+  /* 아치 입구 */
+  const archMat=new THREE.MeshStandardMaterial({color:st.trim,roughness:.4,emissive:st.trim,emissiveIntensity:.75});
+  const arch=new THREE.Mesh(new THREE.TorusGeometry(2.5,0.42,10,26,Math.PI),archMat);
+  arch.position.set(0,3.6,4.2); g.add(arch);
+  [-2.5,2.5].forEach(function(x){
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,3.6,12),archMat);
+    c.position.set(x,1.8,4.2); g.add(c);
+  });
+  const door=new THREE.Mesh(new THREE.PlaneGeometry(4.4,3.4),
+    new THREE.MeshBasicMaterial({color:st.glow,transparent:true,opacity:.28,
+      side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  door.position.set(0,2.4,4.16); g.add(door);
+  /* 배지 엠블럼 (회전) */
+  const emblemG=new THREE.Group(); emblemG.position.set(0,9.4,0); g.add(emblemG);
+  const disc=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,0.3,26),
+    new THREE.MeshStandardMaterial({color:0xffd24a,roughness:.35,metalness:.55,
+      emissive:0xffa20a,emissiveIntensity:.75}));
+  disc.rotation.x=Math.PI/2; emblemG.add(disc);
+  const ringE=new THREE.Mesh(torus3(1.5,0.15,8,28),matStd(st.trim,{emissive:st.trim,emissiveIntensity:.9,rough:.4}));
+  emblemG.add(ringE);
+  emblemG.add(DF3.emojiSprite(st.icon,2.1,0,0.06,0.22));
+  g.add(DF3.glowSprite(DF3._rgba(st.glow,.8),5.5,0,9.4,0,.55));
+  /* 횃불 */
+  [-6.2,6.2].forEach(function(x){
+    const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.2,2.6,10),stone2);
+    pole.position.set(x,1.9,3.2); g.add(pole);
+    const fl=new THREE.Mesh(cone3(0.44,1.2,8),new THREE.MeshBasicMaterial({color:st.glow}));
+    fl.position.set(x,3.5,3.2); g.add(fl);
+    g.add(DF3.glowSprite(DF3._rgba(st.glow,.85),2.6,x,3.5,3.2,.7));
+  });
+  /* 간판 */
+  g.add(DF3_signSprite([{t:'🏟 GYM · 체육관',size:86},{t:(p&&p.name)||'체육관',size:56,color:'#ffe9c0'},
+    {t:st.leader+' · '+st.badge,size:44,color:DF3._css(st.glow)}],
+    {y:12.2,scale:5.4,h:320,aspect:0.62,bd:DF3._css(st.trim),bg:'rgba(14,8,10,.92)'}));
+  /* 잠금 연출 */
+  const lockG=new THREE.Group(); lockG.visible=false; g.add(lockG);
+  const lkRing=new THREE.Mesh(torus3(2.9,0.16,8,30),
+    new THREE.MeshBasicMaterial({color:0xff4a4a,transparent:true,opacity:.85,
+      blending:THREE.AdditiveBlending}));
+  lkRing.position.set(0,2.5,4.3); lockG.add(lkRing);
+  lockG.add(DF3.emojiSprite('🔒',1.9,0,2.5,4.35));
+  lockG.add(DF3_signSprite([{t:'🔒 잠김',size:88},{t:st.badge+' 필요',size:56,color:'#ffb0b0'}],
+    {y:5.4,scale:3.4,bd:'#ff5a5a',bg:'rgba(40,6,10,.94)'}));
+  const lockLt=new THREE.PointLight(0xff3a3a,1.2,18,2); lockLt.position.set(0,2.6,4.6); lockG.add(lockLt);
+  const light=new THREE.PointLight(st.glow,1.5,26,2); light.position.set(0,4.2,4.4); g.add(light);
+  const deco={emblem:emblemG,ring:ringE,lock:lockG,lockRing:lkRing,need:st.need,light:light,
+    door:door,arch:arch,accent:accent,glow:st.glow};
+  g.userData.df3=deco;
+  if(p) p.df3=deco;
+};
+DF3._rgba=function(hex,a){
+  const h=hex.toString(16).padStart(6,'0');
+  const r=parseInt(h.slice(0,2),16), g=parseInt(h.slice(2,4),16), b=parseInt(h.slice(4,6),16);
+  return 'rgba('+r+','+g+','+b+','+(a==null?1:a)+')';
+};
+DF3._css=function(hex){ return '#'+hex.toString(16).padStart(6,'0'); };
+
+/* ---------- 장소 건설 훅 (place 정보를 빌더로 전달) ---------- */
+buildPlaces3=function(sc){
+  PLACES.forEach(function(p){
+    const g=new THREE.Group();
+    const y=groundY3(p.x,p.z);
+    g.position.set(p.x,y,p.z);
+    try{
+      if(p.kind==='fountain') DF3_buildFountain(g,p);
+      else if(p.kind==='shop') DF3_buildShop(g,p);
+      else if(p.kind==='gym') DF3_buildGym(g,p);
+      else if(p.kind==='champion') buildChampion3(g);
+      else if(p.kind==='sign') buildSign3(g,p.name);
+      else if(p.kind==='trainer') buildTrainerNPC3(g,p);
+    }catch(e){ logErr('df3place('+p.id+'): '+e.message); }
+    sc.add(g);
+    p.obj=g; p.y=y;
+    if(p.kind!=='trainer'){
+      const rc=p.kind==='fountain'?0x54d8ff:(p.kind==='shop'?0xffb347:
+        (p.kind==='df2gym'?DF3.gymStyle(p).trim:(p.kind==='gym'?DF3.gymStyle(p).trim:0xff8a00)));
+      const ring=new THREE.Mesh(new THREE.RingGeometry(p.r*0.62,p.r*0.7,40),
+        new THREE.MeshBasicMaterial({color:rc,transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}));
+      ring.rotation.x=-Math.PI/2; ring.position.set(p.x,y+0.06,p.z);
+      sc.add(ring); p.ring=ring;
+    }
+  });
+};
+/* 2차 STAGE 4 체육관 빌더도 같은 조형으로 */
+const _df3_buildGymZone=DF2_buildGymZone;
+DF2_buildGymZone=function(p){
+  if(!p||!p.obj) return;
+  const st=DF3.gymStyle(p);
+  try{ DF3_buildGym(p.obj,p); }catch(e){ logErr('df3gymzone: '+e.message); }
+  /* 이름 스프라이트는 간판이 대신하므로 기존 텍스트는 생략 */
+};
+
+/* ---------- ④ 스테이지 관문 (기둥 + 빛 장벽) ---------- */
+DF3_buildGateAt=function(g){
+  const open=DF3.gateOpen(g);
+  const grp=new THREE.Group();
+  grp.position.set(0,0,g.z);
+  const y0=groundY3(0,g.z);
+  const c1=open?0x35e07a:0xff4a4a, c2=open?0x9dffc4:0xffd24a;
+  const stone=matStd(0x6d7478,{rough:.86}), stone2=matStd(0x878f94,{rough:.78});
+  /* 좌우 기둥 */
+  [-10.5,10.5].forEach(function(x){
+    const py=groundY3(x,g.z);
+    const base=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.8,0.8,18),stone2);
+    base.position.set(x,py+0.4,0); base.castShadow=true; grp.add(base);
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.85,1.0,7.4,16),stone);
+    col.position.set(x,py+4.2,0); col.castShadow=true; grp.add(col);
+    const cap=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.5,2.2),stone2);
+    cap.position.set(x,py+8.1,0); grp.add(cap);
+    const orb=new THREE.Mesh(new THREE.SphereGeometry(0.62,16,12),
+      new THREE.MeshBasicMaterial({color:c2}));
+    orb.position.set(x,py+8.9,0); grp.add(orb);
+    grp.add(DF3.glowSprite(DF3._rgba(c2,.9),3.2,x,py+8.9,0,.75));
+  });
+  /* 상인방 */
+  const lintel=new THREE.Mesh(new THREE.BoxGeometry(23.4,0.8,1.3),stone2);
+  lintel.position.set(0,y0+8.6,0); lintel.castShadow=true; grp.add(lintel);
+  /* 룬 링 */
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(4.1,0.16,8,36),
+    new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:.8,blending:THREE.AdditiveBlending}));
+  ring.position.set(0,y0+4.6,0); grp.add(ring);
+  const ring2=new THREE.Mesh(new THREE.TorusGeometry(5.6,0.08,6,40),
+    new THREE.MeshBasicMaterial({color:c2,transparent:true,opacity:.45,blending:THREE.AdditiveBlending}));
+  ring2.position.set(0,y0+4.6,0); grp.add(ring2);
+  /* 빛 장벽 (가운데 진하게 + 좌우 옅게) */
+  const wallMat=new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:open?0.04:0.2,
+    side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+  const wall=new THREE.Mesh(new THREE.PlaneGeometry(21,9.2),wallMat);
+  wall.position.set(0,y0+4.6,0); grp.add(wall);
+  const wallFar=new THREE.Mesh(new THREE.PlaneGeometry(150,12),
+    new THREE.MeshBasicMaterial({color:c1,transparent:true,opacity:open?0.015:0.06,
+      side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false}));
+  wallFar.position.set(0,y0+6,0); grp.add(wallFar);
+  /* 잠금/개방 표식 */
+  const lockSpr=DF3_signSprite(
+    open?[{t:'✅ 개방',size:92},{t:g.name+' 입장 가능',size:52,color:'#b8ffd8'}]
+        :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요 · '+g.gym,size:46,color:'#ffc0c0'}],
+    {y:y0+11.4,scale:6.2,h:300,aspect:0.58,bd:DF3._css(c2),bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
+  grp.add(lockSpr);
+  const light=new THREE.PointLight(c1,open?1.4:2.0,30,2);
+  light.position.set(0,y0+4.6,1.5); grp.add(light);
+  const ud={grp:grp,wall:wall,wallFar:wallFar,ring:ring,ring2:ring2,lockSpr:lockSpr,
+    light:light,c1:c1,c2:c2,openState:open};
+  grp.userData.df3=ud;
+  return grp;
+};
+/* 기존 DF3 관문 빌더 교체 */
+DF3_buildGates=function(sc){
+  if(DF3._gateBuilt||!sc||typeof THREE==='undefined') return;
+  DF3._gateBuilt=true;
+  DF3.gateObjs=[];
+  DF3.gates.forEach(function(g){
+    try{
+      const grp=DF3_buildGateAt(g);
+      sc.add(grp);
+      DF3.gateObjs.push({g:g,u:grp.userData.df3});
+    }catch(e){ logErr('df3gate3d: '+e.message); }
+  });
+};
+DF3_refreshGateVisual=function(o){
+  const g=o.g, u=o.u;
+  if(!u) return;
+  const open=DF3.gateOpen(g);
+  if(u.openState===open) return;
+  u.openState=open;
+  const c1=open?0x35e07a:0xff4a4a, c2=open?0x9dffc4:0xffd24a;
+  u.c1=c1; u.c2=c2;
+  u.wall.material.color.setHex(c1); u.wallFar.material.color.setHex(c1);
+  u.ring.material.color.setHex(c1); u.ring2.material.color.setHex(c2);
+  u.light.color.setHex(c1);
+  try{
+    u.grp.remove(u.lockSpr);
+    const spr=DF3_signSprite(
+      open?[{t:'✅ 개방',size:92},{t:g.name+' 입장 가능',size:52,color:'#b8ffd8'}]
+          :[{t:'🔒 잠김',size:92},{t:g.badge+' 필요 · '+g.gym,size:46,color:'#ffc0c0'}],
+      {y:groundY3(0,g.z)+11.4,scale:6.2,h:300,aspect:0.58,bd:DF3._css(c2),
+       bg:open?'rgba(6,26,16,.92)':'rgba(34,6,10,.94)'});
+    u.grp.add(spr); u.lockSpr=spr;
+  }catch(e){}
+};
+DF3_updateGates=function(t){
+  if(!DF3.gateObjs||!DF3.gateObjs.length) return;
+  DF3._gateTick=(DF3._gateTick||0)+1;
+  const slow=(DF3._gateTick%20===0);
+  DF3.gateObjs.forEach(function(o,i){
+    const u=o.u; if(!u) return;
+    const open=DF3.gateOpen(o.g);
+    u.wall.material.opacity=open?0.03:(0.16+Math.abs(Math.sin(t*1.7+i))*0.08);
+    u.wallFar.material.opacity=open?0.012:(0.05+Math.abs(Math.sin(t*1.1+i))*0.03);
+    u.ring.rotation.z=t*(open?0.5:0.24);
+    u.ring2.rotation.z=-t*(open?0.3:0.16);
+    u.light.intensity=(open?1.1:1.7)+Math.sin(t*2.2+i)*0.25;
+    if(slow) DF3_refreshGateVisual(o);
+  });
+};
+
+/* ---------- 랜드마크 프레임 연출 ---------- */
+DF3_updateLandmarks=function(t){
+  for(const p of PLACES){
+    if(!p.obj||!p.obj.userData) continue;
+    const u=p.obj.userData;
+    if(u.df3jets){
+      u.df3jets.forEach(function(j,i){ const k=0.9+Math.sin(t*3+i*1.7)*0.12; j.scale.set(k,1,k); });
+      if(u.df3water) u.df3water.material.opacity=0.35+Math.abs(Math.sin(t*2.2))*0.25;
+      continue;
+    }
+    const d=u.df3;
+    if(!d) continue;
+    if(d.emblem){
+      d.emblem.rotation.y=t*0.55;
+      d.emblem.position.y=9.4+Math.sin(t*1.4+p.x)*0.18;
+    }
+    if(d.door) d.door.material.opacity=0.2+Math.abs(Math.sin(t*2.0))*0.14;
+    if(d.light) d.light.intensity=1.2+Math.sin(t*2.4+p.x)*0.3;
+    if(d.lock){
+      const need=d.need;
+      const badged=need?DF2_hasBadge(need):true;
+      const locked=!badged||!!DF3_stageNeed(zoneAt3(p.z));
+      if(d.lock.visible!==locked) d.lock.visible=locked;
+      if(locked&&d.lockRing) d.lockRing.rotation.z=t*0.6;
+    }
+  }
+};
 </script>
 
 <script>
