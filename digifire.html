@@ -9390,7 +9390,7 @@ function DF2_checkTrueEnding(){
 async function DF2_trueEnding(){
   try{ closeSheet(); }catch(e){}
   await DF2_cinemaSeq([
-    {tag:'DEX COMPLETE · '+DF2_dexTotal()+' / '+DF2_dexTotal(), name:'모든 불꽃을 모았다',
+    {tag:'DEX COMPLETE · '+(dexProgress3().p.total+dexProgress3().d.total)+' / '+(dexProgress3().p.total+dexProgress3().d.total), name:'모든 불꽃을 모았다',
      line:'포켓몬과 디지몬, 두 세계의 모든 몬스터.<br>도감이 마지막 페이지에 닿았다.',
      chars:['p6','d4'], dur:4600, heavy:true},
     {tag:'파이널파이어', name:'진짜 엔딩', line:'네가 모은 것은 몬스터가 아니라 <b>여행</b>이었다.',
