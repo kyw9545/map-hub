@@ -1026,6 +1026,27 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   color:transparent;filter:drop-shadow(0 2px 0 #5c1100) drop-shadow(0 0 22px rgba(255,120,0,.85))}
 .df2cut-tx i{display:block;margin-top:6px;font-style:normal;font-size:10.5px;color:#ffe4cc;text-shadow:0 2px 8px #000}
 
+/* --- 상단 HUD 정리: 나침반·레이더가 버튼 줄과 겹치지 않게 --- */
+.compassbar{top:calc(max(10px,env(safe-area-inset-top)) + 62px)!important}
+.radar{top:calc(max(10px,env(safe-area-inset-top)) + 100px)!important}
+.zone-tag{top:calc(max(10px,env(safe-area-inset-top)) + 104px)!important}
+@media (max-width:376px){
+  .compassbar{top:calc(max(8px,env(safe-area-inset-top)) + 62px)!important;height:32px}
+  .radar{top:calc(max(8px,env(safe-area-inset-top)) + 98px)!important}
+  .zone-tag{top:calc(max(8px,env(safe-area-inset-top)) + 102px)!important}
+}
+/* 지도 이미지 */
+.df2map img{display:block;width:100%;height:auto}
+/* 합체기 버튼이 추가된 배틀 UI */
+.bui.crossOn{gap:5px;padding-top:6px}
+.bui.crossOn .mbtn{min-height:50px}
+.bui.crossOn #df2crossrow .bbtn{min-height:32px;font-size:11px;letter-spacing:0}
+@media (max-height:800px){
+  .bui.crossOn .mbtn{min-height:46px}
+  .bui.crossOn #df2crossrow .bbtn{min-height:30px;font-size:10.5px}
+  .bui.crossOn .bbtn{min-height:36px}
+}
+
 </style>
 </head>
 <body>
@@ -7674,16 +7695,19 @@ Object.assign(TRAINERS,{
 
 /* ---------------- 합체 필살기 ---------------- */
 const DF2_CROSS=[
-  {id:'flare',keys:['p4','d1'],name:'더블 플레어',type:'fire',pow:95,desc:'파이리와 아구몬의 불꽃이 하나로 겹친다.'},
-  {id:'omega',keys:['p6','d4'],name:'오메가 크로스 플레어',type:'holy',pow:190,desc:'리자몽과 워그레이몬의 궁극 합체기.'},
-  {id:'solar',keys:['p146','d95'],name:'솔라 인페르노',type:'holy',pow:210,desc:'두 불사조의 태양이 터진다.'},
-  {id:'nova',keys:['z1','p6'],name:'기가 크로스 노바',type:'holy',pow:240,desc:'파이널파이어와 리자몽의 최종 합체기.'},
-  {id:'tide',keys:['p9','d24'],name:'빙해의 분노',type:'water',pow:170,desc:'거북왕과 바이킹몬의 대해일.'}
+  {id:'nova',a:['z1'],b:['p4','p5','p6'],name:'기가 크로스 노바',type:'holy',pow:240,desc:'파이널파이어와 리자몽 계열의 최종 합체기.'},
+  {id:'solar',a:['p146'],b:['d95'],name:'솔라 인페르노',type:'holy',pow:210,desc:'두 불사조의 태양이 터진다.'},
+  {id:'omega',a:['p6'],b:['d3','d4'],name:'오메가 크로스 플레어',type:'holy',pow:190,desc:'리자몽과 메탈·워그레이몬의 궁극 합체기.'},
+  {id:'tide',a:['p8','p9'],b:['d23','d24'],name:'빙해의 분노',type:'water',pow:170,desc:'거북왕과 바이킹몬의 대해일.'},
+  {id:'flare',a:['p4','p5','p6'],b:['d1','d2','d3','d4'],name:'더블 플레어',type:'fire',pow:95,desc:'파이리·아구몬 계열의 불꽃이 하나로 겹친다.'}
 ];
 function DF2_crossFor(){
-  const keys=(S&&S.party||[]).map(m=>m.key);
+  const list=(S&&S.party||[]);
+  const keys=list.map(m=>m.key);
   for(const c of DF2_CROSS){
-    if(c.keys.every(k=>keys.includes(k))) return c;
+    const ka=c.a.find(k=>keys.includes(k));
+    const kb=c.b.find(k=>keys.includes(k));
+    if(ka&&kb) return {cs:c,ka:ka,kb:kb};
   }
   return null;
 }
@@ -7893,8 +7917,8 @@ function DF2_buildStage4(sc){
 
   /* 길 (고대의 문 → 호수 동쪽 → 신전) */
   DF2_pathRibbon(sc,[{x:0,z:-196},{x:0,z:-214},{x:22,z:-226},{x:40,z:-240},
-    {x:44,z:-268},{x:36,z:-288},{x:16,z:-302},{x:0,z:-310}],3.4,0x8f8b80);
-  DF2_pathRibbon(sc,[{x:0,z:-214},{x:-16,z:-222},{x:-34,z:-232}],2.6,0x8a8478);
+    {x:44,z:-268},{x:36,z:-288},{x:16,z:-302},{x:0,z:-310}],3.4,0x6e6a60);
+  DF2_pathRibbon(sc,[{x:0,z:-214},{x:-16,z:-222},{x:-34,z:-232}],2.6,0x6a655c);
 
   /* 고목·바위 */
   const treeMat=matStd(0x3d5a44,{rough:.95}), trunkMat=matStd(0x4a3528,{rough:.95});
@@ -8004,7 +8028,7 @@ function DF2_pathRibbon(sc,pts,width,color){
 
 function DF2_buildGate(g){
   const stone=matStd(0x7d8a86,{rough:.9}), glowM=new THREE.MeshBasicMaterial({color:0x7fe0ff,transparent:true,
-    opacity:.34,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
+    opacity:.14,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,depthWrite:false});
   [-3.2,3.2].forEach(x=>{
     const p=new THREE.Mesh(new THREE.BoxGeometry(1.1,6.4,1.1),stone);
     p.position.set(x,3.2,0); p.castShadow=true; g.add(p);
@@ -8013,7 +8037,7 @@ function DF2_buildGate(g){
   });
   const lintel=new THREE.Mesh(new THREE.BoxGeometry(8.6,0.9,1.3),stone);
   lintel.position.set(0,7.0,0); lintel.castShadow=true; g.add(lintel);
-  const portal=new THREE.Mesh(new THREE.PlaneGeometry(6.4,6.0),glowM);
+  const portal=new THREE.Mesh(new THREE.PlaneGeometry(5.2,5.0),glowM);
   portal.position.set(0,3.1,0); g.add(portal);
   g.userData.portal=portal;
   for(let i=0;i<5;i++){
@@ -8436,7 +8460,7 @@ openDex=function DF2_openDex(tab){
 
   const pkHtml=`<div class="dfx dfx-pk">
     <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">포켓몬 도감</div>
-      <div class="dfx-sub">NATIONAL DEX · ${P.filter(k=>caught.has(k)).length}/${P.length}</div></div></div>
+      <div class="dfx-sub">NATIONAL DEX · ${pr?pr.p.got:0}/${pr?pr.p.total:P.length}</div></div></div>
     <div class="dfx-panel">
       ${pr?bar('🦅 파이어 해금까지',pr.p.got,pr.p.total,'linear-gradient(90deg,#ffb347,#ff5a00)'):''}
       <div class="dexgrid" style="margin-top:6px">${P.map(k=>DF2_dexCell(k,caught,seen,radar)).join('')}</div>
@@ -8444,7 +8468,7 @@ openDex=function DF2_openDex(tab){
 
   const dgHtml=`<div class="dfx dfx-dg">
     <div class="dfx-top"><span class="dfx-lens"></span><div><div class="dfx-t">DIGIVICE · 디지바이스</div>
-      <div class="dfx-sub">DIGITAL GATE · ${D.filter(k=>caught.has(k)).length}/${D.length}</div></div></div>
+      <div class="dfx-sub">DIGITAL GATE · ${pr?pr.d.got:0}/${pr?pr.d.total:D.length}</div></div></div>
     <div class="dfx-panel">
       ${pr?bar('🔥 피닉스몬 해금까지',pr.d.got,pr.d.total,'linear-gradient(90deg,#7ad4ff,#7a4aff)'):''}
       ${Z.length?`<div style="font-size:9px;color:#ffd9a0;margin:6px 0 3px">🌟 특수 · ${Z.map(k=>caught.has(k)?spName(k):'???').join(' · ')}</div>`:''}
@@ -8480,8 +8504,7 @@ openDex=function DF2_openDex(tab){
     };
     radarHtml=`<div class="gsec"><h4>📡 도감 레이더 <span class="dim">미보유 ${missing.length}종</span></h4>
       <div class="gtext">파이널파이어의 힘으로 남은 몬스터의 출현 스테이지와 좌표를 읽습니다.</div></div>
-      ${missing.length?`<div class="list">${missing.slice(0,80).map(line).join('')}</div>
-        ${missing.length>80?`<div class="gtext dim" style="margin-top:6px">… 외 ${missing.length-80}종 (가까운 곳부터 차례로 표시)</div>`:''}`
+      ${missing.length?`<div class="list">${missing.map(line).join('')}</div>`
         :'<div class="empty">도감이 가득 찼습니다! 🏆</div>'}`;
   }
 
@@ -8499,6 +8522,10 @@ openBag=function(){
   _df2_openBag();
   const body=document.getElementById('sheetBody'); if(!body) return;
   const tms=Object.keys(ITEMS).filter(k=>ITEMS[k].kind==='tm'&&bagCount(k)>0);
+  /* 기본 목록에도 같은 줄이 나오므로 기술머신은 아래 전용 목록만 남긴다 */
+  Array.from(body.querySelectorAll('.li')).forEach(li=>{
+    if(/기술머신/.test(li.textContent)&&!li.querySelector('[data-tm]')) li.remove();
+  });
   if(!tms.length) return;
   const wrap=document.createElement('div');
   wrap.innerHTML=`<div style="margin:13px 0 6px;font-size:11px;font-weight:900;color:#ffbe7a">💿 기술머신 ${tms.length}</div>`+
@@ -8767,10 +8794,10 @@ function DF2_guideBasic(){
 function DF2_guideBattle(){
   return `<div class="gsec"><h4>⚡ 합체 필살기 (크로스 스킬)</h4>
     <div class="gtext">특정 <b>포켓몬 + 디지몬</b>이 파티에 함께 있으면 배틀 중 <b>🔗 합체기</b> 버튼이 열립니다. 배틀당 1회.</div>
-    <div class="gtext">· 파이리 + 아구몬 → <b>더블 플레어</b> (불꽃 95)<br>
-      · 리자몽 + 워그레이몬 → <b>오메가 크로스 플레어</b> (성염 190)<br>
+    <div class="gtext">· 파이리·아구몬 계열 → <b>더블 플레어</b> (불꽃 95)<br>
+      · 리자몽 + 메탈/워그레이몬 → <b>오메가 크로스 플레어</b> (성염 190)<br>
       · 파이어 + 피닉스몬 → <b>솔라 인페르노</b> (성염 210)<br>
-      · 거북왕 + 바이킹몬 → <b>빙해의 분노</b> (물 170)<br>
+      · 어니부기·거북왕 + 쥬드/바이킹몬 → <b>빙해의 분노</b> (물 170)<br>
       · 파이널파이어 + 리자몽 → <b>기가 크로스 노바</b> (성염 240)</div></div>
     <div class="gsec"><h4>⏩ 배속과 기술머신</h4>
     <div class="gtext">배틀 오른쪽 위 <b>×1 / ×2</b> 버튼으로 연출을 두 배 빠르게 볼 수 있습니다.</div>
@@ -8868,22 +8895,27 @@ renderActions3=function(){
   }
   row.innerHTML='';
   const cs=DF2_crossFor();
-  if(!cs||DF2.crossUsed||!B.active||B.over){ row.style.display='none'; return; }
+  if(!cs||DF2.crossUsed||!B.active||B.over){ row.style.display='none'; syncCrossClass(false); return; }
   row.style.display='flex';
+  syncCrossClass(true);
   const b=document.createElement('button');
   b.className='bbtn df2-cross';
   b.style.flex='1';
-  b.innerHTML='🔗 합체기 · '+cs.name;
+  b.innerHTML='🔗 합체기 · '+cs.cs.name;
   b.onclick=()=>{
     if(B.busy||!B.resolve) return;
     SFX.select();
-    const r=B.resolve; B.resolve=null; r({type:'cross',id:cs.id});
+    const r=B.resolve; B.resolve=null; r({type:'cross',id:cs.cs.id});
   };
   row.appendChild(b);
 };
+function syncCrossClass(on){
+  const bui=document.querySelector('#scrBattle .bui');
+  if(bui) bui.classList.toggle('crossOn',!!on);
+}
 
 /* ---------------- 합체기 연출 ---------------- */
-function DF2_cutin2(cs){
+function DF2_cutin2(cs,ka,kb){
   return new Promise(res=>{
     let el=document.getElementById('df2cut');
     if(!el){
@@ -8892,8 +8924,8 @@ function DF2_cutin2(cs){
     }
     el.className='df2cut';
     el.innerHTML=`<div class="df2cut-bg"></div>
-      <img class="df2cut-a" src="${artURL(cs.keys[0])}" alt="">
-      <img class="df2cut-b" src="${artURL(cs.keys[1])}" alt="">
+      <img class="df2cut-a" src="${artURL(ka)}" alt="">
+      <img class="df2cut-b" src="${artURL(kb)}" alt="">
       <div class="df2cut-tx"><small>CROSS SKILL</small><b>${cs.name}</b><i>${cs.desc}</i></div>`;
     el.classList.add('on');
     try{ SFX&&SFX.evolve&&SFX.evolve(); }catch(e){}
@@ -8901,12 +8933,14 @@ function DF2_cutin2(cs){
   });
 }
 async function DF2_doCross(id){
-  const cs=DF2_CROSS.find(c=>c.id===id)||DF2_crossFor();
+  const found=DF2_crossFor();
+  const cs=(found&&found.cs.id===id)?found.cs:(found?found.cs:DF2_CROSS.find(c=>c.id===id));
+  const ka=found?found.ka:(cs.a[0]), kb=found?found.kb:(cs.b[0]);
   if(!cs||DF2.crossUsed||!B.active||B.over||!B.foe||B.foe.hp<=0){ B.busy=false; return; }
   DF2.crossUsed=true;
   B.busy=true;
   setLog3('🔗 <b>'+cs.name+'</b>! '+cs.desc);
-  await DF2_cutin2(cs);
+  await DF2_cutin2(cs,ka,kb);
   const mv={name:cs.name,type:cs.type,cat:'spec',pow:cs.pow,pp:1,acc:100,cutin:true,sfx:'beam'};
   const tgt=monCenter('e'), pos=tgt.clone().add(new THREE.Vector3(0,0.9,0.4));
   try{
@@ -8938,13 +8972,14 @@ resolveTurn3=function(choice){
 const _df2_startBattle3=startBattle3;
 startBattle3=function(o){
   DF2.inBattle=true; DF2.crossUsed=false;
-  try{ DF2_uiBattle(); }catch(e){}
+  try{ DF2_uiBattle(); syncCrossClass(false); }catch(e){}
   return _df2_startBattle3(o);
 };
 const _df2_endBattle3=endBattle3;
 endBattle3=async function(r){
   await _df2_endBattle3(r);
   DF2.inBattle=false;
+  try{ syncCrossClass(false); }catch(e){}
 };
 const _df2_doLose3=doLose3;
 doLose3=async function(s){
