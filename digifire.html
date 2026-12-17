@@ -10127,6 +10127,15 @@ const DF3={
 .df3titlepill.df3eqon{color:#ffd24a!important;border-color:rgba(255,210,74,.55)!important}
 .wright .pill{pointer-events:auto}
 #btnTitle{font-size:12px}
+/* HUD 칭호 줄(3번째 prow)이 나침반 바에 가리지 않도록 나침반·레이더·지역명을 그만큼 아래로 */
+.compassbar{top:calc(max(10px,env(safe-area-inset-top)) + 92px)!important}
+.radar{top:calc(max(10px,env(safe-area-inset-top)) + 130px)!important}
+.zone-tag{top:calc(max(10px,env(safe-area-inset-top)) + 134px)!important}
+@media (max-width:376px){
+  .compassbar{top:calc(max(8px,env(safe-area-inset-top)) + 92px)!important}
+  .radar{top:calc(max(8px,env(safe-area-inset-top)) + 128px)!important}
+  .zone-tag{top:calc(max(8px,env(safe-area-inset-top)) + 132px)!important}
+}
 `;
   try{
     const st=document.createElement('style');
