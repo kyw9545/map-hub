@@ -3,7 +3,7 @@
    이 파일 하나만 캐시에 들어 있으면 비행기 모드에서도 100% 열립니다.
    스코프는 digifire.html 로 좁혀서 fuel.html / honeymoon.html / hub.html
    요청은 절대 건드리지 않습니다. */
-var CACHE = 'digifire-v2';
+var CACHE = 'digifire-v3';
 var CORE = [
   './digifire.html',
   './manifest-digifire.json',
