@@ -4586,14 +4586,19 @@ function worldStep3(dt){
   if(W3.keys.left) kx-=1; if(W3.keys.right) kx+=1;
   if(W3.keys.up) ky+=1; if(W3.keys.down) ky-=1;
   if(kx||ky){ ix=kx; iy=ky; }
-  const mag=Math.min(1,Math.hypot(ix,iy));
+  /* 카메라가 진행 방향 뒤로 돌아갈 때 입력 벡터도 같이 돌려 세계 좌표 이동 방향은 유지 (나선 방지) */
+  if(!W3._ci || Math.abs((W3._rawX||0)-ix)>0.08 || Math.abs((W3._rawY||0)-iy)>0.08){
+    W3._ci={x:ix,y:iy}; W3._rawX=ix; W3._rawY=iy;
+  }
+  const cix=W3._ci.x, ciy=W3._ci.y;
+  const mag=Math.min(1,Math.hypot(cix,ciy));
   const surfaceMul=(typeof DF4_surfSpeedMul==='function')?DF4_surfSpeedMul():1;
   const sprint=(W3.stick.dash||W3.keys.shift)?1.85:1;
   const maxSpd=5.2*sprint*surfaceMul;
 
   const fwd=new THREE.Vector3(-Math.sin(W3.yaw),0,-Math.cos(W3.yaw));
   const right=new THREE.Vector3(Math.cos(W3.yaw),0,-Math.sin(W3.yaw));
-  const dir=new THREE.Vector3().addScaledVector(fwd,iy).addScaledVector(right,ix);
+  const dir=new THREE.Vector3().addScaledVector(fwd,ciy).addScaledVector(right,cix);
 
   const locked=W3.locked;
   if(!locked&&mag>0.12&&dir.lengthSq()>0.001){
@@ -4604,13 +4609,19 @@ function worldStep3(dt){
     let diff=((targetFace-W3.facing+Math.PI*3)%(Math.PI*2))-Math.PI;
     W3.facing+=diff*Math.min(1,dt*12);
     W3.moving=true;
-    /* 진행 방향 뒤쪽을 카메라가 부드럽게 따라온다 (수동 드래그 직후 4초는 양보) */
+    /* 어느 방향으로 이동하든 카메라가 진행 방향 뒤쪽을 부드럽게 따라온다 (수동 드래그 직후 4초는 양보) */
     const nowMs=performance.now();
-    if(!W3.drag && (iy>0.22 || Math.abs(ix)<0.3)){
+    if(!W3.drag){
       if(!W3.dragPauseUntil || nowMs>W3.dragPauseUntil){
         const wantYaw=W3.facing-Math.PI;
         let dyaw=((wantYaw-W3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
-        if(Math.abs(dyaw)>0.002) W3.yaw+=dyaw*Math.min(1,dt*2.6);
+        const stepY=dyaw*Math.min(1,dt*2.6);
+        if(Math.abs(dyaw)>0.002){
+          W3.yaw+=stepY;
+          /* 이동 입력 벡터를 같은 각도로 보정해 월드 방향 고정 */
+          const nx=W3._ci.x+stepY*W3._ci.y, ny=W3._ci.y-stepY*W3._ci.x;
+          W3._ci.x=nx; W3._ci.y=ny;
+        }
       }
     }
   } else {
