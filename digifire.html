@@ -4586,19 +4586,28 @@ function worldStep3(dt){
   if(W3.keys.left) kx-=1; if(W3.keys.right) kx+=1;
   if(W3.keys.up) ky+=1; if(W3.keys.down) ky-=1;
   if(kx||ky){ ix=kx; iy=ky; }
-  /* 카메라가 진행 방향 뒤로 돌아갈 때 입력 벡터도 같이 돌려 세계 좌표 이동 방향은 유지 (나선 방지) */
+  /* 입력이 바뀐 순간의 카메라 기준으로 '세계 좌표 이동 방향'을 한 번 계산해 고정한다.
+     카메라 자동 추적은 yaw만 돌리고 이 방향은 건드리지 않으므로 프레임률과 무관하게 직진한다. */
   if(!W3._ci || Math.abs((W3._rawX||0)-ix)>0.08 || Math.abs((W3._rawY||0)-iy)>0.08){
-    W3._ci={x:ix,y:iy}; W3._rawX=ix; W3._rawY=iy;
+    W3._rawX=ix; W3._rawY=iy;
+    const sl=Math.hypot(ix,iy);
+    if(sl>0.001){
+      const fwdX=-Math.sin(W3.yaw), fwdZ=-Math.cos(W3.yaw);
+      const rightX=Math.cos(W3.yaw), rightZ=-Math.sin(W3.yaw);
+      const wx=fwdX*iy+rightX*ix, wz=fwdZ*iy+rightZ*ix;
+      const wl=Math.hypot(wx,wz)||1;
+      W3._ci={x:wx/wl, z:wz/wl, mag:Math.min(1,sl)};
+    } else {
+      W3._ci={x:0, z:0, mag:0};
+    }
+    W3._moveKeyAt=performance.now();   /* 스틱을 움직이는 동안은 카메라 자동 추적을 잠시 양보(나선 방지) */
   }
-  const cix=W3._ci.x, ciy=W3._ci.y;
-  const mag=Math.min(1,Math.hypot(cix,ciy));
+  const mag=W3._ci.mag||0;
   const surfaceMul=(typeof DF4_surfSpeedMul==='function')?DF4_surfSpeedMul():1;
   const sprint=(W3.stick.dash||W3.keys.shift)?1.85:1;
   const maxSpd=5.2*sprint*surfaceMul;
 
-  const fwd=new THREE.Vector3(-Math.sin(W3.yaw),0,-Math.cos(W3.yaw));
-  const right=new THREE.Vector3(Math.cos(W3.yaw),0,-Math.sin(W3.yaw));
-  const dir=new THREE.Vector3().addScaledVector(fwd,ciy).addScaledVector(right,cix);
+  const dir=new THREE.Vector3(W3._ci.x||0,0,W3._ci.z||0);
 
   const locked=W3.locked;
   if(!locked&&mag>0.12&&dir.lengthSq()>0.001){
@@ -4609,19 +4618,13 @@ function worldStep3(dt){
     let diff=((targetFace-W3.facing+Math.PI*3)%(Math.PI*2))-Math.PI;
     W3.facing+=diff*Math.min(1,dt*12);
     W3.moving=true;
-    /* 어느 방향으로 이동하든 카메라가 진행 방향 뒤쪽을 부드럽게 따라온다 (수동 드래그 직후 4초는 양보) */
+    /* 어느 방향으로 이동하든 카메라가 진행 방향 뒤쪽을 부드럽게 따라온다 (수동 드래그 직후 4초·스틱 조작 직후 180ms는 양보) */
     const nowMs=performance.now();
     if(!W3.drag){
-      if(!W3.dragPauseUntil || nowMs>W3.dragPauseUntil){
+      if((!W3.dragPauseUntil || nowMs>W3.dragPauseUntil) && (!W3._moveKeyAt || nowMs-W3._moveKeyAt>180)){
         const wantYaw=W3.facing-Math.PI;
         let dyaw=((wantYaw-W3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
-        const stepY=dyaw*Math.min(1,dt*2.6);
-        if(Math.abs(dyaw)>0.002){
-          W3.yaw+=stepY;
-          /* 이동 입력 벡터를 같은 각도로 보정해 월드 방향 고정 */
-          const nx=W3._ci.x+stepY*W3._ci.y, ny=W3._ci.y-stepY*W3._ci.x;
-          W3._ci.x=nx; W3._ci.y=ny;
-        }
+        if(Math.abs(dyaw)>0.002) W3.yaw+=dyaw*Math.min(1,dt*2.6);
       }
     }
   } else {
@@ -8322,8 +8325,9 @@ const _df2_worldStep3=worldStep3;
 worldStep3=function(dt){
   const ox=W3.px, oz=W3.pz;
   _df2_worldStep3(dt);
-  /* 물은 기본 차단 — 호수배지(파도타기) 해금 시에만 물 위를 달릴 수 있다 */
-  if(!W3.locked&&(typeof DF4_waterBlocked==='function'?DF4_waterBlocked():true)&&DF2_waterAt(W3.px,W3.pz,1.02)){
+  /* 물은 기본 차단 — 호수배지(파도타기) 해금 시에만 물 위를 달릴 수 있다.
+     단, 이미 물 안(구세이브 등)에서 시작한 경우에는 물 밖으로 걸어 나올 수 있게 막지 않는다. */
+  if(!W3.locked&&(typeof DF4_waterBlocked==='function'?DF4_waterBlocked():true)&&DF2_waterAt(W3.px,W3.pz,1.02)&&!DF2_waterAt(ox,oz,1.02)){
     W3.px=ox; W3.pz=oz; W3.vx*=-0.25; W3.vz*=-0.25;
   }
   try{ DF2_tick(dt); }catch(e){ logErr('df2tick: '+e.message); }
@@ -11847,7 +11851,7 @@ Object.assign(TRAINERS,{
   if(!PLACES.some(p=>p.id==='fountain3')){
     PLACES.push({id:'fountain3',name:'STAGE 3 · 회복의 샘',kind:'fountain',x:-15,z:-86,r:7.4,warp:true});
   }
-  [['t3',-18,38],['t4',15,34],['t5',-16,-18],['t6',15,-8],['t7',-6,-92],['t8',16,-140],['t9',42,-236]].forEach(function(q){
+  [['t3',-12,38],['t4',15,34],['t5',-16,-18],['t6',15,-8],['t7',-6,-92],['t8',16,-140],['t9',42,-236]].forEach(function(q){
     if(PLACES.some(p=>p.id===q[0])) return;
     const t=TRAINERS[q[0]];
     PLACES.push({id:q[0],name:t.name,kind:'trainer',tid:q[0],x:q[1],z:q[2],r:4.4,cr:1.3});
@@ -13552,6 +13556,23 @@ enterWorld3=function(fromSave){
       S.reviveSpring=S.reviveSpring||'fountain';
       if(DF2_hasBadge('lava')) S.flags.flyUnlocked=true;
       if(DF2_hasBadge('lake')) S.flags.surfUnlocked=true;
+      /* 4차 물 차단 강화 전(3차) 세이브가 물 안쪽에 저장돼 있으면 매 프레임 물 차단에 되돌아가 먹통이 된다.
+         파도타기 미해금이면 물밖 같은 방향 연장선(d=1.07)으로 꺼내 안전한 땅에 내려놓는다. */
+      if(typeof DF4_waterBlocked==='function' && DF4_waterBlocked()){
+        const w=DF2_waterAt(W3.px,W3.pz,1.04);
+        if(w){
+          let ux=(W3.px-w.cx)/w.rx, uz=(W3.pz-w.cz)/w.rz;
+          let ud=Math.hypot(ux,uz);
+          if(ud<0.01){ ux=0; uz=1; ud=1; }
+          W3.px=w.cx+ux/ud*1.07*w.rx; W3.pz=w.cz+uz/ud*1.07*w.rz;
+          W3.vx=0; W3.vz=0; W3.airY=0; W3.jumpV=0;
+          W3.py=groundY3(W3.px,W3.pz);
+          S.px=W3.px; S.pz=W3.pz;
+          try{ updateCamera3(1,true); }catch(e){}
+          try{ writeSave(); }catch(e){}
+          setTimeout(function(){ try{ wtoast('💧 물가에서 안전한 땅으로 나왔다',2200); }catch(e){} },350);
+        }
+      }
     }
   }catch(e){}
   return r;
