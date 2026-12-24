@@ -1,9 +1,9 @@
-/* 디지파이어 3D(digifire.html) 오프라인 앱 서비스 워커 — 2026-12-24 (v10: 사성수 3종 청룡몬·현무몬·백호몬 아트를 원작 일러스트 누끼(투명 WebP)로 교체)
+/* 디지파이어 3D(digifire.html) 오프라인 앱 서비스 워커 — 2026-12-24 (v11: 오프닝을 워그레이몬 진화 40.13~49.80s + 리자몽 vs 워그레이몬/황금 불새 20s = 29.3s, 브레이브하트 후렴 138.45s~로 교체)
    digifire.html 은 이미지·사운드가 모두 안에 박혀 있는 단일 파일이라,
    이 파일 하나만 캐시에 들어 있으면 비행기 모드에서도 100% 열립니다.
    스코프는 digifire.html 로 좁혀서 fuel.html / honeymoon.html / hub.html
    요청은 절대 건드리지 않습니다. */
-var CACHE = 'digifire-v10';
+var CACHE = 'digifire-v11';
 var CORE = [
   './digifire.html',
   './manifest-digifire.json',
