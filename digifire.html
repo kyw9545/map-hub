@@ -2250,8 +2250,8 @@ const MOVES={
   sacredfire:{name:'성스러운불꽃',type:'fire',cat:'spec',pow:100,pp:8,acc:95,cutin:true,eff:{burn:.3},sfx:'fire',desc:'신성한 불꽃이 모든 것을 태운다.'},
   skyattack:{name:'불새',type:'flying',cat:'phys',pow:110,pp:5,acc:90,cutin:true,sfx:'slash',desc:'불꽃을 두른 날개로 급강하한다.'},
   phoenixflame:{name:'불사조염',type:'fire',cat:'spec',pow:120,pp:5,acc:90,cutin:true,eff:{burn:.25},sfx:'fire',desc:'불사조의 영원한 화염.'},
-  solarblast:{name:'솔라 에어로블래스트',type:'holy',cat:'spec',pow:135,pp:5,acc:95,cutin:true,sfx:'beam',desc:'황금빛 성염의 폭풍. 두 불사조의 힘이 하나로.'},
-  starinferno:{name:'스타라이트 인페르노',type:'fire',cat:'spec',pow:150,pp:3,acc:90,cutin:true,eff:{burn:.3},sfx:'fire',desc:'별빛이 타오르는 궁극의 화염.'}
+  solarblast:{name:'솔라 에어로블래스트',type:'holy',cat:'spec',pow:195,pp:6,acc:95,cutin:true,sfx:'beam',desc:'황금빛 성염의 폭풍. 두 불사조의 힘이 하나로.'},
+  starinferno:{name:'스타라이트 인페르노',type:'fire',cat:'spec',pow:230,pp:5,acc:90,cutin:true,eff:{burn:.3},sfx:'fire',desc:'별빛이 타오르는 궁극의 화염.'}
 };
 
 /* type templates: [level, moveKey] */
@@ -2279,7 +2279,7 @@ const BOSS_SPECIES={
   p146:{key:'p146',name:'파이어',types:['fire','flying'],hp:90,atk:100,def:90,spd:90,spa:125,capture:3,evos:[]},
   d95:{key:'d95',name:'피닉스몬',types:['fire','flying'],hp:102,atk:112,def:96,spd:100,spa:126,capture:3,evos:[]},
   /* 비밀 융합 전설: 최종보스 2체를 모두 이겨야 하늘 제단에서 등장 */
-  z1:{key:'z1',name:'파이널파이어',types:['fire','holy'],hp:122,atk:130,def:112,spd:120,spa:142,capture:1,evos:[]}
+  z1:{key:'z1',name:'파이널파이어',types:['fire','holy'],hp:230,atk:225,def:190,spd:175,spa:270,capture:1,evos:[]}
 };
 Object.assign(SPECIES,BOSS_SPECIES);
 
@@ -2361,11 +2361,11 @@ const ITEMS={
 const WORLD_W=3260;
 const ZONES=[
   {from:0,name:'STAGE 1 · 불꽃 초원',sky:'volcano',lv:[3,6],
-   pool:['p37','p58','p19','p16','p10','p43','d67','d85','d1']},
+   pool:['p37','p58','p19','p16','p10','p43','d67','d85','p126']},
   {from:1000,name:'STAGE 2 · 화산 기슭',sky:'volcano',lv:[7,11],
-   pool:['p37','p59','p77','p126','p66','d21','d22','d72','p25','d1']},
+   pool:['p37','p59','p77','p126','p66','d21','d22','d72','p25']},
   {from:2050,name:'STAGE 3 · 용암 협곡',sky:'volcano',lv:[12,17],
-   pool:['p38','p78','p126','p95','d2','d13','d33','p74','d3','p59']}
+   pool:['p38','p78','p126','p95','d13','d33','p74','p59']}
 ];
 const OBJECTS=[
   {x:250,type:'fountain',name:'회복의 샘'},
@@ -2394,16 +2394,16 @@ const TRAINERS={
       intro:'불꽃의 정점에 서려는 자여, 나를 넘어라!',win:'훌륭하다… 이 불꽃배지는 그대의 것이다!',lose:'불꽃은 아직 그대를 기다린다.'},
   champ:{name:'챔피언 뮤',cls:'CHAMPION',party:[['p6',26],['p149',25],['d4',28]],reward:4000,
       intro:'전설의 불꽃과 디지털의 심장이 만나는 곳. 마지막 대결이다!',win:'축하한다, 새로운 챔피언.',lose:'아직 전설은 멀었다.'},
-  finalP:{name:'지우 & 파이어',cls:'FINAL BOSS',party:[['p146',56]],reward:9000,
-      intro:'포켓몬 도감을 모두 채운 자여. 이 불꽃이 너의 마지막 시험이다.',win:'훌륭하다… 불꽃의 계승자여.',lose:'불꽃은 아직 그대를 기다린다.'},
-  finalD:{name:'태일 & 피닉스몬',cls:'FINAL BOSS',party:[['d95',58]],reward:9000,
-      intro:'디지몬 도감을 모두 채운 자여, 불사조의 날개를 받아라!',win:'영원의 불꽃이 그대와 함께 하리라.',lose:'아직 불사조의 날개는 멀었다.'},
-  fusion:{name:'파이널파이어',cls:'FINAL FIRE',party:[['z1',62]],reward:30000,
-      intro:'두 불사조의 그림자가 하나로 겹쳐졌다… 나는 하늘의 끝에서 기다렸다.',win:'…너는 이제 전설 그 자체다.',lose:'아직 하늘의 끝에는 닿지 못했다.'}
+  finalP:{name:'전설 · 파이어',cls:'LEGEND',party:[['p146',56]],reward:9000,
+      intro:'지우의 불꽃을 넘어선 자여. 이제 나와 맞서라 — 볼로는 잡히지 않는다.',win:'…훌륭하다. 불꽃의 계승자여, 내가 너의 동료가 되겠다.',lose:'불꽃은 아직 그대를 기다린다.'},
+  finalD:{name:'전설 · 주작몬',cls:'LEGEND',party:[['d12',58]],reward:9000,
+      intro:'태일의 용기를 넘어선 자여. 남방의 불꽃이 시험한다 — 볼로는 잡히지 않는다.',win:'영원의 불꽃이 그대와 함께 하리라. 내가 너의 동료가 되겠다.',lose:'아직 주작몬의 날개는 멀었다.'},
+  fusion:{name:'파이널파이어',cls:'FINAL FIRE',party:[['z1',70]],reward:30000,
+      intro:'파이어와 주작몬을 모두 넘어선 자여… 나는 하늘의 끝에서 기다렸다.',win:'…너는 이제 전설 그 자체다.',lose:'아직 하늘의 끝에는 닿지 못했다.'}
 };
 
 /* ===== 야생 출몰: 모든 종족(최종보스 제외)이 잡을 수 있다. 희귀도 티어 ===== */
-const BOSS_KEYS=['p146','d95','z1'];
+const BOSS_KEYS=['p146','d95','z1','d12','p151','p4','p5','p6','d1','d2','d3','d4'];
 const ULTRA_KEYS=new Set(['p150','p143','p149','p145','p144','p146','d36','d38','d64','d35','d4','d28','d32','d16','d24','d20','d12','p6','p9','p3']);
 const RARITY={
   common:{w:60,label:'흔함',color:'#9be15d'},
@@ -3523,7 +3523,7 @@ function checkDexUnlock3(){
   const pr=dexProgress3();
   if(!S.flags){ S.flags={}; }
   if(pr.p.got>=pr.p.total&&!S.flags.bossP){ grantBoss3('p146','파이어','포켓몬 도감 COMPLETE'); }
-  if(pr.d.got>=pr.d.total&&!S.flags.bossD){ grantBoss3('d95','피닉스몬','디지몬 도감 COMPLETE'); }
+  if(pr.d.got>=pr.d.total&&!S.flags.bossD){ grantBoss3('d12','주작몬','디지몬 도감 COMPLETE'); }
 }
 function grantBoss3(key,name,reason){
   S.flags[key==='p146'?'bossP':'bossD']=true;
@@ -3534,7 +3534,7 @@ function grantBoss3(key,name,reason){
   const pr=dexProgress3();
   const lines=(key==='p146')
     ? `<b>파이어</b>(불꽃/비행)가 파티에 합류했다!<br>전설의 불사조가 너의 불꽃을 인정했다.`
-    : `<b>피닉스몬</b>(불꽃/비행)이 파티에 합류했다!<br>디지털 세계의 불사조가 너를 선택했다.`;
+    : `<b>주작몬</b>(불꽃/비행)이 파티에 합류했다!<br>남방의 불사조가 너를 선택했다.`;
   if(typeof openSheet==='function'&&typeof curScreen!=='undefined'&&curScreen==='scrWorld'){
     openSheet('🎉 '+name+' 해금!',`
       <div class="bossgift">
@@ -4120,7 +4120,7 @@ function buildSkyShadows3(sc){
   W3.skyShadows=[];
   const cfg=[
     {key:'p146',cx:-6,cz:-168,r:42,y:46,s:9.0,ph:0.0,spd:0.055},
-    {key:'d95',cx:14,cz:-150,r:56,y:58,s:10.5,ph:2.6,spd:0.041},
+    {key:'d12',cx:14,cz:-150,r:56,y:58,s:10.5,ph:2.6,spd:0.041},
     {key:'z1',cx:4,cz:-186,r:70,y:74,s:13.5,ph:4.2,spd:0.02,secret:true}
   ];
   cfg.forEach(c=>{
@@ -4133,7 +4133,7 @@ function buildSkyShadows3(sc){
     spr.scale.set(c.s*asp,c.s,1);
     holder.add(spr);
     holder.position.set(c.cx,c.y,c.cz);
-    holder.visible=!c.secret;
+    holder.visible=false;
     sc.add(holder);
     W3.skyShadows.push({holder,m:holder,spr,cfg:c});
   });
@@ -4860,7 +4860,7 @@ function worldStep3(dt){
   /* 하늘 실루엣 비행 */
   if(W3.skyShadows) W3.skyShadows.forEach((sd,i)=>{
     const c=sd.cfg; c.ph+=dt*c.spd;
-    if(c.secret){ const show=!!(S&&S.flags&&S.flags.skyAltar); if(sd.holder.visible!==show) sd.holder.visible=show; if(!show) return; }
+    if(c.secret||c.key==='p146'||c.key==='d12'){ const show=!!(S&&S.flags&&S.flags.skyAltar); if(sd.holder.visible!==show) sd.holder.visible=show; if(!show) return; }
     const x=c.cx+Math.cos(c.ph)*c.r, z=c.cz+Math.sin(c.ph)*c.r*0.55;
     sd.holder.position.set(x, c.y+Math.sin(c.ph*1.7+i)*1.5, z);
     /* 진행 방향으로 선회 */
@@ -5324,7 +5324,7 @@ function themeBattle3(theme){
 function setMon3(side,key){
   const holder=side==='p'?B3.ally:B3.foe;
   const isAlly=side==='p';
-  const h=key==='z1'?4.4:(key==='p146'||key==='d95')?3.3:(isAlly?2.6:2.45);
+  const h=key==='z1'?4.4:(key==='p146'||key==='d95'||key==='d12')?3.3:(isAlly?2.6:2.45);
   setMonHolderKey3(holder,key,{h});
   holder.visible=true;
   holder.userData.tilt=0;
@@ -6086,7 +6086,9 @@ async function executeMove3(side,moveKey){
   impactFlash3(heavy);
   shakeCam(heavy?.3:.16, heavy?.42:.26);
   if(heavy) invertFlash3();
-  { var _df6d=res.dmg; try{ if(side==='e'&&typeof DF6_bondEndure==='function') _df6d=DF6_bondEndure(defMon,_df6d); }catch(e){} defMon.hp=Math.max(0,defMon.hp-_df6d); }
+  { var _df6d=res.dmg; try{ if(side==='e'&&typeof DF6_bondEndure==='function') _df6d=DF6_bondEndure(defMon,_df6d); }catch(e){}
+    try{ if(side==='p'&&defMon===B.foe&&typeof DF8_guardFoe==='function') _df6d=DF8_guardFoe(defMon,_df6d,res,atkMon,mv); }catch(e){}
+    defMon.hp=Math.max(0,defMon.hp-_df6d); }
   dmgAt(dmgPos,res.dmg,res.crit?'crit':'');
   B3.particles.spawn(tgtPos.x,tgtPos.y,tgtPos.z,heavy?26:14,{color, speed:heavy?7:4.5,life:.7,gravity:-7,up:2});
   res.crit?SFX.big():SFX.impact();
@@ -6198,6 +6200,7 @@ async function checkFaints3(){
     });
     h.visible=false; setMonOpacity3(h,1);
     setLog3('<b>'+spName(B.foe.key)+'</b>'+josa(spName(B.foe.key),'이','가')+' 쓰러졌다!');
+    try{ if(typeof DF8_onFoeKO==='function') await DF8_onFoeKO(B.foe, B.me, B.kind); }catch(e){}
     await sleep(520);
     const gained=Math.round(B.foe.lvl*(B.kind==='wild'?20:(B.kind==='gym'?32:26)))*(B.kind==='champ'?1.6:1);
     /* 참전 몬스터(B.participants)에게 균등 분배 + 비참전 대기 파티원은 학습장치 20% */
@@ -6308,7 +6311,7 @@ async function winBattle3(){
   if(t.id==='fusion'&&!S.flags.fusionWin){
     S.flags.fusionWin=true;
     S.dex=Array.from(new Set([...(S.dex||[]),'z1']));
-    const m=makeMon('z1',62);
+    const m=makeMon('z1',70);
     if(S.party.length<6) S.party.push(m); else S.box.push(m);
   }
   S.flags[t.id]=true;
@@ -6327,8 +6330,8 @@ async function winBattle3(){
     setTimeout(()=>openSheet('🌟 파이널파이어',`<div class="bossgift">
       <div class="bg-title">SECRET LEGEND COMPLETE</div>
       <div class="bg-name">파이널파이어</div>
-      <div class="bg-desc">두 불사조의 힘이 하나가 되어 너의 파티에 합류했다.<br>불꽃/성염 · 약점 없음 · Lv.62</div>
-      <div class="bg-foot">최종보스 파이어 · 피닉스몬 · 파이널파이어 모두 격파 🏆</div></div>`),1400);
+      <div class="bg-desc">파이어와 주작몬, 그리고 파이널파이어의 불꽃이 하나가 되어 너의 파티에 합류했다.<br>불꽃/성염 · 약점 없음 · Lv.70 · <b>파이널파이어의 힘</b>으로 쓰러뜨린 상대가 자동으로 동료가 된다!</div>
+      <div class="bg-foot">파이널파이어와 함께 남은 포켓몬·디지몬을 영입해 도감을 완성하라! 🔥</div></div>`),1400);
   }
 }
 async function doLose3(surrender){
@@ -7521,7 +7524,7 @@ function startFusionBattle3(){
   const t=TRAINERS.fusion;
   W3.locked=true;
   const go=()=>{
-    startBattle3({kind:'champ',enemy:makeMon('z1',62),keepBgm:true,
+    startBattle3({kind:'champ',enemy:makeMon('z1',70),keepBgm:true,
       trainer:{id:'fusion',name:t.name,party:t.party,reward:t.reward,win:t.win},theme:'sky'});
     setTimeout(()=>setLog3('<b>'+t.name+'</b>: '+t.intro),700);
     setTimeout(()=>shout3('<span class="rival">🌟 ?? · 약점 없음</span>',1800),1800);
@@ -7579,7 +7582,7 @@ function guideEvo3(){
       return (i?`<span class="ar">Lv.${[16,28][i-1]} ▶</span>`:'')+
         `<span class="m"><img src="${artURL(k)}" alt=""><br>${sp.name}</span>`;
     }).join('')+
-    `<span class="ar" style="color:#ff6a6a">✕</span><span class="m dim">피닉스몬<br>(도감 보상)</span></div>`;
+    `<span class="ar" style="color:#ff6a6a">✕</span><span class="m dim">피닉스몬<br>(v8 미등장)</span></div>`;
   return `
     <div class="gsec">
       <h4>🔥 파이리 계열</h4>
@@ -7594,7 +7597,7 @@ function guideEvo3(){
     <div class="gsec">
       <h4>🐦 피요몬 계열 (진화 한계)</h4>
       ${biyo}
-      <div class="gtext warn">피요몬은 <b>가루다몬에서 진화가 끝납니다.</b> 피닉스몬은 디지몬 도감 완성 보상 전용이며 진화로는 절대 얻을 수 없습니다.</div>
+      <div class="gtext warn">피요몬은 <b>가루다몬에서 진화가 끝납니다.</b> 피닉스몬은 v8에서 등장하지 않는 레거시 종족입니다.</div>
     </div>
     <div class="gsec">
       <h4>📈 육성 팁</h4>
@@ -7603,9 +7606,9 @@ function guideEvo3(){
       · 진화 후에도 HP 비율 유지 → 회복의 샘에서 먼저 회복하고 진화하면 효율적</div>
     </div>
     <div class="gsec">
-      <h4>🏆 도감 완성 보상</h4>
-      <div class="gtext">포켓몬 도감 완성 → <b>파이어</b> 합류 · 디지몬 도감 완성 → <b>피닉스몬</b> 합류<br>
-      두 보상 몬스터는 <b>야생에 출현하지 않습니다.</b></div>
+      <h4>🏆 전설 · 이벤트 한정</h4>
+      <div class="gtext">지우 격파 → <b>파이어(p146)</b> · 태일 격파 → <b>주작몬(d12)</b> · 둘 다 격파 → <b>파이널파이어(z1)</b><br>
+      모두 <b>볼 봉인 · 배틀 승리 합류</b>이며 야생에 출현하지 않습니다.</div>
     </div>`;
 }
 function guideChart3(){
@@ -7700,7 +7703,7 @@ function guideStage3(){
     ${boss('finalD','Lv.58 이상','물·바위 + 빠른 스피드','불사조염(120)은 즉사급. 회복 아이템 필수.')}
     <div class="gsec secret">
       <h4>🌟 비밀 전설 · 하늘의 제단</h4>
-      <div class="gtext">${(S.flags&&S.flags.fusionWin)?'<b>파이널파이어</b> — 불꽃/성염 · Lv.62 · <b class="hot">약점 없음</b>':'<b>???</b> · 약점 없음 · Lv.62'}</div>
+      <div class="gtext">${(S.flags&&S.flags.fusionWin)?'<b>파이널파이어</b> — 불꽃/성염 · Lv.70 · <b class="hot">약점 없음</b>':'<b>???</b> · 약점 없음 · Lv.70'}</div>
       <div class="gtext">· 조건: <b>파이어</b>와 <b>피닉스몬</b>을 모두 격파 (도감 완성 보상 보스)<br>
       · 두 그림자가 하늘에서 하나로 합쳐지면 <b>챔피언의 탑</b>에 제단이 열립니다<br>
       · 어떤 타입으로도 2배를 낼 수 없고, <b>이세계 라이벌 ×1.3도 적용되지 않습니다</b><br>
@@ -7834,7 +7837,7 @@ Object.assign(TRAINERS,{
 /* ---------------- 합체 필살기 ---------------- */
 const DF2_CROSS=[
   {id:'nova',a:['z1'],b:['p4','p5','p6'],name:'기가 크로스 노바',type:'holy',pow:240,desc:'파이널파이어와 리자몽 계열의 최종 합체기.'},
-  {id:'solar',a:['p146'],b:['d95'],name:'솔라 인페르노',type:'holy',pow:210,desc:'두 불사조의 태양이 터진다.'},
+  {id:'solar',a:['p146'],b:['d12'],name:'솔라 인페르노',type:'holy',pow:210,desc:'파이어와 주작몬의 태양이 터진다.'},
   {id:'omega',a:['p6'],b:['d3','d4'],name:'오메가 크로스 플레어',type:'holy',pow:190,desc:'리자몽과 메탈·워그레이몬의 궁극 합체기.'},
   {id:'tide',a:['p8','p9'],b:['d23','d24'],name:'빙해의 분노',type:'water',pow:170,desc:'거북왕과 바이킹몬의 대해일.'},
   {id:'flare',a:['p4','p5','p6'],b:['d1','d2','d3','d4'],name:'더블 플레어',type:'fire',pow:95,desc:'파이리·아구몬 계열의 불꽃이 하나로 겹친다.'}
@@ -7907,7 +7910,7 @@ const DF2_WATER_ROAMERS=[
   {w:'river2',keys:['p129','p130','p118','p72'],lv:12},
   {w:'lake4',keys:['p131','p130','p9','p87','p121','d24'],lv:32}
 ];
-const DF2_STAGE4_ROAM_KEYS=['p143','p149','p145','d4','d36','p150','d64','p6','p9','d35'];
+const DF2_STAGE4_ROAM_KEYS=['p143','p149','p145','d38','d36','p150','d64','p144','p9','d35'];
 
 /* ---------------- 기타 ---------------- */
 function DF2_monTag(key){
@@ -9480,7 +9483,7 @@ function DF2_openTemple(){
       ${row('🌟','파이널파이어',won,won?'격파 완료 · 전설이 파티에 있다':'두 증표가 모두 있어야 결전이 열린다')}
     </div>
     <div class="hintbox" style="margin-top:9px">
-      <b>파이널파이어</b> — 불꽃/성염 · 약점 없음 · Lv.62<br>
+      <b>파이널파이어</b> — 불꽃/성염 · 약점 없음 · Lv.70<br>
       <span class="dim">몬스터볼로는 잡히지 않습니다. 쓰러뜨리면 메인 파트너가 됩니다.</span></div>
     <button class="df2g-btn ${(canOpen&&!won)?'':'ghost'}" id="df2templeGo" ${(canOpen&&!won)?'':'disabled'}>
       ${won?'전설을 이미 이겼다':(canOpen?'🔥 파이널파이어 결전':(bc<4?'배지 4개가 필요하다':'증표 2개를 모아라'))}</button>`);
@@ -9496,7 +9499,7 @@ function DF2_finalBattle(){
     {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
      line:'두 불사조의 그림자와 <b>푸른 바다의 균열</b>이 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
      chars:['z1'], dur:4200, heavy:true},
-    {tag:'파이널파이어', name:'약점 없음 · Lv.62',
+    {tag:'파이널파이어', name:'약점 없음 · Lv.70',
      line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
      chars:['z1','p6'], dur:3600}
   ]).then(()=>{
@@ -9514,7 +9517,7 @@ async function DF2_fusionEnding(){
   S.flags.dexRadar=true;
   S.followKey='z1';
   if(!S.party.some(m=>m.key==='z1')){
-    const m=makeMon('z1',62);
+    const m=makeMon('z1',70);
     if(S.party.length<6) S.party.push(m); else S.box.push(m);
   }
   S.dex=Array.from(new Set([...(S.dex||[]),'z1']));
@@ -9527,7 +9530,7 @@ async function DF2_fusionEnding(){
     {tag:'파이널파이어', name:'너의 메인 파트너가 되다',
      line:'두 세계의 불꽃이 하나가 되었다.<br>이제 나는 <b>너와 함께</b> 걷겠다.', chars:['z1','p6'], dur:4000},
     {tag:'STORY ENDING · 1차', name:'불꽃의 계승자',
-     line:'불꽃의 초원에서 시작되어 <b>디지파이어 호</b>를 건너온 두 세계의 여행이<br>하늘의 제단에서 완성되었다.<br><b>— 1차 스토리 엔딩 · 불꽃의 계승자 —</b>',
+     line:'불꽃의 초원에서 시작되어 <b>디지파이어 호</b>를 건너온 두 세계의 여행이<br>하늘의 제단에서 완성되었다. — 1차 스토리 엔딩 · 불꽃의 계승자<br><b>이제 파이널파이어와 함께 남은 포켓몬·디지몬을 영입해 도감을 완성하라!</b>',
      chars:['p6','d4'], dur:5200, heavy:true}
   ]);
   setTimeout(()=>{
@@ -9536,9 +9539,9 @@ async function DF2_fusionEnding(){
       <div class="bg-name">파이널파이어</div>
       <div class="bg-desc">메인 파트너로 합류했다!<br><br>
         📡 <b>도감 레이더</b> — 미보유 몬스터의 스테이지·좌표 안내<br>
-        🟡 <b>자동 포획</b> — 쓰러뜨린 야생 몬스터가 자동으로 도감에 저장<br>
+        🔥 <b>파이널파이어의 힘</b> — 파이널파이어가 기절시킨 상대가 자동으로 동료가 되어 도감에 등록<br>
         ❤️ <b>필드 파트너</b> — 파티 화면에서 언제든 바꿀 수 있다</div>
-      <div class="bg-foot">도감 ${DF2_caughtCount()} / ${DF2_dexTotal()} · 진엔딩은 도감 100%</div></div>`);
+      <div class="bg-foot">파이널파이어와 함께 남은 포켓몬·디지몬을 영입해 도감을 완성하라! · 도감 ${DF2_caughtCount()} / ${DF2_dexTotal()}</div></div>`);
   },1200);
   try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
 }
@@ -10633,7 +10636,7 @@ DF3_openDex=function(tab){
     <div class="dfx-panel">
       ${prog('👀 발견 (보기만 해도 기록)',st.pk.seen,st.pk.total,'linear-gradient(90deg,#ffd24a,#ff9a3c)')}
       ${prog('✅ 포획 (직접 얻어야 기록)',st.pk.caught,st.pk.total,'linear-gradient(90deg,#43d67c,#2fb46a)')}
-      ${prog('🦅 파이어 해금까지 · 발견',st.pk.seen,st.pk.total,'linear-gradient(90deg,#ffb347,#ff5a00)')}
+      ${prog('👀 포켓몬 도감 발견',st.pk.seen,st.pk.total,'linear-gradient(90deg,#ffb347,#ff5a00)')}
       <div class="dexgrid" style="margin-top:6px">${ks.pk.map(k=>DF3_dexCell(k,caught,seen)).join('')}</div>
     </div></div>`;
 
@@ -10643,7 +10646,7 @@ DF3_openDex=function(tab){
     <div class="dfx-panel">
       ${prog('👀 발견 (보기만 해도 기록)',st.dg.seen,st.dg.total,'linear-gradient(90deg,#ffd24a,#ff9a3c)')}
       ${prog('✅ 포획 (직접 얻어야 기록)',st.dg.caught,st.dg.total,'linear-gradient(90deg,#43d67c,#2fb46a)')}
-      ${prog('🔥 피닉스몬 해금까지 · 발견',st.dg.seen,st.dg.total,'linear-gradient(90deg,#7ad4ff,#7a4aff)')}
+      ${prog('👀 디지몬 도감 발견',st.dg.seen,st.dg.total,'linear-gradient(90deg,#7ad4ff,#7a4aff)')}
       <div class="dexgrid" style="margin-top:6px">${ks.dg.map(k=>DF3_dexCell(k,caught,seen)).join('')}</div>
     </div></div>`;
 
@@ -10745,7 +10748,7 @@ DF3_condText=function(t,st){
     case 'badges': return `배지 ${st.cur} / ${st.need}`;
     case 'flag': {
       const map={satoshiWin:'지우 격파',taichiWin:'태일 격파',bossPWin:'파이어 격파',
-        bossDWin:'피닉스몬 격파',fusionWin:'파이널파이어 격파',ending1:'1차 엔딩 달성',trueEnd:'도감 100% · 진엔딩'};
+        bossDWin:'주작몬 격파',fusionWin:'파이널파이어 격파',ending1:'1차 엔딩 달성',trueEnd:'도감 100% · 진엔딩'};
       return (map[t.arg]||t.arg)+(st.ok?' · 달성':' · 미달성');
     }
     case 'mini': return t.arg?(DF3.mini[t.arg].game+' 승리 · '+(st.ok?'달성':'미달성')):('미니게임 '+st.cur+' / '+st.need+' 종 승리');
@@ -10793,7 +10796,7 @@ DF3_grantPhoenix=function(key,lv){
   }
   try{ writeSave(); updateHud3(); }catch(e){}
   try{
-    DF2_cinema({tag:'PHOENIX DEFEATED', name:isP?'파이어':'피닉스몬',
+    DF2_cinema({tag:'LEGEND DEFEATED', name:isP?'파이어':'주작몬',
       line:'불사조가 너의 불꽃을 인정했다.<br><b>'+spName(key)+'</b>'+josa(spName(key),'이','가')+' 파티에 합류했다!',
       chars:[key], dur:3800, heavy:true});
   }catch(e){}
@@ -10811,8 +10814,8 @@ DF3_checkFinalUnlock=function(){
     try{
       DF2_cinemaSeq([
         {tag:'SKY ALTAR · OPEN', name:'두 불사조가 쓰러지고 제단이 열린다',
-         line:'파이어와 피닉스몬의 불꽃이 하늘에서 하나로 겹친다.<br><b>하늘의 제단</b>이 모습을 드러냈다.',
-         chars:['p146','d95'], dur:4400, heavy:true},
+         line:'파이어와 주작몬의 불꽃이 하늘에서 하나로 겹친다.<br><b>하늘의 제단</b>이 모습을 드러냈다.',
+         chars:['p146','d12'], dur:4400, heavy:true},
         {tag:'WARNING', name:'파이널파이어', line:'…기다렸다. 네가 진짜 불꽃인지 확인해 보자.',
          chars:['z1'], dur:3400}
       ]).then(()=>{ wtoast('🌟 하늘의 제단이 열렸다! 고대 신전에서 도전',3200); });
@@ -10857,7 +10860,7 @@ DF3_openAltar=function(){
     row({id:'z1', icon:zOK?'🌟':'❓', name:(zOK||zWon?'파이널파이어':'???'), secret:true,
       chip:'<span class="chip" style="background:#b06bff">퓨전</span><span class="chip" style="background:#ffd76a;color:#2a1400">무약점</span>',
       ok:zOK, won:zWon,
-      desc:zWon?'격파 완료 · 메인 파트너가 되었다':(zOK?(((pWon&&dWon)?'파이어와 피닉스몬을 모두 격파했다':'챕터 5 · 시련의 정상이 열렸다')+' · Lv.62'):'파이어·피닉스몬 격파 또는 태일·지우 격파로 열린다'),
+      desc:zWon?'격파 완료 · 메인 파트너가 되었다':(zOK?(((pWon&&dWon)?'파이어와 피닉스몬을 모두 격파했다':'챕터 5 · 시련의 정상이 열렸다')+' · Lv.70'):'파이어·피닉스몬 격파 또는 태일·지우 격파로 열린다'),
       prog:zOK?('조건 달성'+(ch5?' · 시련의 정상 개방':'')):'파이어 '+(pWon?'✅':'🔒')+' · 피닉스몬 '+(dWon?'✅':'🔒')})
   ].join('');
   DF3_popup(`
@@ -10923,7 +10926,7 @@ DF2_finalBattle=function(){
       {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
        line:'두 불사조의 그림자와 <b>푸른 바다의 균열</b>이 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
        chars:['z1'], dur:4200, heavy:true},
-      {tag:'파이널파이어', name:'약점 없음 · Lv.62',
+      {tag:'파이널파이어', name:'약점 없음 · Lv.70',
        line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
        chars:['z1','p6'], dur:3600}
     ]).then(()=>{
@@ -11261,7 +11264,7 @@ winBattle3=async function(){
   try{
     if(foeKey) DF3_markSeen([foeKey]);
     if(id==='finalP') DF3_grantPhoenix('p146',foeLv);
-    if(id==='finalD') DF3_grantPhoenix('d95',foeLv);
+    if(id==='finalD') DF3_grantPhoenix('d12',foeLv);
     DF3_syncTitles();
     DF3_updateTitleHud();
   }catch(e){ logErr('df3win: '+e.message); }
@@ -13703,7 +13706,7 @@ window.addEventListener('load',()=>{
    디지파이어 5차 대개편 (2026-12-23) — DF5
    ① 챕터 포털(메이플스토리식 발광 포털 · 페이드 워프 · 챕터 배너)
    ② 챕터별 하늘·안개·조명 테마 (숲·낮 → 화산·노을 → 용암·붉음 → 호수·청록 → 황혼·금빛)
-   ③ CHAPTER 5 '시련의 정상' — 전설·초궁극체 야생 조우 + 최종보스 Lv.62
+   ③ CHAPTER 5 '시련의 정상' — 전설·초궁극체 야생 조우 + 최종보스 Lv.70
    ===================================================================== */
 const DF5={ready:false,built:false,portals:[],ch5Roamers:[],ch5Spawned:false,
   curCh:null,themeKey:null,_ch:null,_warpCool:0,_lockToastAt:0,_nearPortal:null,_bannerT:0,
@@ -13865,7 +13868,7 @@ DF5.showBanner=function(ch){
   const el=document.getElementById('df5banner'); if(!el) return;
   el.innerHTML='<div class="b1">'+(ch===5?'FINAL CHAPTER · 시련의 정상':'NOW ENTERING')+'</div>'
     +'<div class="b2">'+c.banner+'</div>'
-    +'<div class="b3">'+(ch===5?'전설의 영역 · 최종보스 Lv.62':'새로운 챕터에 도착했다')+'</div>';
+    +'<div class="b3">'+(ch===5?'전설의 영역 · 최종보스 Lv.70':'새로운 챕터에 도착했다')+'</div>';
   el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
   clearTimeout(DF5._bannerT);
   DF5._bannerT=setTimeout(function(){ try{ el.classList.remove('on'); }catch(e){} },2600);
@@ -14067,9 +14070,9 @@ DF5.tickPortals=function(dt){
    CHAPTER 5 · 시련의 정상
    ===================================================================== */
 DF5_CH5_WILD=[
-  {key:'p144',w:2},{key:'p145',w:2},{key:'p150',w:1},{key:'p149',w:2},{key:'d4',w:2},{key:'d12',w:2},{key:'d38',w:2},
+  {key:'p144',w:2},{key:'p145',w:2},{key:'p150',w:1},{key:'p149',w:2},{key:'d38',w:2},
   {key:'d36',w:1},{key:'d35',w:1},{key:'d64',w:1},
-  {key:'p3',w:9},{key:'p9',w:9},{key:'p6',w:9},{key:'d28',w:9},{key:'d16',w:9},{key:'d24',w:9},{key:'d20',w:9},{key:'d8',w:9}
+  {key:'p3',w:9},{key:'p9',w:9},{key:'d28',w:9},{key:'d16',w:9},{key:'d24',w:9},{key:'d20',w:9},{key:'d8',w:9}
 ];
 DF5_pickCh5Wild=function(){
   let tot=0; DF5_CH5_WILD.forEach(function(e){ tot+=e.w; });
@@ -14077,7 +14080,7 @@ DF5_pickCh5Wild=function(){
   for(const e of DF5_CH5_WILD){ r-=e.w; if(r<=0) return e; }
   return DF5_CH5_WILD[DF5_CH5_WILD.length-1];
 };
-DF5_CH5_ROAM_KEYS=['p144','p145','p150','p149','d4','d12','d38'];
+DF5_CH5_ROAM_KEYS=['p144','p145','p150','p149','d38','d64','d36'];
 DF5_CH5_ROAM_SPOTS=[[22,-312],[-24,-310],[32,-326],[-32,-330],[16,-333],[-16,-333],[38,-310]];
 DF5_spawnCh5Roamers=function(){
   if(DF5.ch5Spawned||!W3||!W3.scene||typeof THREE==='undefined') return;
@@ -14143,8 +14146,8 @@ DF5_migrate=function(){
   if(!S) return;
   S.flags=S.flags||{};
   const f=S.flags;
-  if(!f.ch5Open&&((f.taichiWin&&f.satoshiWin)||(f.bossPWin&&f.bossDWin))){ f.ch5Open=true; f.skyAltar=true; }
-  if(f.ch5Open&&!f.skyAltar) f.skyAltar=true;
+  if(!f.ch5Open&&((f.taichiWin&&f.satoshiWin)||(f.bossPWin&&f.bossDWin))){ f.ch5Open=true; }
+  if(f.bossPWin&&f.bossDWin&&!f.skyAltar) f.skyAltar=true;
   if(f.bossPWin&&f.bossDWin) f._dexAltarShown=true;
 };
 DF5_openCh5Flags=function(){
@@ -14152,7 +14155,7 @@ DF5_openCh5Flags=function(){
   const f=S.flags;
   const ok=!!((f.taichiWin&&f.satoshiWin)||(f.bossPWin&&f.bossDWin));
   if(!ok||f.ch5Open) return false;
-  f.ch5Open=true; f.skyAltar=true;
+  f.ch5Open=true;
   try{ writeSave(); }catch(e){}
   return true;
 };
@@ -14169,7 +14172,7 @@ DF5_checkCh5Open=function(silent){
         {tag:'CHAPTER 5 · OPEN', name:'시련의 정상 개방',
          line:'용기의 문장과 불꽃의 증표가 울린다.<br>푸른 호수 너머, <b>시련의 정상</b>이 열렸다.',
          chars:['d4','p25'], dur:4400, heavy:true},
-        {tag:'WARNING', name:'전설의 영역', line:'전설·초궁극체가 배회한다.<br>…그리고 하늘의 제단에서 <b>파이널파이어(Lv.62)</b>가 기다린다.',
+        {tag:'WARNING', name:'전설의 영역', line:'전설·초궁극체가 배회한다.<br>…그리고 하늘의 제단에서 <b>파이널파이어(Lv.70)</b>가 기다린다.',
          chars:['z1'], dur:4000}
       ]).then(function(){ try{ wtoast('⛩ CHAPTER 5 · 시련의 정상 개방! 호수 북쪽 포털로 이동하라',3600); }catch(e){} });
     }catch(e){ logErr('ch5cin: '+e.message); }
@@ -14265,8 +14268,8 @@ DF3_checkFinalUnlock=function(){
     try{
       DF2_cinemaSeq([
         {tag:'SKY ALTAR · OPEN', name:'두 불사조가 쓰러지고 제단이 열린다',
-         line:'파이어와 피닉스몬의 불꽃이 하늘에서 하나로 겹친다.<br><b>하늘의 제단</b>이 모습을 드러냈다.',
-         chars:['p146','d95'], dur:4400, heavy:true},
+         line:'파이어와 주작몬의 불꽃이 하늘에서 하나로 겹친다.<br><b>하늘의 제단</b>이 모습을 드러냈다.',
+         chars:['p146','d12'], dur:4400, heavy:true},
         {tag:'WARNING', name:'파이널파이어', line:'…기다렸다. 네가 진짜 불꽃인지 확인해 보자.',
          chars:['z1'], dur:3400}
       ]).then(function(){ try{ wtoast('🌟 하늘의 제단이 열렸다! 고대 신전에서 도전',3200); }catch(e){} });
@@ -14302,7 +14305,7 @@ DF2_storySteps=function(){
     {t:'챔피언 태일(Lv.45~50) 격파 → 용기의 문장',done:!!f.taichiWin,now:bc>=4&&!f.taichiWin},
     {t:'챔피언 지우(Lv.50~55) 격파 → 불꽃의 증표',done:!!f.satoshiWin,now:!!f.taichiWin&&!f.satoshiWin},
     {t:'CHAPTER 5 · 시련의 정상 개방 (태일 → 지우 격파)',done:ch5,now:!!(f.taichiWin&&f.satoshiWin)&&!ch5},
-    {t:'시련의 정상 · 전설 조우 → 최종보스 파이널파이어(Lv.62) 격파',done:!!f.fusionWin,now:ch5&&!f.fusionWin},
+    {t:'시련의 정상 · 전설 조우 → 최종보스 파이널파이어(Lv.70) 격파',done:!!f.fusionWin,now:ch5&&!f.fusionWin},
     {t:'포켓몬 도감 전부 발견 → 🦅 파이어 해금',done:pOK,now:!pOK&&st.pk.seen>=st.pk.total*0.6},
     {t:'디지몬 도감 전부 발견 → 🔥 피닉스몬 해금',done:dOK,now:!dOK&&st.dg.seen>=st.dg.total*0.6},
     {t:'파이어 + 피닉스몬 격파 → 🌟 하늘의 제단',done:dexAltar,now:pOK&&dOK&&!dexAltar},
@@ -16248,45 +16251,62 @@ var DF7_STORY=[
    panels:[
      {tag:'CHAPTER 3 · 용암 협곡', name:'관장 이그니스', line:'뜨겁다… <b>용암배지</b>를 가져라!<br>고대 수로가 <b>푸른 호수</b>로 이어진다. 호수 남쪽 부두의 <b>디지파이어 호</b>를 찾아가라.', chars:['p6','d2'], dur:4200}
    ]},
-  {id:'c4', num:'CHAPTER 4', tag:'푸른 호수 · 호수 체육관', title:'관장 푸른물결 — 남쪽 부두의 배', icon:'💧',
+  {id:'c4', num:'CHAPTER 4', tag:'푸른 호수 · 호수 체육관 (마지막 관장)', title:'관장 푸른물결 — 마지막 관장의 보상', icon:'💧',
    done:function(){ try{ return DF2_hasBadge('lake'); }catch(e){ return false; } },
-   clue:'관장 푸른물결: "호수 남쪽 부두에 <b>디지파이어 호</b>가 정박해 있다. 선장이 균열과 마스터볼의 전설을 알고 있지."',
+   clue:'관장 푸른물결: "호수 남쪽 부두에 <b>디지파이어 호</b>가 정박해 있다. 선장이 균열과 마스터볼의 전설을 알고 있지."<br>마지막 관장을 꺾은 보상으로 <b>🟣 보너스 마스터볼 ×1</b>과 <b>⚔ 반대편 불꽃의 에이스</b> 이벤트가 열렸다.',
    panels:[
      {tag:'CHAPTER 4 · 푸른 호수', name:'관장 푸른물결', line:'이 바다를 건너다니… <b>호수배지</b>는 너의 것이다!<br>남쪽 부두의 <b>디지파이어 호</b>로 가라. 선장이 바다 균열과 <b>마스터볼</b>의 전설을 알고 있다.', chars:['p131'], dur:4200}
    ]},
+  {id:'ace', num:'CHAPTER 4.6', tag:'마지막 관장 직후 · 반대편 불꽃의 에이스 (마스터볼 전용)', title:'워그레이몬 / 리자몽 — 이길 수 없는 위압감', icon:'⚔',
+   done:function(){ return !!STORY_f().df8AceCaught; },
+   clue:'마지막 관장(호수 체육관) 격파 보상 <b>🟣 보너스 마스터볼 1개</b>. 스타터의 반대편 에이스 — 파이리 스타터면 <b>워그레이몬(d4)</b>, 아구몬 스타터면 <b>리자몽(p6)</b> — 는 일반 공격으로는 <b>절대 이길 수 없고</b>, 오직 <b>마스터볼</b>만 통한다. 포획하면 계열 전체가 도감에 일괄 등록된다.',
+   panels:[
+     {tag:'CHAPTER 4.6 · 반대편 불꽃', name:'이길 수 없는 위압감', line:'마지막 관장을 꺾자 호수 동쪽 제단에 <b>반대편 불꽃의 에이스</b>가 모습을 드러냈다.<br>스타터의 반대편 — <b>워그레이몬</b> 또는 <b>리자몽</b>.', chars:['p4','d1'], dur:4000},
+     {tag:'반대편 불꽃의 에이스 · 마스터볼 전용', name:'절대 이길 수 없는 위압감!', line:'일반 공격은 절대 통하지 않는다. <b>절대 이길 수 없는 위압감!</b><br>오직 <b>마스터볼</b>만이 이 불꽃을 잠재우고, 계열 전체를 도감에 새긴다.', chars:['p4','d1'], dur:4200, heavy:true}
+   ]},
   {id:'c45', num:'CHAPTER 4.5', tag:'항해편 · 디지파이어 호', title:'선상 습격 사건과 마스터볼', icon:'🚢',
    done:function(){ return !!STORY_f().cruiseCleared; },
-   clue:'디지파이어 호 갑판에서 밀항단을 물리치고 <b>마스터볼</b>을 받았다. "세계가 갈라질 때 바다가 건네는 열쇠 — 어떤 몬스터도 거절할 수 없는 단 한 번의 찬스."',
+   clue:'디지파이어 호 갑판에서 밀항단을 물리치고 <b>마스터볼</b>을 받았다. "세계가 갈라질 때 바다가 건네는 열쇠 — 어떤 몬스터도 거절할 수 없는 단 한 번의 찬스."<br>항해를 마치면 남쪽 부두 옆 <b>비밀 신사</b>가 열리고, 이벤트 한정 <b>뮤(Lv.60)</b>가 기다린다 — 마스터볼 확정 포획.',
    panels:[
      {tag:'CHAPTER 4.5 · 항해편', name:'디지파이어 호', line:'푸른 호수 남쪽 부두에서 <b>디지파이어 호</b>에 몸을 실었다.<br>고대 수로를 지나 바다로 이어지는 항로 — 수면 아래로 붉은 균열이 번쩍인다.', chars:['p131'], dur:4200},
      {tag:'갑판 위의 습격', name:'밀항단 두목 녹스', line:'수상한 승객 베일과 밀항단 두목 녹스의 습격을 물리쳤다.<br>균열이 잠잠해지자 선장이 전설의 열쇠 — <b>마스터볼</b>을 건넸다.', chars:['d13','d22'], dur:4400, heavy:true},
-     {tag:'DIGIFIRE HO · 선장 넵튠', name:'세계가 갈라질 때 바다가 건네는 열쇠', line:'"마스터볼은 단 한 번의 찬스라네. 어떤 몬스터든 거절할 수 없지."<br>배는 <b>성역 부두</b>에 정박했다.', chars:['p131','p9'], dur:4000}
+     {tag:'DIGIFIRE HO · 선장 넵튠', name:'세계가 갈라질 때 바다가 건네는 열쇠', line:'"마스터볼은 단 한 번의 찬스라네. 어떤 몬스터든 거절할 수 없지."<br>그리고 남쪽 부두 옆, <b>비밀 신사</b>의 문이 열렸다.', chars:['p131','p9'], dur:4000}
    ]},
-  {id:'chosen', num:'CHOSEN', tag:'선택받은 자들 · 태일 → 지우', title:'두 세계의 불꽃이 맞물리다', icon:'⚔',
+  {id:'chosen', num:'CHOSEN', tag:'선택받은 자들 · 태일 → 지우 → 전설의 제단', title:'두 전설의 불꽃이 깨어나다', icon:'⚔',
    done:function(){ var f=STORY_f(); return !!(f.taichiWin&&f.satoshiWin); },
-   clue:'태일의 <b>용기의 문장</b>과 지우의 <b>불꽃의 증표</b>가 맞물려 두 세계를 잇는 길이 열렸다.',
+   clue:'태일을 격파하면 <b>주작몬(d12)</b>이 동쪽 제단에, 지우를 격파하면 <b>파이어(p146)</b>가 서쪽 제단에 모습을 드러낸다. 둘 다 <b>볼로는 잡을 수 없고</b>, 배틀로 이겨야 동료가 된다. 둘 다 격파하면 하늘의 제단이 열린다.',
    panels:[
-     {tag:'CHAMPION · 용기의 문장', name:'태일', line:'태일과 워그레이몬은 두 세계를 잇는 <b>용기의 문장</b>을 건넸다.<br>"파이널파이어를 이길 힘은 네 안에 있어."', chars:['d4'], dur:4000},
-     {tag:'CHAMPION · 불꽃의 증표', name:'지우', line:'태일의 문장과 맞물려 지우가 길을 열었다.<br>"이제 두 세계의 불꽃이 하나가 될 차례야." — <b>불꽃의 증표</b> 획득.', chars:['p25','p6'], dur:4400, heavy:true}
+     {tag:'CHAMPION · 용기의 문장', name:'태일', line:'태일과 워그레이몬은 <b>용기의 문장</b>을 건넸다.<br>"그 용기를 증명해라 — 동쪽 제단에서 <b>주작몬(d12)</b>이 기다린다."', chars:['d4'], dur:4000},
+     {tag:'CHAMPION · 불꽃의 증표', name:'지우', line:'지우가 <b>불꽃의 증표</b>를 건넸다.<br>"서쪽 제단에서 <b>파이어(p146)</b>가 기다려. 두 전설을 모두 넘어서면 하늘의 제단이 열려."', chars:['p25','p6'], dur:4400, heavy:true}
    ]},
-  {id:'c5', num:'CHAPTER 5', tag:'시련의 정상 · 하늘의 제단', title:'파이널파이어 — 불꽃의 계승자', icon:'🌟',
+  {id:'c5', num:'CHAPTER 5', tag:'시련의 정상 · 하늘의 제단', title:'파이널파이어 — 도감 완성의 시작', icon:'🌟',
    done:function(){ var f=STORY_f(); return !!(f.fusionWin||f.ending1); },
-   clue:'Lv.62 파이널파이어는 약점이 없고 볼로는 잡히지 않는다. 격파하면 메인 파트너가 되어 <b>1차 스토리 엔딩</b>과 도감 레이더가 열린다.',
+   clue:'<b>파이어(p146)</b>와 <b>주작몬(d12)</b>을 모두 배틀로 격파하면 하늘의 제단이 열린다. Lv.70 파이널파이어(z1)는 약점이 없고 <b>볼로는 잡히지 않는다</b>. 격파하면 메인 파트너가 되어 1차 스토리 엔딩 — 그리고 <b>파이널파이어의 힘</b>으로 쓰러뜨린 상대를 자동 영입하는 도감 완성 루프가 열린다.',
    panels:[
-     {tag:'CHAPTER 5 · 시련의 정상', name:'파이널파이어', line:'용기의 문장과 불꽃의 증표가 맞물려 <b>시련의 정상</b>이 열렸다.<br>하늘의 제단에서 Lv.62 <b>파이널파이어</b>가 기다린다.', chars:['z1'], dur:4400, heavy:true},
-     {tag:'1차 엔딩 · 불꽃의 계승자', name:'두 세계의 불꽃이 하나가 되다', line:'파이널파이어는 패배를 인정하고 메인 파트너가 되었다.<br>불꽃의 초원에서 시작된 여행이 하늘의 제단에서 완성되었다. — <b>1차 스토리 엔딩</b>', chars:['z1','p6'], dur:4600, heavy:true}
+     {tag:'CHAPTER 5 · 시련의 정상', name:'파이널파이어', line:'파이어와 주작몬의 불꽃이 하늘에서 하나로 겹쳤다.<br>하늘의 제단에서 Lv.70 <b>파이널파이어</b>가 기다린다.', chars:['z1'], dur:4400, heavy:true},
+     {tag:'1차 엔딩 · 불꽃의 계승자', name:'끝이 아니라 시작', line:'파이널파이어는 패배를 인정하고 메인 파트너가 되었다. — <b>1차 스토리 엔딩</b><br><b>파이널파이어와 함께 남은 포켓몬·디지몬을 영입해 도감을 완성하라!</b>', chars:['z1','p6'], dur:4600, heavy:true}
    ]},
-  {id:'epilogue', num:'EPILOGUE', tag:'파이어 · 주작몬', title:'전설의 각성 — 이야기의 끝에서', icon:'🕊',
+  {id:'epilogue', num:'EPILOGUE', tag:'파이널파이어 · 도감 완성 루프', title:'이야기의 끝에서 — 남은 불꽃을 모아라', icon:'🔥',
    done:function(){ return !!STORY_f().ending1; },
-   clue:'1차 엔딩 이후, <b>파이어(p146)</b>와 <b>주작몬(d12)</b>이 진정한 각성을 시작한다. 시련의 정상과 하늘의 제단에서 그 모습을 드러낸다.',
-   subs:function(){ var f=STORY_f(); var seen=(S&&S.seen)||{}, dex=(S&&S.dex)||[];
+   clue:'파이널파이어는 끝이 아니라 <b>본격 도감 완성 엔드게임의 시작</b>. <b>파이널파이어의 힘</b>으로 상대를 기절시키면 그 몬스터가 내 동료가 되어 도감에 등록된다. 남은 포켓몬·디지몬을 영입해 도감을 완성하라!',
+   subs:function(){ var f=STORY_f();
      return [
-       {t:'🦅 파이어(p146) 각성', on:!!f.bossPWin},
-       {t:'🐦 주작몬(d12) 각성', on:!!(seen.d12||dex.indexOf('d12')>=0)}
+       {t:'🦅 파이어(p146) 격파 · 합류', on:!!f.bossPWin},
+       {t:'🐦 주작몬(d12) 격파 · 합류', on:!!f.bossDWin},
+       {t:'🌟 파이널파이어(z1) 합류', on:!!(f.fusionWin||f.ending1)},
+       {t:'⚔ 반대편 불꽃의 에이스 포획', on:!!f.df8AceCaught},
+       {t:'🌀 비밀 신사 · 뮤(p151) 포획', on:!!f.mewCaught}
      ]; },
    panels:[
-     {tag:'EPILOGUE · 파이어', name:'불사조의 각성', line:'하늘의 제단 너머, 도감의 모든 불꽃이 모이자 <b>파이어(p146)</b>가 다시 날개를 폈다.<br>전설은 이제 각성의 시험을 기다린다.', chars:['p146'], dur:4200, heavy:true},
-     {tag:'EPILOGUE · 주작몬', name:'남방의 불꽃이 깨어난다', line:'시련의 정상 깊은 곳에서 <b>주작몬(d12)</b>이 울음을 터뜨렸다.<br>두 전설의 각성이, 진정한 이야기의 끝을 연다.', chars:['d12'], dur:4200}
+     {tag:'EPILOGUE · 파이널파이어', name:'도감 완성의 시작', line:'파이널파이어는 말했다. "…이제 시작이다."<br><b>파이널파이어와 함께 남은 포켓몬·디지몬을 영입해 도감을 완성하라!</b>', chars:['z1'], dur:4200, heavy:true},
+     {tag:'EPILOGUE · 남은 불꽃', name:'자동 영입 · 비밀 신사', line:'파이널파이어가 기절시킨 상대는 자동으로 내 동료가 되어 도감에 등록된다.<br>남쪽 부두 옆 <b>비밀 신사</b>의 환상의 포켓몬 <b>뮤(Lv.60)</b>도 잊지 마라.', chars:['z1','p151'], dur:4400}
+   ]},
+  {id:'mew', num:'HIDDEN', tag:'비밀 신사 — 환상의 포켓몬 뮤(Lv.60)', title:'환상의 방 — 이벤트 한정 뮤', icon:'🌈',
+   done:function(){ return !!STORY_f().mewCaught; },
+   clue:'디지파이어 호 항해를 마치면 남쪽 부두 옆 <b>비밀 신사</b>가 열린다. 이벤트 한정 <b>뮤(Lv.60)</b>는 오직 이곳에만 나타나며, <b>마스터볼</b>로 확정 포획할 수 있다(일반 볼은 약 2%). 포획 전까지 재도전 가능.',
+   panels:[
+     {tag:'HIDDEN ROUTE · 비밀 신사', name:'환상의 포켓몬', line:'항해를 마친 남쪽 부두 옆, <b>비밀 신사</b>의 문이 열렸다.<br>환상의 포켓몬 <b>뮤(Lv.60)</b>가 빛 속에서 기다린다.', chars:['p151'], dur:4200, heavy:true},
+     {tag:'EVENT LIMITED · 뮤', name:'마스터볼 확정 포획', line:'이곳에서만 만나는 이벤트 한정 종.<br><b>마스터볼</b>로 확정 포획하고 환상의 도감을 완성하라!', chars:['p151'], dur:4000}
    ]}
 ];
 function DF7_findChapter(id){ for(var i=0;i<DF7_STORY.length;i++) if(DF7_STORY[i].id===id) return DF7_STORY[i]; return null; }
@@ -16296,21 +16316,24 @@ function DF7_currentChapter(){
   return DF7_STORY[DF7_STORY.length-1];
 }
 function DF7_milestones(){
-  DF7_ensure(); var f=STORY_f(); var seen=(S&&S.seen)||{}, dex=(S&&S.dex)||[];
+  DF7_ensure(); var f=STORY_f();
   var ls=[
     {t:'프롤로그 · 불꽃 균열',on:!!f.prologueSeen},
     {t:'새싹배지 (CHAPTER 1)',on:DF7_chapterDone(DF7_STORY[1])},
     {t:'불꽃배지 (CHAPTER 2)',on:DF7_chapterDone(DF7_STORY[2])},
     {t:'용암배지 (CHAPTER 3)',on:DF7_chapterDone(DF7_STORY[3])},
-    {t:'호수배지 (CHAPTER 4)',on:DF7_chapterDone(DF7_STORY[4])},
-    {t:'디지파이어 호 항해 완료 · 마스터볼 획득',on:!!f.cruiseCleared},
-    {t:'챔피언 태일 격파 · 용기의 문장',on:!!f.taichiWin},
-    {t:'챔피언 지우 격파 · 불꽃의 증표',on:!!f.satoshiWin},
+    {t:'마지막 관장 · 호수배지 (CHAPTER 4)',on:DF7_chapterDone(DF7_STORY[4])},
+    {t:'🎁 마지막 관장 보상 · 🟣 보너스 마스터볼 ×1',on:!!f.gymBonusMasterBall},
+    {t:'⚔ 반대편 불꽃의 에이스 포획 (워그레이몬/리자몽 · 마스터볼 전용)',on:!!f.df8AceCaught},
+    {t:'🚢 디지파이어 호 항해 완료 · 크루즈 마스터볼 ×1',on:!!f.cruiseCleared},
+    {t:'🌀 비밀 신사 · 환상의 포켓몬 뮤(Lv.60) 포획',on:!!f.mewCaught},
+    {t:'챔피언 태일 격파 → 🐦 주작몬(d12) 해금',on:!!f.taichiWin},
+    {t:'🐦 주작몬(d12) 격파 · 합류 (볼 봉인)',on:!!f.bossDWin},
+    {t:'챔피언 지우 격파 → 🦅 파이어(p146) 해금',on:!!f.satoshiWin},
+    {t:'🦅 파이어(p146) 격파 · 합류 (볼 봉인)',on:!!f.bossPWin},
     {t:'CHAPTER 5 · 시련의 정상 개방',on:!!f.ch5Open},
-    {t:'파이널파이어 격파 · 1차 엔딩',on:!!(f.fusionWin||f.ending1)},
-    {t:'진엔딩 · 도감 100%',on:!!f.trueEnd},
-    {t:'에필로그 · 파이어(p146) 각성',on:!!f.bossPWin},
-    {t:'에필로그 · 주작몬(d12) 각성',on:!!(seen.d12||dex.indexOf('d12')>=0)}
+    {t:'🌟 파이널파이어(z1 · Lv.70) 격파 · 1차 엔딩',on:!!(f.fusionWin||f.ending1)},
+    {t:'진엔딩 · 도감 100%',on:!!f.trueEnd}
   ];
   return ls;
 }
@@ -16400,7 +16423,7 @@ function DF7_playEpilogue(){
   DF2_cinemaSeq(ch.panels).then(function(){
     S.flags.epilogueSeen=true; try{ writeSave(); }catch(e){}
     DF7._epiRunning=false; W3.locked=false;
-    try{ wtoast('📜 에필로그가 기록되었다 — 파이어 · 주작몬',2500); }catch(e){}
+    try{ wtoast('📜 에필로그가 기록되었다 — 파이널파이어와 도감 완성의 시작',2500); }catch(e){}
   }).catch(function(e){ DF7._epiRunning=false; W3.locked=false; DF7_err('epilogue',e); });
 }
 function DF7_scheduleEpilogue(){
@@ -17383,11 +17406,11 @@ try{
     }
     if(TRAINERS.taichi){
       TRAINERS.taichi.intro='체육관 네 곳을 모두 깼다고? 나와 워그레이몬이 마지막 시험이다!<br><span style="font-size:10px;color:#bfe0ff">두 세계가 겹친 이유… 그 답을 찾으려면 내 용기의 문장을 넘어라.</span>';
-      TRAINERS.taichi.win='용기의 문장을 받아라. 파이널파이어를 이길 힘은 네 안에 있어. 지우가 호수 위에서 기다린다 — 두 세계의 불꽃이 맞물릴 차례다.';
+      TRAINERS.taichi.win='용기의 문장을 받아라. 그 용기를 증명해라 — 호수 동쪽 제단에서 주작몬(d12)이 기다린다!';
     }
     if(TRAINERS.satoshi){
       TRAINERS.satoshi.intro='여기까지 왔구나! 나와 파이카가 마지막으로 길을 열어 줄게.<br><span style="font-size:10px;color:#ffd9a0">태일의 용기와 내 불꽃의 증표가 만나야 하늘의 제단이 열려.</span>';
-      TRAINERS.satoshi.win='네가 진짜 챔피언이야. 불꽃의 증표를 받아! 이제 두 세계의 불꽃이 하나가 된다 — 시련의 정상에서 파이널파이어가 기다려.';
+      TRAINERS.satoshi.win='네가 진짜 챔피언이야. 불꽃의 증표를 받아! 호수 서쪽 제단에서 파이어(p146)가 기다린다 — 두 전설을 모두 넘어서면 하늘의 제단이 열려.';
     }
   }
 }catch(e){ DF7_err('storyText',e); }
@@ -17431,6 +17454,1085 @@ if(document.readyState==='loading'){
 } else setTimeout(DF7_boot,60);
 window.addEventListener('load',function(){ setTimeout(function(){ try{ injectStyle(); DF7_injectUI(); DF7_ensure(); }catch(e){} },1200); });
 
+})();
+
+</script>
+
+<script>
+
+/* ================= 디지파이어 8차 대개편 (2026-12-24) ================= */
+/* =====================================================================
+   디지파이어 8차 대개편 — DF8 (엔드게임 · 도감 루프)
+   ① 마지막 체육관 관장(호수 체육관) 격파 보상 — 보너스 마스터볼 ×1 + 반대편 불꽃의 에이스
+      · 파이리 스타터 → 워그레이몬(d4) / 아구몬 스타터 → 리자몽(p6)
+      · 절대 이길 수 없는 위압감(일반 공격 불가) · 마스터볼 전용 · 확정 포획 · 계열 도감 일괄 등록
+   ② 비밀 신사 — 환상의 포켓몬 뮤(p151 · Lv.60 · 이벤트 한정)
+      · 디지파이어 호 항해 완료 후 남쪽 부두 옆 비밀 신사 개방 · 마스터볼 확정 포획 · 재도전 가능
+   ③ 지우 격파 → 파이어(p146) · 태일 격파 → 주작몬(d12 · d95에서 통일) · 둘 다 격파 → 파이널파이어(z1)
+      · 3대 전설은 볼 투척 완전 봉인 · 배틀 승리 시 확정 합류(도감 등록)
+   ④ 파이널파이어(z1) 초월 스펙(Lv.70) · 약점 무효 1배 유지 · 아군 z1이 기절시킨 상대 자동 영입(도감 루프)
+   ⑤ 파이리·아구몬 계열 / p146·d95·d12·z1·p151 야생·로밍·미출현 보장
+   ⑥ 스토리 일지 · 에필로그 · 모험 가이드 · 표지판 힌트 갱신
+   ===================================================================== */
+(function(){
+'use strict';
+var DF8 = window.DF8 = {ver:8, ready:false, _aceKey:null};
+function err(tag,e){ try{ if(typeof logErr==='function') logErr('df8'+tag+': '+(e&&e.message||e)); }catch(_){} }
+var LEGENDS=['p146','d12','z1'];
+var NO_WILD=['p146','d95','d12','z1','p151','p4','p5','p6','d1','d2','d3','d4'];
+var ACE_LINES={d4:['d1','d2','d3','d4'],p6:['p4','p5','p6']};
+var SEAL_LEGEND='🚫 전설의 봉인! 볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!';
+var SEAL_ACE='🚫 절대 이길 수 없는 위압감! 마스터볼을 던져라!';
+
+function ensure(){
+  if(typeof S==='undefined'||!S) return false;
+  if(!S.flags||typeof S.flags!=='object') S.flags={};
+  if(!Array.isArray(S.dex)) S.dex=[];
+  if(!S.seen||typeof S.seen!=='object') S.seen={};
+  if(!Array.isArray(S.box)) S.box=[];
+  return true;
+}
+function ff(){ ensure(); return S.flags; }
+function has(fl){ ensure(); return !!S.flags[fl]; }
+function josa2(name,a,b){ try{ return (typeof josa==='function')?josa(name,a,b):b; }catch(e){ return b; } }
+
+/* =====================================================================
+   1. 스타일 · 씰 배너
+   ===================================================================== */
+function injectStyle(){
+  try{
+    if(document.getElementById('df8style')) return;
+    var st=document.createElement('style'); st.id='df8style';
+    st.textContent=[
+      '#df8Seal{display:none;position:absolute;left:50%;top:calc(max(8px,env(safe-area-inset-top)) + 126px);transform:translateX(-50%);z-index:82;max-width:94%;width:max-content;padding:7px 12px;border-radius:12px;font-family:"Gowun Dodum","Apple SD Gothic Neo",system-ui,sans-serif;font-weight:900;font-size:11.5px;line-height:1.35;text-align:center;color:#fff2dc;background:rgba(34,8,14,.92);border:1.5px solid #ff8a5a;box-shadow:0 6px 18px rgba(0,0,0,.6);pointer-events:none;text-shadow:0 1px 4px #000;word-break:keep-all}',
+      '#df8Seal.on{display:block}',
+      '.df8-tag{display:inline-block;font-size:8.5px;font-weight:900;padding:2px 7px;border-radius:999px;background:#b06bff;color:#fff;margin-left:4px;vertical-align:middle}',
+      '.df8-limited{display:inline-block;font-size:8.5px;font-weight:900;padding:2px 7px;border-radius:999px;background:#ff6fd8;color:#22001a;margin-left:4px;vertical-align:middle}'
+    ].join('\n');
+    (document.head||document.documentElement).appendChild(st);
+  }catch(e){ err('style',e); }
+}
+function setSealBanner(text){
+  try{
+    var st=document.getElementById('stage')||document.body;
+    var el=document.getElementById('df8Seal');
+    if(!el){ el=document.createElement('div'); el.id='df8Seal'; st.appendChild(el); }
+    if(!text){ el.classList.remove('on'); el.textContent=''; return; }
+    el.textContent=text; el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  }catch(e){}
+}
+
+/* =====================================================================
+   2. 스타터 판정 · 이벤트 상태 · 세이브 호환
+   ===================================================================== */
+function starterAce(){
+  try{
+    var st=(S&&S.starter)||'';
+    if(st==='p4'||st==='p5'||st==='p6') return 'd4';
+    if(st==='d1'||st==='d2'||st==='d3'||st==='d4') return 'p6';
+    var hasFire=false, i;
+    var all=[].concat(S.party||[], S.box||[]);
+    for(i=0;i<all.length;i++){ if(all[i]&&(all[i].key==='p4'||all[i].key==='p5'||all[i].key==='p6')) hasFire=true; }
+    if(!hasFire){ var dex=S.dex||[]; for(i=0;i<dex.length;i++){ if(dex[i]==='p4'||dex[i]==='p5'||dex[i]==='p6') hasFire=true; } }
+    return hasFire?'d4':'p6';
+  }catch(e){ return 'p6'; }
+}
+function getAceKey(){ ensure(); if(!S.flags.df8AceKey) S.flags.df8AceKey=starterAce(); return S.flags.df8AceKey; }
+function aceCaught(){ return has('df8AceCaught'); }
+function aceUnlocked(){
+  try{ return !!(has('gymBonusMasterBall') && (typeof DF2_hasBadge==='function' && DF2_hasBadge('lake'))); }catch(e){ return false; }
+}
+function mewUnlocked(){ return has('cruiseCleared') && !has('mewCaught'); }
+function legendUnlocked(key){
+  if(key==='d12') return has('taichiWin') && !has('bossDWin');
+  if(key==='p146') return has('satoshiWin') && !has('bossPWin');
+  return false;
+}
+function migrate(){
+  if(!ensure()) return;
+  try{
+    var f=S.flags, dex=S.dex, seen=S.seen;
+    if(!f.df8Migrated){
+      f.df8Migrated=true;
+      /* 레거시 d95(피닉스몬) → d12(주작몬) 통일 */
+      if(dex.indexOf('d95')>=0 || seen.d95){
+        var conv=function(list){ (list||[]).forEach(function(m){
+          if(m&&m.key==='d95'){ m.key='d12'; try{ m.moves=movesFor('d12',m.lvl).map(function(k){ return {k:k,pp:(MOVES[k]?MOVES[k].pp:10)}; }); }catch(e){} }
+        }); };
+        conv(S.party); conv(S.box);
+        if(dex.indexOf('d12')<0) dex.push('d12');
+        seen.d12=1; f.bossDWin=true;
+        var hasD12=(S.party||[]).some(function(m){return m.key==='d12';})||(S.box||[]).some(function(m){return m.key==='d12';});
+        if(!hasD12){ var md=makeMon('d12',58); if(S.party.length<6) S.party.push(md); else S.box.push(md); }
+      }
+      /* 구 세이브: v8 이전에 호수배지를 이미 얻었으면 보너스 마스터볼 1회 지급 */
+      if(typeof DF2_hasBadge==='function' && DF2_hasBadge('lake') && !f.gymBonusMasterBall){
+        f.gymBonusMasterBall=true;
+        try{ addItem('masterball',1); }catch(e){}
+      }
+    }
+    if(dex.indexOf('p146')>=0||f.bossP) f.bossPWin=true;
+    if(dex.indexOf('d12')>=0) f.bossDWin=true;
+    if(f.fusionWin||f.ending1){ f.bossPWin=true; f.bossDWin=true; }
+    if(f.bossPWin&&f.bossDWin) f.skyAltar=true;
+    if(!f.df8AceKey) f.df8AceKey=starterAce();
+    if(f.gymBonusMasterBall || (typeof DF2_hasBadge==='function' && DF2_hasBadge('lake'))) f.df8AceUnlocked=true;
+    /* z1 중복 방지 · 합류 보장 */
+    if(f.fusionWin||f.ending1){
+      var zs=[];
+      ['party','box'].forEach(function(k){ (S[k]||[]).forEach(function(m){ if(m&&m.key==='z1') zs.push(m); }); });
+      if(!zs.length){ var mz=makeMon('z1',70); if(S.party.length<6) S.party.push(mz); else S.box.push(mz); }
+      else if(zs.length>1){
+        var kept=false;
+        ['party','box'].forEach(function(k){
+          S[k]=(S[k]||[]).filter(function(m){ if(m&&m.key==='z1'){ if(kept) return false; kept=true; } return true; });
+        });
+      }
+      if(dex.indexOf('z1')<0) dex.push('z1');
+      seen.z1=1;
+      ['party','box'].forEach(function(k){
+        (S[k]||[]).forEach(function(m){
+          if(m&&m.key==='z1'){
+            var want=['solarblast','starinferno','sacredfire','skyattack'];
+            if(!m.moves||!m.moves.some(function(x){return x&&x.k==='solarblast';})||!m.moves.some(function(x){return x&&x.k==='starinferno';})){
+              m.moves=want.map(function(kk){ return {k:kk,pp:(MOVES[kk]?MOVES[kk].pp:10)}; });
+            }
+          }
+        });
+      });
+    }
+    if(f.cruiseCleared && f.mewShrineNoticed==null) f.mewShrineNoticed=true;
+    try{ writeSave(); }catch(e){}
+  }catch(e){ err('migrate',e); }
+}
+function ensureEventBall(which){
+  ensure();
+  try{
+    if(typeof bagCount==='function' && bagCount('masterball')>0) return true;
+    var flag='df8Reserve_'+which;
+    if(!S.flags[flag]){
+      S.flags[flag]=true;
+      try{ addItem('masterball',1); }catch(e){}
+      try{ writeSave(); updateHud3(); }catch(e){}
+      try{ wtoast('🟣 진행 보호 — '+(which==='ace'?'관장':'선장')+'이 맡긴 예비 마스터볼 1개를 챙겼다!',3400); }catch(e){}
+    }
+  }catch(e){ err('eventball',e); }
+  return (typeof bagCount==='function') ? bagCount('masterball')>0 : false;
+}
+
+/* =====================================================================
+   3. 월드 이벤트 거점 (PLACES) + 3D 마커
+   ===================================================================== */
+var MARK_DEFS=[
+  {id:'df8ace', kind:'df8ace', name:'반대편 불꽃의 에이스', x:38, z:-230, r:4.6, cr:1.6, warp:true,
+   h:2.7, label:'⚔ 반대편 불꽃의 에이스', color:'#ffd9a0', glow:'rgba(255,140,60,.9)', light:0xff8a3c},
+  {id:'df8mew', kind:'df8mew', name:'비밀 신사 · 환상의 포켓몬 뮤', x:22, z:-238, r:4.6, cr:1.6, warp:true,
+   h:1.7, label:'🌀 비밀 신사 · 뮤 Lv.60', color:'#ffe0f6', glow:'rgba(255,150,240,.9)', light:0xff7ae0},
+  {id:'df8legend_d', kind:'df8legend', key:'d12', name:'동쪽 제단 · 주작몬', x:22, z:-296, r:4.4, cr:1.6, warp:true,
+   h:3.2, label:'🐦 동쪽 제단 · 주작몬', color:'#ffd0a0', glow:'rgba(255,110,60,.9)', light:0xff5a20},
+  {id:'df8legend_p', kind:'df8legend', key:'p146', name:'서쪽 제단 · 파이어', x:-22, z:-296, r:4.4, cr:1.6, warp:true,
+   h:3.2, label:'🦅 서쪽 제단 · 파이어', color:'#ffe9a8', glow:'rgba(255,200,90,.9)', light:0xffb040}
+];
+var MARKERS=[];
+function registerPlaces(){
+  try{
+    if(typeof PLACES==='undefined') return;
+    MARK_DEFS.forEach(function(d){
+      var p=null;
+      for(var i=0;i<PLACES.length;i++) if(PLACES[i].id===d.id) p=PLACES[i];
+      if(!p){
+        p={id:d.id, kind:d.kind, name:d.name, x:d.x, z:d.z, r:d.r, cr:d.cr, warp:!!d.warp, df8:true};
+        if(d.key) p.key=d.key;
+        PLACES.push(p);
+      }
+      p.df8=true;
+      MARKERS.push({def:d, place:p, built:false, keyUsed:null});
+    });
+  }catch(e){ err('places',e); }
+}
+function placeActive(p){
+  if(!p||!p.df8) return false;
+  if(p.kind==='df8ace') return aceUnlocked() && !aceCaught();
+  if(p.kind==='df8mew') return mewUnlocked();
+  if(p.kind==='df8legend') return legendUnlocked(p.key);
+  return false;
+}
+function markerKeyFor(m){
+  if(m.def.kind==='df8ace') return getAceKey();
+  if(m.def.kind==='df8mew') return 'p151';
+  return m.def.key;
+}
+function buildMarkerModels(){
+  if(typeof W3==='undefined'||!W3||!W3.scene) return;
+  for(var i=0;i<MARKERS.length;i++){
+    var m=MARKERS[i], p=m.place;
+    if(!p.obj) continue;
+    var want=markerKeyFor(m);
+    if(m.built && m.keyUsed===want) continue;
+    try{
+      if(m.model){ try{ p.obj.remove(m.model); }catch(e){} m.model=null; }
+      else {
+        var nm=makeTextSprite(m.def.label,{y:3.9,scale:0.72,color:m.def.color,font:'900 34px "Apple SD Gothic Neo",system-ui'});
+        p.obj.add(nm); m.tag=nm;
+        var aura=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(m.def.glow),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.5}));
+        aura.scale.set(3.8,4.6,1); aura.position.y=1.7; p.obj.add(aura); m.aura=aura;
+        var lt=new THREE.PointLight(m.def.light,1.3,16,2); lt.position.set(0,2.3,0); p.obj.add(lt); m.lightObj=lt;
+      }
+      var holder=makeMonHolder3(1.0);
+      setMonHolderKey3(holder,want,{h:m.def.h,lod:0});
+      holder.position.set(0,0,0);
+      p.obj.add(holder); m.model=holder; m.keyUsed=want; m.built=true;
+      if(m.tag){ try{ m.tag.material.map.dispose(); }catch(e){} try{ p.obj.remove(m.tag); }catch(e){} }
+      var nm2=makeTextSprite(m.def.label,{y:3.9,scale:0.72,color:m.def.color,font:'900 34px "Apple SD Gothic Neo",system-ui'});
+      p.obj.add(nm2); m.tag=nm2;
+    }catch(e){ err('marker',e); }
+  }
+}
+function tickMarkers(dt){
+  if(typeof W3==='undefined'||!W3||!W3.scene) return;
+  buildMarkerModels();
+  var t=W3.t||0;
+  for(var i=0;i<MARKERS.length;i++){
+    var m=MARKERS[i]; if(!m.built) continue;
+    var act=placeActive(m.place);
+    if(m.model) m.model.visible=act;
+    if(m.tag) m.tag.visible=act;
+    if(m.aura){ m.aura.visible=act; m.aura.material.opacity=.2+.08*Math.sin(t*2.2+i); }
+    if(m.lightObj) m.lightObj.visible=act;
+    if(m.place.ring) m.place.ring.visible=act;
+    if(act&&m.model){
+      m.model.position.y=Math.sin(t*1.7+i)*0.12;
+      m.model.rotation.y+=dt*0.55;
+      try{ if(m.model.userData&&m.model.userData.model) animMon3D(m.model.userData.model,t+i,{moving:false,dt:dt}); }catch(e){}
+    }
+  }
+}
+
+/* =====================================================================
+   4. 이벤트 시트 · 전투 진입
+   ===================================================================== */
+function openAceSheet(){
+  ensure();
+  if(aceCaught()){ try{ wtoast('⚔ 반대편 에이스는 이미 너의 동료가 되었다!',2400); }catch(e){} return; }
+  if(!aceUnlocked()){ try{ wtoast('🔒 마지막 관장(호수 체육관)을 이기면 모습을 드러낸다',2600); }catch(e){} return; }
+  var key=getAceKey(), nm=spName(key), mb=(typeof bagCount==='function')?bagCount('masterball'):0;
+  var lineTxt=key==='d4'?'<b>아구몬 계열(d1~d4)</b>':'<b>파이리 계열(p4~p6)</b>';
+  openSheet('⚔ 반대편 불꽃의 에이스',`<div class="bossgift">
+    <div class="bg-title">OPPOSITE FLAME · MASTER BALL ONLY</div>
+    <div class="bg-name">${nm} <span style="font-size:14px">Lv.65</span></div>
+    <div class="bg-desc">${key==='d4'?'아구몬 계열의 최종 진화 — <b>워그레이몬(d4)</b>':'파이리 계열의 최종 진화 — <b>리자몽(p6)</b>'}${josa2(nm,'이','가')} 두 세계의 균열 너머에서 나타났다!<br><br>
+      🚫 <b>절대 이길 수 없는 위압감!</b> 일반 공격은 통하지 않는다.<br>
+      ⚪ 몬스터볼·수퍼볼·하이퍼볼도 전부 튕겨낸다.<br>
+      🟣 <b>오직 마스터볼만!</b> 던지면 <b>확정 포획</b>.<br>
+      📖 포획하면 ${lineTxt}${josa2(lineTxt,'이','가')} 도감에 <b>일괄 등록</b>된다.</div>
+    <div class="bg-foot">보유 🟣 마스터볼 ×${mb} · 도망·패배해도 다시 도전할 수 있다</div></div>
+    <button class="df2g-btn" id="df8AceGo">⚔ ${nm}에게 도전 (마스터볼만)</button>
+    <button class="df2g-btn ghost" id="df8AceClose" style="margin-top:7px">나중에 (호수 동쪽 제단)</button>`);
+  var b=document.getElementById('df8AceGo'); if(b) b.onclick=function(){ try{closeSheet();}catch(e){} startAceEvent(); };
+  var c=document.getElementById('df8AceClose'); if(c) c.onclick=function(){ try{closeSheet();}catch(e){} };
+}
+function openMewSheet(){
+  ensure();
+  if(has('mewCaught')){ try{ wtoast('🌀 뮤는 이미 너의 동료가 되었다!',2400); }catch(e){} return; }
+  if(!has('cruiseCleared')){ try{ wtoast('🔒 디지파이어 호 항해를 마치면 비밀 신사가 열린다',2600); }catch(e){} return; }
+  var mb=(typeof bagCount==='function')?bagCount('masterball'):0;
+  openSheet('🌀 비밀 신사 · 환상의 포켓몬',`<div class="bossgift">
+    <div class="bg-title">HIDDEN SHRINE · EVENT LIMITED</div>
+    <div class="bg-name">뮤 <span style="font-size:14px">Lv.60</span> <span class="df8-limited">이벤트 한정</span></div>
+    <div class="bg-desc">디지파이어 호 항해를 마치자 남쪽 부두 옆 <b>비밀 신사</b>가 열렸다.<br>
+      이곳에만 나타나는 <b>이벤트 한정</b> 환상의 포켓몬 <b>뮤(p151)</b>!<br><br>
+      🟣 <b>마스터볼 — 확정 포획</b><br>
+      ⚪ 일반 볼은 <b>매우 낮은 확률</b>(약 2%)로만 잡힌다.<br>
+      🌀 포획 전까지는 몇 번이든 다시 도전할 수 있다.</div>
+    <div class="bg-foot">보유 🟣 마스터볼 ×${mb} · 이벤트 한정 Lv.60 뮤</div></div>
+    <button class="df2g-btn" id="df8MewGo">🌀 뮤에게 도전</button>
+    <button class="df2g-btn ghost" id="df8MewClose" style="margin-top:7px">나중에</button>`);
+  var b=document.getElementById('df8MewGo'); if(b) b.onclick=function(){ try{closeSheet();}catch(e){} startMewEvent(); };
+  var c=document.getElementById('df8MewClose'); if(c) c.onclick=function(){ try{closeSheet();}catch(e){} };
+}
+function openLegendSheet(key){
+  ensure();
+  if((key==='p146'&&has('bossPWin'))||(key==='d12'&&has('bossDWin'))){ try{ wtoast('이미 이겼다! 🏆',2200); }catch(e){} return; }
+  if(!legendUnlocked(key)){ try{ wtoast(key==='p146'?'🔒 챔피언 지우를 이기면 서쪽 제단에 모습을 드러낸다':'🔒 챔피언 태일을 이기면 동쪽 제단에 모습을 드러낸다',2800); }catch(e){} return; }
+  showLegendOffer(key);
+}
+function showLegendOffer(key){
+  ensure();
+  if(key==='d12' && (!has('taichiWin')||has('bossDWin'))) return;
+  if(key==='p146' && (!has('satoshiWin')||has('bossPWin'))) return;
+  var nm=key==='p146'?'파이어':'주작몬', icon=key==='p146'?'🦅':'🐦';
+  openSheet(icon+' 전설의 제단 · '+nm,`<div class="bossgift">
+    <div class="bg-title">LEGEND AWAKENED · BATTLE ONLY</div>
+    <div class="bg-name">${nm} <span style="font-size:13px">Lv.${key==='p146'?56:58}</span> <span class="df8-tag">전설</span></div>
+    <div class="bg-desc">${key==='p146'?'지우':'태일'}의 인정을 넘어선 자여 — <b>${nm}(${key})</b>${josa2(nm,'이','가')} 전설의 제단에 모습을 드러냈다!<br><br>
+      🚫 <b>전설의 봉인!</b> 볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!<br>
+      ⚔ 승리하면 <b>${nm}</b>${josa2(nm,'이','가')} 파티(또는 보관함)에 확정 합류하고 도감에 등록된다.</div>
+    <div class="bg-foot">${key==='p146'?'서쪽 제단 (-22, -296)':'동쪽 제단 (22, -296)'} · 재도전 가능</div></div>
+    <button class="df2g-btn" id="df8LegGo">${icon} ${nm}에게 도전</button>
+    <button class="df2g-btn ghost" id="df8LegClose" style="margin-top:7px">나중에</button>`);
+  var b=document.getElementById('df8LegGo'); if(b) b.onclick=function(){ try{closeSheet();}catch(e){} startLegendEvent(key); };
+  var c=document.getElementById('df8LegClose'); if(c) c.onclick=function(){ try{closeSheet();}catch(e){} };
+}
+function startAceEvent(){
+  ensure();
+  var key=getAceKey();
+  if(aceCaught()){ try{ wtoast('이미 동료다!',2000); }catch(e){} return; }
+  if(!aceUnlocked()) return;
+  if(typeof B!=='undefined'&&B.active) return;
+  if(W3.locked||DF2.cine) return;
+  ensureEventBall('ace');
+  W3.locked=true;
+  DF8._aceKey=key;
+  DF2_cinemaSeq([{tag:'OPPOSITE FLAME · 반대편 불꽃', name:key==='d4'?'워그레이몬':'리자몽',
+    line:'반대편 불꽃의 에이스가 길을 막아섰다.<br><b>절대 이길 수 없는 위압감!</b> 마스터볼을 던져라!',
+    chars:[key], dur:3800, heavy:true}]).then(function(){
+      try{ startBattle3({kind:'wild', enemyKey:key, enemyLv:65, theme:'champ'}); }
+      catch(e){ err('aceStart',e); W3.locked=false; DF8._aceKey=null; }
+    });
+}
+function startMewEvent(){
+  ensure();
+  if(has('mewCaught')) return;
+  if(!has('cruiseCleared')) return;
+  if((typeof B!=='undefined'&&B.active)||W3.locked||DF2.cine) return;
+  ensureEventBall('mew');
+  W3.locked=true;
+  DF2_cinemaSeq([{tag:'HIDDEN SHRINE · 비밀 신사', name:'뮤',
+    line:'환상의 포켓몬 <b>뮤(Lv.60)</b>가 신사의 빛 속에서 나타났다!<br>마스터볼이라면 반드시 잡을 수 있다.',
+    chars:['p151'], dur:3800, heavy:true}]).then(function(){
+      try{ startBattle3({kind:'wild', enemyKey:'p151', enemyLv:60, theme:'lake'}); }
+      catch(e){ err('mewStart',e); W3.locked=false; }
+    });
+}
+function startLegendEvent(key){
+  ensure();
+  if((key==='p146'&&has('bossPWin'))||(key==='d12'&&has('bossDWin'))){ try{ wtoast('이미 이겼다! 🏆',2200); }catch(e){} return; }
+  if(!legendUnlocked(key)){
+    try{ wtoast(key==='p146'?'🔒 챔피언 지우를 이기면 서쪽 제단에 모습을 드러낸다':'🔒 챔피언 태일을 이기면 동쪽 제단에 모습을 드러낸다',2800); }catch(e){}
+    return;
+  }
+  if((typeof B!=='undefined'&&B.active)||W3.locked||DF2.cine) return;
+  W3.locked=true;
+  var tid=key==='p146'?'finalP':'finalD', t=TRAINERS[tid];
+  DF2_cinemaSeq([{tag:'LEGEND · '+(key==='p146'?'파이어':'주작몬'), name:key==='p146'?'파이어(p146)':'주작몬(d12)',
+    line:'전설의 봉인! 볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!',
+    chars:[key], dur:3800, heavy:true}]).then(function(){
+      try{
+        startBattle3({kind:'champ', enemy:makeMon(key, key==='p146'?56:58),
+          trainer:{id:tid, name:t.name, party:t.party, reward:t.reward, win:t.win}, theme:key==='p146'?'champ':'sky'});
+        setTimeout(function(){ try{ setLog3('<b>'+t.name+'</b>: '+t.intro); }catch(e){} },700);
+      }catch(e){ err('legendStart',e); W3.locked=false; }
+    });
+}
+function startFinalEvent(){
+  ensure();
+  if(S.flags.fusionWin){ try{ wtoast('이미 전설을 이겼다! 🌟',2200); }catch(e){} return; }
+  if(!(S.flags.bossPWin&&S.flags.bossDWin)){ try{ wtoast('🔒 파이어와 주작몬을 모두 격파해야 열린다',2600); }catch(e){} return; }
+  if((typeof B!=='undefined'&&B.active)||W3.locked||DF2.cine) return;
+  S.flags.skyAltar=true;
+  W3.locked=true;
+  DF2_cinemaSeq([
+    {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
+     line:'파이어와 주작몬의 불꽃이 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
+     chars:['z1'], dur:4200, heavy:true},
+    {tag:'파이널파이어', name:'약점 없음 · Lv.70',
+     line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!',
+     chars:['z1','p6'], dur:3600}
+  ]).then(function(){
+    try{ startFusionBattle3(); }
+    catch(e){ err('final',e); W3.locked=false; }
+  });
+}
+function showFinalOffer(){
+  ensure();
+  if(!(S.flags.bossPWin&&S.flags.bossDWin)) return;
+  if(S.flags.fusionWin) return;
+  openSheet('🌟 파이널파이어 각성 · 하늘의 제단',`<div class="bossgift">
+    <div class="bg-title">FINAL FIRE · ENDGAME BEGINS</div>
+    <div class="bg-name">파이널파이어 <span style="font-size:13px">Lv.70</span> <span class="df8-tag">무약점</span></div>
+    <div class="bg-desc">파이어(p146)와 주작몬(d12)의 불꽃이 하늘에서 하나로 겹쳤다!<br>
+      🌟 <b>파이널파이어(z1)</b>${josa2('파이널파이어','이','가')} 하늘의 제단에서 기다린다.<br><br>
+      🚫 볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!<br>
+      ⚠️ 약점 없음 · 초월적 스펙 · Lv.70<br>
+      🔥 격파하면 메인 파트너가 되어 <b>쓰러뜨린 상대를 자동 영입</b>하는 도감 완성 루프가 열린다!</div>
+    <div class="bg-foot">고대 신전 · 하늘의 제단 (CHAPTER 5) — 지금 바로 도전할 수 있다</div></div>
+    <button class="df2g-btn" id="df8FinalGo">🌟 파이널파이어에게 도전</button>
+    <button class="df2g-btn ghost" id="df8FinalClose" style="margin-top:7px">나중에 (하늘의 제단)</button>`);
+  var b=document.getElementById('df8FinalGo'); if(b) b.onclick=function(){ try{closeSheet();}catch(e){} startFinalEvent(); };
+  var c=document.getElementById('df8FinalClose'); if(c) c.onclick=function(){ try{closeSheet();}catch(e){} };
+}
+function showGym4BonusSheet(){
+  try{
+    ensure();
+    if(!S.flags.gymBonusMasterBall) return;
+    if(typeof curScreen==='undefined'||curScreen!=='scrWorld'||(typeof B!=='undefined'&&B.active)||DF2.cine||(window.DF7Cruise&&window.DF7Cruise.active)){ setTimeout(showGym4BonusSheet,800); return; }
+    var key=getAceKey(), nm=spName(key), mb=(typeof bagCount==='function')?bagCount('masterball'):0;
+    openSheet('🎁 마지막 관장 보상 · 반대편 불꽃의 에이스',`<div class="bossgift">
+      <div class="bg-title">LAST GYM CLEARED · BONUS</div>
+      <div class="bg-name">🟣 보너스 마스터볼 ×1</div>
+      <div class="bg-desc">마지막 체육관(호수 체육관)을 꺾은 보상으로 <b>마스터볼 1개</b>를 받았다!<br>
+        <span style="font-size:10px;color:#c9a190">크루즈선 마스터볼과 별개 — 총 2개의 마스터볼.</span><br><br>
+        ⚔ <b>반대편 불꽃의 에이스</b> — ${key==='d4'?'<b>워그레이몬(d4)</b> (아구몬 계열)':'<b>리자몽(p6)</b> (파이리 계열)'}${josa2(nm,'이','가')} 호수 동쪽 제단에 나타났다!<br>
+        🚫 <b>절대 이길 수 없는 위압감!</b> 일반 공격·일반 볼은 통하지 않는다.<br>
+        🟣 <b>오직 마스터볼만!</b> 던지면 확정 포획 + 계열 도감 일괄 등록.</div>
+      <div class="bg-foot">보유 🟣 마스터볼 ×${mb} · 태일·지우를 만나기 전에 도전할 수 있다</div></div>
+      <button class="df2g-btn" id="df8GymAceGo">⚔ ${nm}에게 지금 도전 (마스터볼 전용)</button>
+      <button class="df2g-btn ghost" id="df8GymAceLater" style="margin-top:7px">나중에 — 호수 동쪽 제단으로</button>`);
+    var b=document.getElementById('df8GymAceGo'); if(b) b.onclick=function(){ try{closeSheet();}catch(e){} startAceEvent(); };
+    var c=document.getElementById('df8GymAceLater'); if(c) c.onclick=function(){ try{closeSheet();}catch(e){} };
+  }catch(e){ err('gymsheet',e); }
+}
+function whenFree(fn, tries){
+  var t0=Date.now();
+  var iv=setInterval(function(){
+    try{
+      if(Date.now()-t0>45000){ clearInterval(iv); return; }
+      if(typeof B!=='undefined'&&B.active) return;
+      if(DF2.cine) return;
+      if(typeof curScreen==='undefined'||curScreen!=='scrWorld') return;
+      if(window.DF7Cruise&&window.DF7Cruise.active) return;
+      if(typeof W3!=='undefined'&&W3.locked) return;
+      clearInterval(iv); fn();
+    }catch(e){ clearInterval(iv); }
+  },350);
+}
+
+/* =====================================================================
+   5. 전설의 제단 UI (DF3_openAltar 대체)
+   ===================================================================== */
+function openAltar(){
+  if(!S) return;
+  var st=DF3.stats();
+  var f=S.flags||{};
+  var pWon=!!f.bossPWin, dWon=!!f.bossDWin;
+  var pOpen=!!f.satoshiWin, dOpen=!!f.taichiWin;
+  var zOpen=pWon&&dWon, zWon=!!f.fusionWin;
+  var row=function(o){
+    return `<div class="li bossrow ${o.secret?'secret':''}">
+      <div class="bicon" style="font-size:20px;width:30px;text-align:center">${o.icon}</div>
+      <div class="info">
+        <div class="t">${o.name} ${o.chip||''}</div>
+        <div class="s">${o.desc}</div>
+        <div class="s" style="font-size:9.5px">${o.prog}</div>
+      </div>
+      <button class="buy" data-df8altar="${o.id}" ${(o.ok&&!o.won)?'':'disabled'}>${o.won?'격파':(o.ok?'도전':'잠김')}</button>
+    </div>`;
+  };
+  var rows=[
+    row({id:'p146', icon:'🦅', name:(pWon||pOpen)?'파이어':'???', chip:'<span class="chip" style="background:#ffd24a">포켓몬</span>',
+      ok:pOpen, won:pWon,
+      desc:pWon?'격파 완료 · 파티에 합류했다 (볼 봉인 · 배틀 승리)':(pOpen?'서쪽 제단에 모습을 드러냈다 · Lv.56 · <b>볼로는 잡을 수 없다</b>':'챔피언 <b>지우</b>를 격파하면 서쪽 제단에 모습을 드러낸다'),
+      prog:'지우 '+(pOpen?'✅':'🔒')+' · 서쪽 제단 (-22, -296)'}),
+    row({id:'d12', icon:'🐦', name:(dWon||dOpen)?'주작몬':'???', chip:'<span class="chip" style="background:#7a4aff;color:#fff">디지몬</span>',
+      ok:dOpen, won:dWon,
+      desc:dWon?'격파 완료 · 파티에 합류했다 (볼 봉인 · 배틀 승리)':(dOpen?'동쪽 제단에 모습을 드러냈다 · Lv.58 · <b>볼로는 잡을 수 없다</b>':'챔피언 <b>태일</b>을 격파하면 동쪽 제단에 모습을 드러낸다'),
+      prog:'태일 '+(dOpen?'✅':'🔒')+' · 동쪽 제단 (22, -296)'}),
+    row({id:'z1', icon:zOpen?'🌟':'❓', name:(zOpen||zWon)?'파이널파이어':'???', secret:true,
+      chip:'<span class="chip" style="background:#b06bff">퓨전</span><span class="chip" style="background:#ffd76a;color:#2a1400">무약점</span>',
+      ok:zOpen, won:zWon,
+      desc:zWon?'격파 완료 · 메인 파트너가 되었다 (자동 영입 도감 루프)':(zOpen?'하늘의 제단이 열렸다 · Lv.70 · <b>볼로는 잡을 수 없다</b>':'<b>파이어(p146)</b>와 <b>주작몬(d12)</b>을 모두 배틀로 격파하면 열린다'),
+      prog:'파이어 '+(pWon?'✅':'🔒')+' · 주작몬 '+(dWon?'✅':'🔒')}),
+    row({id:'df8ace', icon:'⚔', name:aceCaught()?'반대편 에이스 '+spName(getAceKey()):'반대편 불꽃의 에이스',
+      chip:'<span class="chip" style="background:#ff8a3c">이벤트 한정</span>', ok:aceUnlocked(), won:aceCaught(),
+      desc:aceCaught()?'마스터볼로 포획 완료 · 계열 도감 일괄 등록':(aceUnlocked()?'호수 동쪽 제단 · Lv.65 · <b>절대 이길 수 없다 — 마스터볼 전용</b>':'마지막 관장(호수 체육관) 격파 보상으로 열린다'),
+      prog:'보너스 마스터볼 '+(has('gymBonusMasterBall')?'✅':'🔒')}),
+    row({id:'df8mew', icon:'🌀', name:(has('cruiseCleared')||has('mewCaught'))?'뮤 (Lv.60)':'???',
+      chip:'<span class="chip" style="background:#ff6fd8;color:#22001a">환상</span>', ok:has('cruiseCleared')&&!has('mewCaught'), won:has('mewCaught'),
+      desc:has('mewCaught')?'마스터볼로 포획 완료 · 환상의 포켓몬':(has('cruiseCleared')?'비밀 신사 · 환상의 방 — 이벤트 한정 Lv.60 · <b>마스터볼 확정 포획</b>':'디지파이어 호 항해를 마치면 비밀 신사가 열린다'),
+      prog:'항해 완료 '+(has('cruiseCleared')?'✅':'🔒')})
+  ];
+  openSheet('🏛 전설의 제단 · 불꽃의 시련',`
+    <div class="hintbox" style="margin-bottom:9px">
+      푸른 호수 한가운데, 두 세계의 불꽃이 만나는 곳.<br>
+      <span class="dim">전설 3종(파이어·주작몬·파이널파이어)은 <b>볼로 잡을 수 없고 배틀 승리로만 합류</b>합니다.</span></div>
+    <div class="list">${rows.join('')}</div>
+    <div class="hintbox" style="margin-top:9px">
+      <b>흐름</b> — 마지막 관장 → ⚔ 반대편 에이스(마스터볼 전용) → 태일 → 🐦 주작몬 → 지우 → 🦅 파이어 → 🌟 파이널파이어(Lv.70) → 1차 엔딩 → 🔥 자동 영입 도감 루프<br>
+      <span class="dim">디지파이어 호 항해를 마치면 🌀 비밀 신사에서 뮤(Lv.60)가 기다립니다.</span></div>`);
+  var bs=document.querySelectorAll('#sheetBody [data-df8altar]');
+  for(var i=0;i<bs.length;i++){
+    (function(b){ b.onclick=function(){
+      var id=b.getAttribute('data-df8altar');
+      try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+      try{ closeSheet(); }catch(e){}
+      if(id==='p146'||id==='d12') startLegendEvent(id);
+      else if(id==='z1') startFinalEvent();
+      else if(id==='df8ace') openAceSheet();
+      else if(id==='df8mew') openMewSheet();
+    }; })(bs[i]);
+  }
+}
+function isAceBattle(){
+  try{
+    return !!(typeof B!=='undefined'&&B&&B.active&&B.foe&&B.kind==='wild'&&DF8._aceKey&&B.foe.key===DF8._aceKey);
+  }catch(e){ return false; }
+}
+
+/* =====================================================================
+   6. 전투 훅 — 볼 봉인 · 마스터볼 전용 · 자동 영입 · z1 초월
+   ===================================================================== */
+window.DF8_guardFoe=function(defMon, dmg, res, atkMon, mv){
+  try{
+    if(isAceBattle() && defMon===B.foe){
+      if(res){ res.dmg=0; res.eff=1; res.crit=false; res.rival=false; }
+      setLog3('🚫 <b>절대 이길 수 없는 위압감!</b> 마스터볼을 던져라!');
+      try{ shout3('<span class="rival">절대 이길 수 없는 위압감!</span>',1400); }catch(e){}
+      setSealBanner(SEAL_ACE);
+      return 0;
+    }
+  }catch(e){ err('guard',e); }
+  return dmg;
+};
+window.DF8_onFoeKO=async function(foe, me, kind){
+  try{
+    if(typeof S==='undefined'||!S||!foe||!me) return;
+    if(me.key!=='z1') return;
+    var k=foe.key;
+    if(!k||LEGENDS.indexOf(k)>=0) return;
+    if(k==='p151'){
+      setLog3('🌀 <b>환상의 포켓몬</b>은 마스터볼로만 잡을 수 있다 — 쓰러뜨려도 동료가 되지 않는다!');
+      return;
+    }
+    ensure();
+    S.seen[k]=1;
+    var nm=spName(k);
+    if(S.dex.indexOf(k)>=0){
+      var bonus=Math.max(12, Math.round(expNeed(me.lvl)*0.08));
+      var r=gainExp(me,bonus);
+      DF8.lastAutoRecruit={key:k, dup:true, bonus:bonus, msg:'이미 도감에 있는 동료 — 중복 대신 보너스 경험치 +'+bonus};
+      setLog3('🔥 <b>파이널파이어의 힘!</b> '+nm+josa2(nm,'은','는')+' 이미 도감에 있는 동료 — 중복 대신 보너스 경험치 +'+bonus+'!');
+      try{ shout3('<span class="rival">🔥 파이널파이어의 힘!</span>',1100); }catch(e){}
+      try{ refreshPlates3(); }catch(e){}
+      if(r&&r.pending&&r.pending.length){
+        for(var i=0;i<r.pending.length;i++){ try{ await DF4_queueLearn(me,r.pending[i]); }catch(e){} }
+        try{ if(typeof renderMoves3==='function') renderMoves3(); }catch(e){}
+      }
+      try{ writeSave(); updateHud3(); }catch(e){}
+      return;
+    }
+    S.dex.push(k);
+    var lv=Math.max(2, Math.min(70, foe.lvl||me.lvl||30));
+    var caught=null;
+    try{ caught=(typeof window.DF6_caughtMon==='function')?window.DF6_caughtMon(foe):makeMon(k,lv); }catch(e){ caught=makeMon(k,lv); }
+    if(!caught||caught.key!==k) caught=makeMon(k,lv);
+    var dest=S.party.length<6?'party':'box';
+    if(S.party.length<6) S.party.push(caught); else S.box.push(caught);
+    DF8.lastAutoRecruit={key:k, dup:false, dest:dest, lv:lv, msg:'🔥 파이널파이어의 힘! '+nm+josa2(nm,'이','가')+' 내 동료가 되었다! (도감 등록)'};
+    setLog3('🔥 파이널파이어의 힘! '+nm+josa2(nm,'이','가')+' 내 동료가 되었다! <span style="color:#8bf59a">(도감 등록)</span>');
+    try{ shout3('<span class="rival">🔥 파이널파이어의 힘!</span>',1200); }catch(e){}
+    try{ wtoast('🔥 파이널파이어의 힘! '+nm+josa2(nm,'이','가')+' 내 동료가 되었다! (도감 등록)',2600); }catch(e){}
+    try{ refreshPlates3(); writeSave(); updateHud3(); }catch(e){}
+  }catch(e){ err('ko',e); }
+};
+function onAceCaught(key,lv){
+  ensure();
+  var line=ACE_LINES[key]||[];
+  var msg=key==='d4'?'아구몬 계열 도감 일괄 등록!':'파이리 계열 도감 일괄 등록!';
+  line.forEach(function(k){ S.seen[k]=1; if(S.dex.indexOf(k)<0) S.dex.push(k); });
+  S.flags.df8AceCaught=true; S.flags.df8AceKey=key; S.flags.df8AceLv=lv||65;
+  try{ writeSave(); updateHud3(); }catch(e){}
+  try{ DF3_syncTitles(); }catch(e){}
+  try{ wtoast('⚔ '+spName(key)+josa2(spName(key),'이','가')+' 합류! '+msg,3200); }catch(e){}
+  setTimeout(function(){
+    try{
+      if(typeof openSheet!=='function') return;
+      var nm=spName(key);
+      openSheet('⚔ '+msg,`<div class="bossgift">
+        <div class="bg-title">OPPOSITE FLAME ACE · MASTER BALL</div>
+        <div class="bg-name">${nm} <span style="font-size:13px">Lv.${lv||65}</span></div>
+        <div class="bg-desc"><b>${nm}</b>${josa2(nm,'이','가')} 내 동료가 되었다!<br>
+          📖 <b>${msg}</b><br>
+          <span style="font-size:10px;color:#c9a190">${line.map(function(k){return spName(k);}).join(' · ')}</span></div>
+        <div class="bg-foot">반대편 불꽃의 에이스 — 도감 ${(typeof DF2_caughtCount==='function')?DF2_caughtCount():'?'} / ${(typeof DF2_dexTotal==='function')?DF2_dexTotal():'?'}</div></div>`);
+    }catch(e){ err('acepop',e); }
+  },900);
+  setTimeout(function(){ try{ DF2_checkDexRewards(); }catch(e){} },3800);
+}
+function onMewCaught(lv){
+  if(has('mewCaught')) return;
+  ensure();
+  S.flags.mewCaught=true; S.flags.mewLv=lv||60;
+  S.seen.p151=1; if(S.dex.indexOf('p151')<0) S.dex.push('p151');
+  try{ writeSave(); updateHud3(); }catch(e){}
+  try{ DF3_syncTitles(); }catch(e){}
+  try{ wtoast('🌈 이벤트 한정 Lv.60 뮤를 포획했다! (도감 등록)',3200); }catch(e){}
+  setTimeout(function(){
+    try{
+      openSheet('🌈 환상의 포켓몬 뮤 포획!',`<div class="bossgift">
+        <div class="bg-title">HIDDEN SHRINE · EVENT LIMITED · Lv.${lv||60}</div>
+        <div class="bg-name">뮤 <span class="df8-limited">이벤트 한정</span></div>
+        <div class="bg-desc"><b>이벤트 한정 Lv.60 뮤</b>를 마스터볼로 포획했다!<br>
+          🌀 비밀 신사 · 환상의 방에서만 만날 수 있는 특별한 동료.<br>
+          📖 도감에 등록되었다!</div>
+        <div class="bg-foot">도감 ${(typeof DF2_caughtCount==='function')?DF2_caughtCount():'?'} / ${(typeof DF2_dexTotal==='function')?DF2_dexTotal():'?'} · 환상의 포켓몬</div></div>`);
+    }catch(e){ err('mewpop',e); }
+  },900);
+  setTimeout(function(){ try{ DF2_checkDexRewards(); }catch(e){} },3800);
+}
+function onGym4Win(){
+  ensure();
+  var f=S.flags;
+  if(!f.gymBonusMasterBall){
+    f.gymBonusMasterBall=true;
+    try{ addItem('masterball',1); }catch(e){}
+  }
+  f.df8AceUnlocked=true;
+  if(!f.df8AceKey) f.df8AceKey=starterAce();
+  try{ writeSave(); updateHud3(); }catch(e){}
+  try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+  setTimeout(function(){ try{ wtoast('🎁 마지막 관장 보상 — 🟣 보너스 마스터볼 ×1 획득! (태일·지우를 만나기 전)',3600); }catch(e){} },700);
+  setTimeout(showGym4BonusSheet, 6800);
+}
+function onTaichiWin(){
+  ensure();
+  S.flags.df8D12Unlocked=true; try{ writeSave(); }catch(e){}
+  setTimeout(function(){ try{ wtoast('🐦 태일 격파! 동쪽 제단에 주작몬(d12)이 모습을 드러냈다 — 배틀로 이겨 동료로 삼아라!',4200); }catch(e){} },1200);
+  whenFree(function(){ showLegendOffer('d12'); });
+}
+function onSatoshiWin(){
+  ensure();
+  S.flags.df8P146Unlocked=true; try{ writeSave(); }catch(e){}
+  setTimeout(function(){ try{ wtoast('🦅 지우 격파! 서쪽 제단에 파이어(p146)가 모습을 드러냈다 — 배틀로 이겨 동료로 삼아라!',4200); }catch(e){} },1200);
+  whenFree(function(){ showLegendOffer('p146'); });
+}
+function onLegendWin(id){
+  ensure();
+  var key=id==='finalP'?'p146':'d12';
+  if(key==='p146') S.flags.bossPWin=true; else S.flags.bossDWin=true;
+  if(S.flags.bossPWin&&S.flags.bossDWin) S.flags.skyAltar=true;
+  try{ writeSave(); updateHud3(); }catch(e){}
+  if(S.flags.bossPWin&&S.flags.bossDWin){
+    whenFree(function(){ showFinalOffer(); });
+  }
+}
+function onFusionWin(){
+  ensure();
+  try{
+    var zs=[], kept=false;
+    ['party','box'].forEach(function(k){
+      S[k]=(S[k]||[]).filter(function(m){ if(m&&m.key==='z1'){ if(kept) return false; kept=true; } return true; });
+    });
+    if(!kept){ var m=makeMon('z1',70); if(S.party.length<6) S.party.push(m); else S.box.push(m); }
+    if(S.dex.indexOf('z1')<0) S.dex.push('z1');
+    S.seen.z1=1;
+    S.flags.skyAltar=true;
+    writeSave(); updateHud3();
+  }catch(e){ err('fusionwin',e); }
+}
+
+/* =====================================================================
+   7. 전역 함수 후킹
+   ===================================================================== */
+/* 7-1. 도감 100% 보상 폐지 (안전 차단) */
+try{
+  grantBoss3=function(){ /* v8: 도감 100% 자동 지급 폐지 — 지우/태일 격파 → 전설전 → 배틀 승리 합류 */ };
+  checkDexUnlock3=function(){ try{ if(typeof DF2_checkDexRewards==='function') DF2_checkDexRewards(); }catch(e){} };
+}catch(e){ err('dexhook',e); }
+/* 7-1b. 파이널파이어 기술 고정 (전용 최강 기술 세트) */
+try{
+  var _df8_movesFor=movesFor;
+  movesFor=function(key,lvl){
+    if(key==='z1') return ['solarblast','starinferno','sacredfire','skyattack'];
+    return _df8_movesFor(key,lvl);
+  };
+}catch(e){ err('moves',e); }
+/* 7-2. 자동 포획(기존 v3)은 이벤트 한정 종을 건드리지 않음 */
+try{
+  var _df8_autoCatch=DF2_autoCatch;
+  DF2_autoCatch=function(key,lvl){
+    if(key==='p151'||key==='d4'||key==='p6'||key==='d95'||LEGENDS.indexOf(key)>=0) return;
+    return _df8_autoCatch(key,lvl);
+  };
+}catch(e){}
+/* 7-3. 변이(이로치/알파) — 이벤트 한정 종은 제외 */
+try{
+  var _df8_rollVariant=window.DF6_rollVariant;
+  if(typeof _df8_rollVariant==='function'){
+    window.DF6_rollVariant=function(foe){
+      try{ if(foe&&(foe.key==='p151'||foe.key==='d4'||foe.key==='p6'||foe.key==='d12'||foe.key==='p146')) return; }catch(e){}
+      return _df8_rollVariant(foe);
+    };
+  }
+}catch(e){}
+/* 7-4. 배틀 시작 — 씰 배너 */
+var _df8_startBattle3=startBattle3;
+startBattle3=function(o){
+  var r=_df8_startBattle3(o);
+  try{
+    if(typeof B!=='undefined'&&B&&B.foe){
+      var k=B.foe.key;
+      if(o&&o.enemyKey==='p151') setSealBanner('🌀 이벤트 한정 Lv.60 뮤 — 🟣 마스터볼 확정 포획 (일반 볼은 거의 통하지 않음)');
+      else if(DF8._aceKey&&k===DF8._aceKey&&B.kind==='wild') setSealBanner(SEAL_ACE);
+      else if(LEGENDS.indexOf(k)>=0) setSealBanner(SEAL_LEGEND);
+      else setSealBanner('');
+    }
+  }catch(e){ err('bhook',e); }
+  return r;
+};
+/* 7-5. 포획률 — 마스터볼 확정 · 뮤 일반 볼 극악 */
+var _df8_makeCatchRate=makeCatchRate;
+makeCatchRate=function(enemy,item){
+  try{
+    if(item&&item.rate>=255) return 1;
+    if(enemy&&enemy.key==='p151') return 0.02;
+    if(isAceBattle()&&enemy&&enemy.key===DF8._aceKey) return 0;
+  }catch(e){}
+  return _df8_makeCatchRate(enemy,item);
+};
+/* 7-6. 볼 투척 — 3대 전설 봉인 · 에이스 마스터볼 전용 */
+var _df8_throwBall3=throwBall3;
+throwBall3=async function(itemKey){
+  try{
+    var it=ITEMS[itemKey];
+    if(typeof B!=='undefined'&&B&&B.foe){
+      if(LEGENDS.indexOf(B.foe.key)>=0){
+        if(it&&it.kind==='ball'){
+          setLog3('🚫 <b>전설의 봉인!</b> 볼로는 잡을 수 없다 — 배틀로 이겨야 인정받는다!');
+          try{ shout3('<span class="rival">전설의 봉인!</span>',1300); }catch(e){}
+          try{ SFX&&SFX.impact&&SFX.impact(); }catch(e){}
+          setSealBanner(SEAL_LEGEND);
+          await sleep(1000);
+          return;
+        }
+      } else if(isAceBattle()){
+        if(it&&it.kind==='ball'&&itemKey!=='masterball'){
+          setLog3('🚫 <b>절대 이길 수 없는 위압감!</b> 마스터볼을 던져라! (일반 볼은 통하지 않는다)');
+          try{ shout3('<span class="rival">마스터볼만 통한다!</span>',1300); }catch(e){}
+          try{ SFX&&SFX.impact&&SFX.impact(); }catch(e){}
+          setSealBanner(SEAL_ACE);
+          await sleep(1000);
+          return;
+        }
+      }
+    }
+  }catch(e){ err('throw',e); }
+  return _df8_throwBall3(itemKey);
+};
+/* 7-7. 배틀 가방 UI — 볼 선택 차단 */
+var _df8_openBattleBag3=openBattleBag3;
+openBattleBag3=function(){
+  _df8_openBattleBag3();
+  try{
+    var legend=(typeof B!=='undefined'&&B&&B.foe&&LEGENDS.indexOf(B.foe.key)>=0);
+    var ace=isAceBattle();
+    if(!legend&&!ace) return;
+    var body=document.getElementById('sheetBody'); if(!body) return;
+    var nb=document.createElement('div'); nb.className='hintbox'; nb.id='df8BagNote';
+    nb.style.cssText='margin-bottom:8px;border-color:#ff8a5a;color:#ffd6c8;font-weight:900';
+    nb.textContent=legend?SEAL_LEGEND:SEAL_ACE;
+    body.insertBefore(nb,body.firstChild);
+    var btns=body.querySelectorAll('[data-use]');
+    for(var i=0;i<btns.length;i++){
+      (function(b){
+        var k=b.getAttribute('data-use'), it=ITEMS[k];
+        if(!it||it.kind!=='ball') return;
+        if(ace&&k==='masterball') return;
+        b.disabled=true;
+        b.textContent=ace?'마스터볼 전용':'봉인';
+        b.style.opacity='.45';
+        b.onclick=function(ev){ if(ev){ ev.preventDefault(); ev.stopPropagation(); } };
+      })(btns[i]);
+    }
+  }catch(e){ err('bag',e); }
+};
+/* 7-8. 데미지 — 아군 z1 초월(비전설 상대 확정 1방) */
+var _df8_calcDamage3=calcDamage3;
+calcDamage3=function(atkMon,defMon,mv,as,ds){
+  var r=_df8_calcDamage3(atkMon,defMon,mv,as,ds);
+  try{
+    if(r&&r.dmg>0&&typeof B!=='undefined'&&B&&B.active&&atkMon===B.me&&B.me&&B.me.key==='z1'&&defMon===B.foe&&B.foe&&LEGENDS.indexOf(B.foe.key)<0&&!isAceBattle()){
+      try{ r.dmg=Math.max(r.dmg, monStats(defMon).maxhp+30, 999); }catch(e){ r.dmg=Math.max(r.dmg,9999); }
+    }
+  }catch(e){ err('dmg',e); }
+  return r;
+};
+/* 7-9. 승리 훅 */
+var _df8_winBattle3=winBattle3;
+winBattle3=async function(){
+  var id=null;
+  try{ id=(typeof B!=='undefined'&&B&&B.trainer&&B.trainer.id)||null; }catch(e){}
+  var r=await _df8_winBattle3();
+  try{
+    if(id==='gym4') onGym4Win();
+    else if(id==='taichi') onTaichiWin();
+    else if(id==='satoshi') onSatoshiWin();
+    else if(id==='finalP'||id==='finalD') onLegendWin(id);
+    else if(id==='fusion') onFusionWin();
+  }catch(e){ err('win',e); }
+  return r;
+};
+/* 7-10. 전투 종료 — 이벤트 포획 처리 */
+var _df8_endBattle3=endBattle3;
+endBattle3=async function(result){
+  var foeKey=null, foeLv=0;
+  var aceKey=DF8._aceKey;
+  try{ if(typeof B!=='undefined'&&B&&B.foe){ foeKey=B.foe.key; foeLv=B.foe.lvl; } }catch(e){}
+  var r=await _df8_endBattle3(result);
+  try{
+    if(result==='catch'&&foeKey==='p151') onMewCaught(foeLv);
+    if(result==='catch'&&aceKey&&foeKey===aceKey) onAceCaught(aceKey,foeLv);
+  }catch(e){ err('end',e); }
+  try{
+    if(result==='catch'&&aceKey&&foeKey===aceKey) DF8._aceKey=null;
+    else if(result!=='win') DF8._aceKey=null;
+    setSealBanner('');
+  }catch(e){}
+  return r;
+};
+var _df8_doLose3=doLose3;
+doLose3=async function(s){
+  var r=await _df8_doLose3(s);
+  try{ DF8._aceKey=null; setSealBanner(''); }catch(e){}
+  return r;
+};
+/* 7-11. 월드 스텝 · 상호작용 · 지도 */
+var _df8_worldStep3=worldStep3;
+worldStep3=function(dt){
+  _df8_worldStep3(dt);
+  try{ tickMarkers(dt); }catch(e){ err('tick',e); }
+};
+var _df8_interact3=interact3;
+interact3=function(){
+  try{
+    var o=(typeof W3!=='undefined'&&W3)?W3.near:null;
+    var deck=(window.DF7Cruise&&window.DF7Cruise.active)||(window.DF6Gym&&window.DF6Gym.active);
+    if(o&&o.df8&&!deck&&typeof curScreen!=='undefined'&&curScreen==='scrWorld'&&!(typeof B!=='undefined'&&B.active)&&!DF2.cine&&!W3.locked){
+      try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+      if(o.kind==='df8ace') openAceSheet();
+      else if(o.kind==='df8mew') openMewSheet();
+      else if(o.kind==='df8legend') openLegendSheet(o.key);
+      return;
+    }
+  }catch(e){ err('interact',e); }
+  return _df8_interact3();
+};
+var _df8_enterWorld3=enterWorld3;
+enterWorld3=function(fromSave){
+  var r=_df8_enterWorld3(fromSave);
+  try{ migrate(); }catch(e){}
+  return r;
+};
+try{
+  var _df8_warpPoints=DF2_warpPoints;
+  DF2_warpPoints=function(){
+    var pts=_df8_warpPoints();
+    try{ PLACES.forEach(function(p){ if(p.df8&&placeActive(p)&&pts.indexOf(p)<0) pts.push(p); }); }catch(e){}
+    return pts;
+  };
+  var _df8_spotIcon=DF4_spotIcon;
+  DF4_spotIcon=function(p){
+    if(p&&p.kind==='df8ace') return '⚔';
+    if(p&&p.kind==='df8mew') return '🌀';
+    if(p&&p.kind==='df8legend') return p.key==='d12'?'🐦':'🦅';
+    return _df8_spotIcon(p);
+  };
+}catch(e){ err('map',e); }
+/* 7-12. 제단 · 결전 진입 교체 */
+try{
+  DF2_finalBattle=startFinalEvent;
+  DF3_openAltar=openAltar;
+  DF2_openTemple=openAltar;
+  openFinalGate3=openAltar;
+}catch(e){ err('altarhook',e); }
+/* 7-13. 도감 획득처 안내 */
+try{
+  var _df8_sourceOf=DF3_sourceOf;
+  DF3_sourceOf=function(k){
+    if(k==='p146') return {icon:'🦅', txt:'🦅 챔피언 지우 격파 → 서쪽 제단 · 전설전 승리 (볼 봉인)'};
+    if(k==='d12') return {icon:'🐦', txt:'🐦 챔피언 태일 격파 → 동쪽 제단 · 전설전 승리 (볼 봉인)'};
+    if(k==='z1') return {icon:'🌟', txt:'🌟 파이어 + 주작몬 격파 → 하늘의 제단 결전 (볼 봉인 · 배틀 승리)'};
+    if(k==='d95') return {icon:'❔', txt:'v8에서 등장하지 않는 레거시 종족'};
+    if(k==='p151') return {icon:'🌀', txt:'🌀 비밀 신사 · 환상의 방 (항해 완료 후 · Lv.60 · 마스터볼 확정 포획)'};
+    if(k==='d4'||k==='p6') return {icon:'⚔', txt:'⚔ 반대편 불꽃의 에이스 (마지막 관장 보상 · 마스터볼 전용)'};
+    if(k==='p4'||k==='p5') return {icon:'🔥', txt:'🔥 파이리 계열 — 스타터·진화 또는 반대편 에이스 포획 시 일괄 등록 (야생 미출현)'};
+    if(k==='d1'||k==='d2'||k==='d3') return {icon:'🐉', txt:'🐉 아구몬 계열 — 스타터·진화 또는 반대편 에이스 포획 시 일괄 등록 (야생 미출현)'};
+    return _df8_sourceOf(k);
+  };
+}catch(e){ err('sourcehook',e); }
+
+/* =====================================================================
+   8. 가이드 · 표지판 · 스토리 일지 보조
+   ===================================================================== */
+try{
+  SIGNS_HINT.sign2={title:'⚔ 상성 · 포획 힌트', body:`
+    <div class="hi-row">불꽃은 <b>풀·얼음·벌레·강철</b>에 2배, <b>물·불꽃·바위·드래곤</b>에 0.5배!</div>
+    <div class="hi-row">⚡ <b>이세계 라이벌</b>: 포켓몬↔디지몬 교차 전투는 <b>×1.3</b> 추가!</div>
+    <div class="hi-row">적 HP가 낮을수록 포획률이 크게 오릅니다. <b>화상</b> 상태면 더 잘 잡힙니다.</div>
+    <div class="hi-note">⚪ 몬스터볼 ×1.0 · 🔵 수퍼볼 ×1.6 · 🟣 하이퍼볼 ×2.4 · 🟣 마스터볼(반드시 성공)<br>
+    🚫 전설 3종(파이어·주작몬·파이널파이어)은 볼 봉인 — 배틀로 이겨야 동료가 됩니다.</div>`};
+  SIGNS_HINT.sign3={title:'👑 전설 · 이벤트 한정 힌트', body:`
+    <div class="hi-row">🦅 <b>파이어(p146)</b> = 챔피언 <b>지우</b> 격파 후 서쪽 제단 전설전</div>
+    <div class="hi-row">🐦 <b>주작몬(d12)</b> = 챔피언 <b>태일</b> 격파 후 동쪽 제단 전설전</div>
+    <div class="hi-row">🌟 <b>파이널파이어(z1 · Lv.70)</b> = 파이어 + 주작몬 모두 격파 후 하늘의 제단</div>
+    <div class="hi-row">🚫 세 전설은 <b>볼로 잡히지 않습니다</b> — 배틀 승리 시 합류!</div>
+    <div class="hi-row">⚔ <b>반대편 불꽃의 에이스</b> = 마지막 관장 보상 마스터볼 전용 (일반 공격 불가)</div>
+    <div class="hi-row">🌀 <b>뮤(p151 · Lv.60)</b> = 항해 완료 후 비밀 신사 · 이벤트 한정</div>
+    <div class="hi-note">파이어·주작몬·파이널파이어·뮤·반대편 에이스는 모두 야생에 출현하지 않습니다.</div>`};
+}catch(e){ err('signs',e); }
+
+function guideSpawn3_v8(){
+  try{
+    var zones=ZONES3.map(function(z,zi){
+      var pool=(SPAWN3[zi]||[]).slice().sort(function(a,b){
+        var o={ultra:0,rare:1,uncommon:2,common:3}; return o[a.tier]-o[b.tier];
+      });
+      var byTier={ultra:[],rare:[],uncommon:[],common:[]};
+      pool.forEach(function(e){ byTier[e.tier].push(e); });
+      var line=function(tier){
+        var r=RARITY[tier];
+        if(!byTier[tier].length) return '';
+        return '<div class="spawnrow"><span class="rlab" style="background:'+r.color+'">'+r.label+' '+r.w+'%</span>'+
+          '<span class="splist">'+byTier[tier].map(function(e){return spName(e.key);}).join(' · ')+'</span></div>';
+      };
+      var zcap=(z.lvBonusCap==null?6:z.lvBonusCap);
+      var lvHi=zi===0?z.lv[1]:(z.lv[1]+zcap);
+      var ruleTxt=zi===0?'진화 전 기초·성장기만 출현':(zi===1?'1차 진화·중간 강도 단독 종 출현':'2차 진화 이상·궁극체·전설 출현');
+      return '<div class="gsec"><h4>'+z.name+' <span class="dim">Lv.'+z.lv[0]+'~'+lvHi+'</span></h4>'+
+        '<div class="gtext" style="margin-bottom:4px">'+ruleTxt+'</div>'+
+        line('ultra')+line('rare')+line('uncommon')+line('common')+
+        '<div class="gtext dim">'+z.name+' 풀숲·배회 몬스터 모두 이 표를 따릅니다.</div></div>';
+    }).join('');
+    return '<div class="gsec"><h4>🌿 출몰 규칙</h4>'+
+      '<div class="gtext">희귀도 가중치: 흔함 60% · 조금 희귀 25% · 희귀 10% · 초희귀 5%</div>'+
+      '<div class="gtext">🚫 <b>야생에 절대 나오지 않는 종</b>: 파이어(p146) · 피닉스몬(d95) · 주작몬(d12) · 파이널파이어(z1) · 뮤(p151) · 파이리 계열(p4~p6) · 아구몬 계열(d1~d4)</div>'+
+      '<div class="gtext dim">파이리 계열은 스타터·진화(또는 반대편 에이스 포획 시 일괄 등록), 아구몬 계열도 같은 방식으로만 얻습니다.</div></div>'+
+      zones+
+      '<div class="gsec"><h4>⚔ 이벤트 · 전설 획득처</h4>'+
+      '<div class="gtext">· ⚔ 반대편 불꽃의 에이스 — 마지막 관장 보상 마스터볼 전용 (일반 공격 불가)<br>'+
+      '· 🌀 뮤(p151 · Lv.60) — 항해 완료 후 비밀 신사 · 이벤트 한정 · 마스터볼 확정 포획<br>'+
+      '· 🦅 파이어(p146) — 지우 격파 후 서쪽 제단 전설전 / 🐦 주작몬(d12) — 태일 격파 후 동쪽 제단 전설전<br>'+
+      '· 🌟 파이널파이어(z1 · Lv.70) — 파이어 + 주작몬 격파 후 하늘의 제단</div></div>';
+  }catch(e){ err('guideSpawn',e); return ''; }
+}
+try{ guideSpawn3=guideSpawn3_v8; }catch(e){}
+
+try{
+  DF2_storySteps=function(){
+    var bc=DF2_badgeCount();
+    var f=(S&&S.flags)||{};
+    var steps=[
+      {t:'STAGE 1 · 새싹 체육관 (관장 풀잎) → 🔒 CHAPTER 2 개방',done:DF2_hasBadge('leaf'),now:!DF2_hasBadge('leaf')},
+      {t:'STAGE 2 · 불꽃 체육관 (관장 화염) → 🔒 CHAPTER 3 개방',done:DF2_hasBadge('fire'),now:DF2_hasBadge('leaf')&&!DF2_hasBadge('fire')},
+      {t:'STAGE 3 · 용암 체육관 (관장 이그니스) → 🔒 CHAPTER 4 개방',done:DF2_hasBadge('lava'),now:DF2_hasBadge('fire')&&!DF2_hasBadge('lava')},
+      {t:'STAGE 4 · 마지막 관장 호수 체육관 (푸른물결) → 🟣 보너스 마스터볼 ×1',done:DF2_hasBadge('lake'),now:DF2_hasBadge('lava')&&!DF2_hasBadge('lake')},
+      {t:'⚔ 반대편 불꽃의 에이스 (워그레이몬/리자몽 · 마스터볼 전용)',done:!!f.df8AceCaught,now:DF2_hasBadge('lake')&&!f.df8AceCaught},
+      {t:'🚢 디지파이어 호 항해 → 🟣 크루즈 마스터볼 · 🌀 비밀 신사 개방',done:!!f.cruiseCleared,now:DF2_hasBadge('lake')&&!f.cruiseCleared},
+      {t:'🌀 비밀 신사 · 환상의 포켓몬 뮤(Lv.60) — 이벤트 한정',done:!!f.mewCaught,now:!!f.cruiseCleared&&!f.mewCaught},
+      {t:'챔피언 태일(Lv.45~50) 격파 → 🐦 주작몬(d12) 전설전 해금',done:!!f.taichiWin,now:bc>=4&&!f.taichiWin},
+      {t:'🐦 주작몬(d12) 격파 — 볼 봉인 · 배틀 승리 합류',done:!!f.bossDWin,now:!!f.taichiWin&&!f.bossDWin},
+      {t:'챔피언 지우(Lv.50~55) 격파 → 🦅 파이어(p146) 전설전 해금',done:!!f.satoshiWin,now:!!f.taichiWin&&!f.satoshiWin},
+      {t:'🦅 파이어(p146) 격파 — 볼 봉인 · 배틀 승리 합류',done:!!f.bossPWin,now:!!f.satoshiWin&&!f.bossPWin},
+      {t:'🌟 파이널파이어(z1 · Lv.70) 격파 → 1차 엔딩 · 자동 영입 도감 루프',done:!!(f.fusionWin||f.ending1),now:!!(f.bossPWin&&f.bossDWin)&&!f.fusionWin},
+      {t:'🔥 파이널파이어 자동 영입으로 도감 100% → 진엔딩',done:!!f.trueEnd,now:!!f.ending1&&!f.trueEnd}
+    ];
+    return steps.map(function(s,i){
+      var cls=s.done?'done':(s.now?'now':'lock');
+      return '<div class="df2step '+cls+'"><span class="dot">'+(s.done?'✓':(i+1))+'</span><span>'+s.t+'</span></div>';
+    }).join('');
+  };
+  DF2_guideStory=function(){
+    var badges=DF2_BADGES.map(function(b){ return '<span class="df2bg '+(DF2_hasBadge(b.id)?'on':'')+'"><b>'+(DF2_hasBadge(b.id)?b.icon:'·')+'</b>'+b.name+'</span>'; }).join('');
+    return '<div class="gsec"><h4>🏅 배지 · 게이트</h4><div class="df2badges">'+badges+'</div>'+
+      '<div class="gtext">관장을 이기면 배지와 기술머신을 받고, 다음 스테이지의 잠금이 풀립니다.<br>마지막 관장(호수 체육관)을 꺾으면 <b>🟣 보너스 마스터볼 ×1</b>과 <b>⚔ 반대편 불꽃의 에이스</b> 이벤트가 열립니다.</div></div>'+
+      '<div class="gsec"><h4>📖 대서사 스토리</h4>'+DF2_storySteps()+'</div>'+
+      '<div class="gsec"><h4>⚔ 반대편 불꽃의 에이스 · 마스터볼 전용</h4>'+
+      '<div class="gtext">· 스타터가 <b>파이리(p4)</b>면 → <b>워그레이몬(d4)</b> / <b>아구몬(d1)</b>이면 → <b>리자몽(p6)</b>이 호수 동쪽 제단에 나타납니다.<br>'+
+      '· <b>절대 이길 수 없는 위압감</b> — 일반 공격은 절대 통하지 않습니다.<br>'+
+      '· 일반 볼(몬스터볼·수퍼볼·하이퍼볼) 차단 · <b>오직 마스터볼만</b> 던질 수 있습니다(확정 포획).<br>'+
+      '· 포획하면 계열 전체(아구몬 d1~d4 / 파이리 p4~p6)가 도감에 <b>일괄 등록</b>됩니다.</div></div>'+
+      '<div class="gsec"><h4>🌀 비밀 신사 · 환상의 포켓몬 뮤(Lv.60)</h4>'+
+      '<div class="gtext">· 디지파이어 호 항해를 마치면 남쪽 부두 옆 <b>비밀 신사</b>가 열립니다.<br>'+
+      '· <b>이벤트 한정</b> — 이곳에서만 만나는 뮤(p151 · Lv.60). 다른 야생·상점·보상 0건.<br>'+
+      '· 🟣 <b>마스터볼 확정 포획</b> · 일반 볼은 약 2%의 매우 낮은 확률.<br>'+
+      '· 포획 전까지 몇 번이든 재도전할 수 있습니다.</div></div>'+
+      '<div class="gsec secret"><h4>🌟 3대 전설 — 볼 봉인 · 배틀 승리 합류</h4>'+
+      '<div class="gtext">· 🦅 <b>파이어(p146)</b> = 챔피언 지우 격파 후 서쪽 제단 (Lv.56)<br>'+
+      '· 🐦 <b>주작몬(d12)</b> = 챔피언 태일 격파 후 동쪽 제단 (Lv.58)<br>'+
+      '· 🌟 <b>파이널파이어(z1 · Lv.70)</b> = 파이어 + 주작몬 모두 격파 후 하늘의 제단<br>'+
+      '· 세 전설 모두 <b>모든 볼 투척 봉인</b> — <b>배틀에서 이기면</b> 파티(또는 보관함)에 확정 합류하고 도감에 등록됩니다.<br>'+
+      '· 파이널파이어는 <b>약점 없음(최대 1배)</b> · 초월적 스펙. 합류 후에는 <b>파이널파이어가 기절시킨 상대가 자동으로 동료(도감 등록)</b>가 됩니다.<br>'+
+      '· 도감 100% 완성 → <b>진엔딩</b>.</div></div>';
+  };
+  DF2_guideCatch3=function(){
+    return '<div class="gtext">· 적 HP가 낮을수록 포획률이 크게 오르고, 화상 상태면 더 잘 잡힙니다.<br>'+
+      '· 볼 배율: 몬스터볼 ×1.0 · 수퍼볼 ×1.6 · 하이퍼볼 ×2.4 · <b>마스터볼(반드시 성공)</b><br>'+
+      '· 물 타입은 물가·물 위에서만, 나머지는 풀숲·배회 몬스터로 만납니다.</div>'+
+      '<div class="gtext" style="margin-top:6px">· 🚫 <b>전설 3종(파이어·주작몬·파이널파이어)</b>은 볼로 잡을 수 없습니다 — 배틀 승리로만 합류.<br>'+
+      '· ⚔ <b>반대편 에이스</b>는 일반 공격 불가 · 일반 볼 불가 → <b>마스터볼 전용 확정 포획</b>.<br>'+
+      '· 🌀 <b>뮤(Lv.60)</b>는 이벤트 한정 — 마스터볼 확정 포획, 일반 볼은 약 2%.<br>'+
+      '· <b>👀 발견</b> = 한 번이라도 만나면 기록 · <b>✅ 포획</b> = 야생 포획·진화·미니게임·합류</div>';
+  };
+  DF2_guideBattle=function(){
+    return '<div class="gsec"><h4>⚡ 합체 필살기 (크로스 스킬)</h4>'+
+      '<div class="gtext">특정 <b>포켓몬 + 디지몬</b>이 파티에 함께 있으면 배틀 중 <b>🔗 합체기</b> 버튼이 열립니다. 배틀당 1회.</div>'+
+      '<div class="gtext">· 파이리·아구몬 계열 → <b>더블 플레어</b> (불꽃 95)<br>'+
+      '· 리자몽 + 메탈/워그레이몬 → <b>오메가 크로스 플레어</b> (성염 190)<br>'+
+      '· 파이어 + 주작몬 → <b>솔라 인페르노</b> (성염 210)<br>'+
+      '· 어니부기·거북왕 + 쥬드/바이킹몬 → <b>빙해의 분노</b> (물 170)<br>'+
+      '· 파이널파이어 + 리자몽 → <b>기가 크로스 노바</b> (성염 240)</div></div>'+
+      '<div class="gsec"><h4>⏩ 전투 규칙</h4>'+
+      '<div class="gtext">· 선후공: <b>우선도 → 스피드</b> 순으로 빠른 쪽이 먼저 공격합니다.<br>'+
+      '· <b>레벨업</b>하면 HP와 PP가 <b>완전 회복</b>됩니다.<br>'+
+      '· 대기 파티원은 <b>학습장치</b>로 경험치의 <b>20%</b>를 받습니다.<br>'+
+      '· 🔥 <b>파이널파이어의 힘</b>: 아군 파이널파이어가 상대를 기절시키면 도감 미등록 종은 <b>자동으로 동료(도감 등록)</b>가 됩니다.</div></div>'+
+      '<div class="gsec"><h4>📊 상성표</h4>'+guideChart3()+'</div>'+
+      '<div class="gsec"><h4>🧬 진화</h4>'+guideEvo3()+'</div>'+
+      '<div class="gsec"><h4>🎯 포획</h4>'+DF2_guideCatch3()+'</div>';
+  };
+}catch(e){ err('guidehook',e); }
+
+/* 7-14. 크루즈 마스터볼 모달에 비밀 신사 안내 끼워 넣기 */
+try{
+  var C=window.DF7Cruise;
+  if(C&&typeof C.showMasterBallModal==='function'){
+    var _df8_showMB=C.showMasterBallModal;
+    C.showMasterBallModal=function(){
+      var r=_df8_showMB.apply(C,arguments);
+      try{
+        var body=document.getElementById('sheetBody');
+        if(body&&!document.getElementById('df8MewHint')){
+          var d=document.createElement('div'); d.id='df8MewHint'; d.className='hintbox';
+          d.style.cssText='margin-top:8px;border-color:rgba(255,140,240,.65);color:#ffe0f6';
+          d.innerHTML='🌀 <b>비밀 신사가 열렸다!</b> 남쪽 부두 옆 <b>환상의 방</b>에서 이벤트 한정 <b>뮤(Lv.60)</b>가 기다린다 — 마스터볼로 확정 포획!';
+          var btn=document.getElementById('df7LandBtn');
+          if(btn&&btn.parentNode===body) body.insertBefore(d,btn); else body.appendChild(d);
+        }
+      }catch(e){}
+      try{ setTimeout(function(){ if(typeof wtoast==='function') wtoast('🌀 비밀 신사 개방 — 남쪽 부두 옆 환상의 방 · 뮤(Lv.60)',3400); },900); }catch(e){}
+      return r;
+    };
+  }
+}catch(e){ err('cruise',e); }
+
+/* =====================================================================
+   9. 부팅
+   ===================================================================== */
+registerPlaces();
+function boot(){
+  try{ injectStyle(); ensure(); migrate(); }catch(e){ err('boot',e); }
+  DF8.ready=true;
+}
+if(document.readyState==='loading') window.addEventListener('DOMContentLoaded',function(){ setTimeout(boot,80); });
+else setTimeout(boot,80);
+window.addEventListener('load',function(){ setTimeout(function(){ try{ injectStyle(); ensure(); migrate(); }catch(e){} },1500); });
+
+/* 테스트/디버그용 노출 */
+DF8.openAceSheet=openAceSheet;
+DF8.openMewSheet=openMewSheet;
+DF8.openLegendSheet=openLegendSheet;
+DF8.showLegendOffer=showLegendOffer;
+DF8.showFinalOffer=showFinalOffer;
+DF8.showGym4BonusSheet=showGym4BonusSheet;
+DF8.startAceEvent=startAceEvent;
+DF8.startMewEvent=startMewEvent;
+DF8.startLegendEvent=startLegendEvent;
+DF8.startFinalEvent=startFinalEvent;
+DF8.openAltar=openAltar;
+DF8.migrate=migrate;
+DF8.getAceKey=getAceKey;
+DF8.placeActive=placeActive;
+DF8.isAceBattle=isAceBattle;
+DF8.starterAce=starterAce;
 })();
 
 </script>

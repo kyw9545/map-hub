@@ -1,10 +1,10 @@
-/* 디지파이어 3D(digifire.html) 오프라인 앱 서비스 워커 — 2026-12-24 (v7: 타이틀 잘림 수정·3D 몬스터볼 4종·크루즈선 디지파이어 호 항해·
-   마스터볼 스토리 이벤트·📜 스토리 일지·프롤로그/에필로그)
+/* 디지파이어 3D(digifire.html) 오프라인 앱 서비스 워커 — 2026-12-24 (v8: 엔드게임 개편 — 마지막 관장 보너스 마스터볼·반대편 불꽃의 에이스·비밀 신사 뮤·
+   지우→파이어/태일→주작몬 전설전·파이널파이어 Lv.70 초월 스펙·기절 시 자동 영입 도감 루프)
    digifire.html 은 이미지·사운드가 모두 안에 박혀 있는 단일 파일이라,
    이 파일 하나만 캐시에 들어 있으면 비행기 모드에서도 100% 열립니다.
    스코프는 digifire.html 로 좁혀서 fuel.html / honeymoon.html / hub.html
    요청은 절대 건드리지 않습니다. */
-var CACHE = 'digifire-v7';
+var CACHE = 'digifire-v8';
 var CORE = [
   './digifire.html',
   './manifest-digifire.json',
