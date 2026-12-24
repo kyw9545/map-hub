@@ -8613,7 +8613,7 @@ function DF2_milestoneBox(){
     return `<div class="dfx-mrow" style="flex-direction:column;align-items:stretch;gap:3px">
       <div style="display:flex;justify-content:space-between;align-items:center">
         <span>${done?'✅':'•'} ${ms.n}종 · ${ms.title}</span>
-        <span style="font-size:8.5px;color:#c9a190">🪙${ms.coins} · 🟡${ms.balls.masterball} · 능력+${ms.buff*3}%</span></div>
+        <span style="font-size:8.5px;color:#c9a190">🪙${ms.coins} · 🟣${ms.balls.masterball} · 능력+${ms.buff*3}%</span></div>
       <div class="dp-bar" style="height:4px;border-radius:3px;background:#3a1a1e;overflow:hidden">
         <i style="display:block;height:100%;width:${pct}%;background:${done?'#2fb46a':'linear-gradient(90deg,#ffb347,#ff5a00)'}"></i></div>
     </div>`;
@@ -9234,7 +9234,7 @@ function DF2_dexRewardScene(ms,n){
     <div class="bg-title">DEX MILESTONE · ${n} / ${DF2_dexTotal()}</div>
     <div class="bg-name">${ms.title}</div>
     <div class="bg-desc">도감 <b>${ms.n}종</b>을 채웠다!<br>
-      🪙 ${ms.coins.toLocaleString()} 코인 · 🟡 마스터볼 ${ms.balls.masterball}개<br>
+      🪙 ${ms.coins.toLocaleString()} 코인 · 🟣 마스터볼 ${ms.balls.masterball}개<br>
       파티 전체 능력치 <b>+${ms.buff*3}%</b> (누적)</div>
     <div class="bg-foot">칭호 「${ms.title}」 획득</div></div>`);
 }
@@ -9360,7 +9360,7 @@ function DF2_grantFireGym(){
   writeSave(); updateHud3();
   setTimeout(()=>{
     DF2_cinema({tag:'GYM CLEARED · 불꽃 체육관', name:'불꽃배지 획득!',
-      line:'<b>관장 화염</b>: 훌륭하다… 이 불꽃배지는 그대의 것이다!<br>기술머신 「화염방사」를 받았다!',
+      line:'<b>관장 화염</b>: 훌륭하다… 이 불꽃배지는 그대의 것이다! 용암 아래 고대 수로가 푸른 호수로 이어진다…<br>기술머신 「화염방사」를 받았다!',
       chars:['p126'], dur:4000});
   },900);
   setTimeout(()=>{
@@ -9494,7 +9494,7 @@ function DF2_finalBattle(){
   W3.locked=true;
   DF2_cinemaSeq([
     {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
-     line:'두 불사조의 그림자가 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
+     line:'두 불사조의 그림자와 <b>푸른 바다의 균열</b>이 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
      chars:['z1'], dur:4200, heavy:true},
     {tag:'파이널파이어', name:'약점 없음 · Lv.62',
      line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
@@ -9527,7 +9527,7 @@ async function DF2_fusionEnding(){
     {tag:'파이널파이어', name:'너의 메인 파트너가 되다',
      line:'두 세계의 불꽃이 하나가 되었다.<br>이제 나는 <b>너와 함께</b> 걷겠다.', chars:['z1','p6'], dur:4000},
     {tag:'STORY ENDING · 1차', name:'불꽃의 계승자',
-     line:'불꽃의 초원에서 시작된 여행이<br>하늘의 제단에서 완성되었다.<br><b>— 1차 스토리 엔딩 —</b>',
+     line:'불꽃의 초원에서 시작되어 <b>디지파이어 호</b>를 건너온 두 세계의 여행이<br>하늘의 제단에서 완성되었다.<br><b>— 1차 스토리 엔딩 · 불꽃의 계승자 —</b>',
      chars:['p6','d4'], dur:5200, heavy:true}
   ]);
   setTimeout(()=>{
@@ -9823,7 +9823,7 @@ DF2_g_capsule=function(){
     {w:5,icon:'🟣',name:'하이퍼볼',item:'hyperball'},
     {w:2,icon:'🍬',name:'불꽃사탕',item:'candy'},
     {w:4,icon:'🥚',name:'럭키 등장!',mon:'p113'},
-    {w:0.7,icon:'🟡',name:'마스터볼!',item:'masterball'},
+    {w:0.7,icon:'🟣',name:'마스터볼!',item:'masterball'},
     {w:0.3,icon:'🪙',name:'코인 3000!',coins:3000}
   ];
   const roll=()=>{
@@ -9952,7 +9952,7 @@ DF2_g_gomoku=function(){
     let extra='';
     if(win){
       DF2_reward(coins);
-      if(Math.random()<0.35){ addItem('masterball',1); extra='🟡 마스터볼도 얻었다!'; }
+      if(Math.random()<0.35){ addItem('masterball',1); extra='🟣 마스터볼도 얻었다!'; }
       try{
         if(typeof DF3_giveMini==='function'){
           const _mm=DF3_giveMini('gomoku');
@@ -10921,7 +10921,7 @@ DF2_finalBattle=function(){
   try{
     DF2_cinemaSeq([
       {tag:'FINAL BATTLE · 하늘의 제단', name:'파이널파이어',
-       line:'두 불사조의 그림자가 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
+       line:'두 불사조의 그림자와 <b>푸른 바다의 균열</b>이 하나로 겹쳐졌다…<br><b>나는 하늘의 끝에서 기다렸다.</b>',
        chars:['z1'], dur:4200, heavy:true},
       {tag:'파이널파이어', name:'약점 없음 · Lv.62',
        line:'불꽃과 성염. 어떤 상성도 통하지 않는다.<br>증표와 문장이 너를 지켜 줄 것이다.',
@@ -15897,6 +15897,1542 @@ window.addEventListener('load',function(){
   }, 1000);
 });
 })();
+</script>
+
+<script>
+/* ================= 디지파이어 7차 대개편 (2026-12-24) ================= */
+/* =====================================================================
+   디지파이어 7차 대개편 — DF7
+   ① 타이틀 화면 잘림·가독성 수정 (CSS 오버라이드)
+   ② 3D 몬스터볼 외형·종류별 디테일 (몬스터볼·수퍼볼·하이퍼볼·마스터볼)
+   ③ 크루즈선 「디지파이어 호」 — 항해 연출 · 선상 갑판 아레나 · 선장/연구원/밀항단 · 회복소/매점
+   ④ 마스터볼 획득 스토리 이벤트 (디지파이어 호 선상 습격 사건 해결)
+   ⑤ 📜 스토리 일지 · 프롤로그/챕터1~4/항해편/선택받은 자들/챕터5/에필로그 서사 연결
+   ===================================================================== */
+(function(){
+'use strict';
+var DF7 = window.DF7 = {ver:7, ready:false, _epiRunning:false};
+function DF7_err(tag,e){ try{ logErr('df7'+tag+': '+(e&&e.message||e)); }catch(_){} }
+function DF7_ensure(){
+  if(typeof S==='undefined'||!S) return;
+  try{
+    if(!S.flags||typeof S.flags!=='object') S.flags={};
+    if(!Array.isArray(S.storyClues)) S.storyClues=[];
+  }catch(e){}
+}
+function DF7_hasLakeBadge(){
+  try{ return !!(typeof DF2_hasBadge==='function' && DF2_hasBadge('lake')); }catch(e){ return false; }
+}
+function DF7_partnerKey(){
+  try{ if(typeof DF2!=='undefined'&&DF2&&DF2.partnerKey) return DF2.partnerKey(); }catch(e){}
+  try{ return (S&&S.party&&S.party[0]&&S.party[0].key)||(S&&S.starter)||'p4'; }catch(e){ return 'p4'; }
+}
+function DF7_clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+/* =====================================================================
+   0. 아이템 아이콘 정리 — 하이퍼볼(노랑/검정) · 마스터볼(보라)
+   ===================================================================== */
+try{
+  if(typeof ITEMS!=='undefined'&&ITEMS){
+    if(ITEMS.hyperball) ITEMS.hyperball.icon='🟡';
+    if(ITEMS.masterball) ITEMS.masterball.icon='🟣';
+  }
+}catch(e){}
+
+/* =====================================================================
+   1. 스타일 주입 (타이틀 수정 + 스토리 일지 + 갑판 + 항해 연출)
+   ===================================================================== */
+var DF7_CSS=[
+'/* ===== DF7: 타이틀 화면 잘림·가독성 수정 ===== */',
+'#scrTitle .title-inner{padding:max(8px,env(safe-area-inset-top)) 16px max(10px,env(safe-area-inset-bottom))!important;gap:0!important;overflow:hidden!important}',
+'#scrTitle .title-inner>*{flex-shrink:0}',
+'#scrTitle .badge{flex:0 0 auto;font-size:10.5px;padding:6px 12px}',
+'#scrTitle .tlogo{flex:0 0 auto;margin:8px 0 0!important;font-size:clamp(34px,11.2vw,54px)!important;line-height:1!important;letter-spacing:-2.4px}',
+'#scrTitle .tlogo em{display:block;font-size:.4em;letter-spacing:.6px;line-height:1.12;margin-top:4px;white-space:nowrap}',
+'#scrTitle .tsub{flex:0 0 auto;margin-top:4px;font-size:11.5px;letter-spacing:2.2px;line-height:1.35}',
+'#scrTitle .heroes.faceoff{flex:1 1 0!important;min-height:96px!important;margin:6px 0 4px!important;padding:0!important;display:flex;align-items:center;justify-content:center;overflow:hidden;gap:0}',
+'#scrTitle .heroes.faceoff .h-faceoff{position:absolute!important;left:50%!important;top:50%!important;display:block;width:100%!important;height:100%!important;max-width:420px!important;max-height:min(32vh,300px)!important;transform:translate(-50%,-50%);object-fit:cover!important;object-position:center 40%!important;border-radius:18px;border:1.5px solid rgba(255,160,60,.5);box-shadow:0 12px 32px rgba(0,0,0,.72),0 0 28px rgba(255,90,0,.35);filter:none!important;background:#120608;animation:df7breath 3.2s ease-in-out infinite!important}',
+'@keyframes df7breath{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.012)}}',
+'#scrTitle .heroes.faceoff .vs{top:50%}',
+'#scrTitle .hero-tag{position:absolute!important;bottom:10px!important;font-size:9.5px!important;font-weight:900;letter-spacing:1.1px!important;color:#fff3dc!important;opacity:1!important;padding:4px 9px;border-radius:999px;background:rgba(10,5,8,.76);border:1px solid rgba(255,190,120,.58);box-shadow:0 3px 10px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.16);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);text-shadow:0 1px 3px #000;white-space:nowrap;pointer-events:none;z-index:4;line-height:1.2}',
+'#scrTitle .hero-tag.l{left:10px!important}',
+'#scrTitle .hero-tag.r{right:10px!important}',
+'#scrTitle .tfeat{flex:0 0 auto;gap:4px!important;margin:2px 0 8px!important;padding:0 2px}',
+'#scrTitle .tfeat span{font-size:8.5px!important;letter-spacing:.2px;padding:3px 7px!important;line-height:1.25}',
+'#scrTitle .tbtns{flex:0 0 auto;margin-top:0!important;gap:8px!important}',
+'#scrTitle .tbtns .btn{min-height:50px}',
+'#scrTitle .tbtns .btn.ghost.small{min-height:42px;font-size:13px}',
+'#scrTitle .thint{flex:0 0 auto;margin-top:8px!important;font-size:10px;line-height:1.45}',
+'@media (max-height:700px){',
+'#scrTitle .badge{font-size:10px;padding:5px 11px}',
+'#scrTitle .tlogo{font-size:clamp(30px,10vw,44px)!important;margin-top:6px!important}',
+'#scrTitle .tsub{font-size:10.5px;letter-spacing:1.8px;margin-top:2px}',
+'#scrTitle .heroes.faceoff{min-height:82px!important;margin:4px 0 3px!important}',
+'#scrTitle .tfeat{margin:1px 0 6px!important}',
+'#scrTitle .tbtns{gap:6px!important}',
+'#scrTitle .tbtns .btn{min-height:46px;font-size:15px;border-radius:14px}',
+'#scrTitle .tbtns .btn.ghost.small{min-height:38px;font-size:12.5px}',
+'#scrTitle .thint{margin-top:6px!important;font-size:9px}',
+'#scrTitle .hero-tag{font-size:8.5px!important;padding:3px 7px;bottom:8px!important}',
+'}',
+'/* ===== DF7: 갑판(크루즈선) HUD ===== */',
+'#df7DeckTag{display:none;position:absolute;left:12px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);z-index:5;pointer-events:none;max-width:calc(100% - 118px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:6px 10px;border-radius:11px;font-size:10px;font-weight:900;color:#fff6e0;background:rgba(8,24,44,.84);border:1px solid rgba(140,210,255,.5);text-shadow:0 1px 4px #000}',
+'#scrWorld.df7-deck #df7DeckTag{display:block}',
+'#scrWorld.df7-deck .compassbar,#scrWorld.df7-deck .radar,#scrWorld.df7-deck .zone-tag,#scrWorld.df7-deck #btnFish,#scrWorld.df7-deck #btnJump,#scrWorld.df7-deck #df6fab,#scrWorld.df7-deck #df6GymTag{display:none!important}',
+'#scrWorld.df7-deck .wtoast{top:138px}',
+'#df7DeckExit{display:none;position:absolute;right:10px;top:calc(max(10px,env(safe-area-inset-top)) + 54px);z-index:20;pointer-events:auto;font-family:inherit;font-size:11px;font-weight:900;padding:7px 11px;border-radius:999px;color:#04202c;background:linear-gradient(160deg,#9fe8ff,#4aa8e0);border:1.5px solid #e2f6ff;box-shadow:0 5px 16px rgba(0,20,40,.5);white-space:nowrap}',
+'#df7DeckExit:active{transform:scale(.96)}',
+'#scrWorld.df7-deck #df7DeckExit{display:block}',
+'/* ===== DF7: 항해 연출 ===== */',
+'#df7Sail{position:absolute;inset:0;z-index:85;display:none;overflow:hidden;background:linear-gradient(180deg,#061428 0%,#0e2c52 34%,#3a5a7c 55%,#e08a3c 72%,#0a2438 72%,#071a2c 100%);pointer-events:auto}',
+'#df7Sail.on{display:block}',
+'#df7Sail .sky{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 62%,rgba(255,170,90,.55),transparent 70%);animation:df7sglow 3.4s ease-in-out infinite alternate}',
+'#df7Sail .moon{position:absolute;left:18%;top:16%;width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 40% 38%,#fffbe8,#ffe29a 60%,rgba(255,210,120,0) 72%);box-shadow:0 0 40px rgba(255,220,150,.7);animation:df7smoon 3.4s ease-in-out infinite alternate}',
+'#df7Sail .sea{position:absolute;left:0;right:0;bottom:0;height:36%;background:linear-gradient(180deg,#123a60,#06182c);overflow:hidden}',
+'#df7Sail .wave{position:absolute;left:-20%;right:-20%;height:26px;border-radius:50%;border-top:3px solid rgba(160,220,255,.55);animation:df7swave 2.2s linear infinite}',
+'#df7Sail .wave.w1{top:2%;animation-duration:2.6s}',
+'#df7Sail .wave.w2{top:14%;opacity:.6;animation-duration:1.9s;animation-direction:reverse}',
+'#df7Sail .wave.w3{top:30%;opacity:.35;animation-duration:2.2s}',
+'#df7Sail .ship{position:absolute;bottom:22%;left:0;width:150px;height:88px;transform:translateX(-190px);animation:df7ssail 3.4s cubic-bezier(.32,.04,.66,.96) forwards}',
+'#df7Sail .ship .hull{position:absolute;left:0;bottom:0;width:150px;height:38px;background:linear-gradient(180deg,#fff5ea 0 42%,#1c3a66 42% 100%);border-radius:10px 34px 12px 10px;box-shadow:0 8px 20px rgba(0,0,0,.5)}',
+'#df7Sail .ship .cab{position:absolute;left:26px;bottom:34px;width:70px;height:30px;background:#fff5ea;border-radius:6px 6px 0 0}',
+'#df7Sail .ship .funnel{position:absolute;left:44px;bottom:60px;width:20px;height:28px;background:linear-gradient(180deg,#2a2a30 0 26%,#e04a1c 26% 100%);border-radius:4px 4px 0 0}',
+'#df7Sail .ship .light{position:absolute;left:0;bottom:22px;width:150px;height:6px;background:repeating-linear-gradient(90deg,rgba(255,214,120,.95) 0 6px,transparent 6px 16px);filter:drop-shadow(0 0 6px rgba(255,200,110,.9));border-radius:4px}',
+'#df7Sail .cap{position:absolute;left:0;right:0;top:11%;text-align:center;padding:0 22px}',
+'#df7Sail .cap small{display:block;font-size:9px;font-weight:900;letter-spacing:3px;color:#ffe2a8;text-shadow:0 2px 8px #000}',
+'#df7Sail .cap b{display:block;margin-top:6px;font-size:20px;font-weight:900;color:#fff6e0;text-shadow:0 2px 12px #000,0 0 22px rgba(120,200,255,.6)}',
+'#df7Sail .cap i{display:block;margin-top:8px;font-style:normal;font-size:11.5px;line-height:1.7;color:#dcefff;text-shadow:0 2px 8px #000}',
+'#df7Sail .skip{position:absolute;right:14px;bottom:16px;font-size:10px;font-weight:800;letter-spacing:1.2px;color:#ffdfae;opacity:.8;animation:df7sblink 1.4s ease-in-out infinite}',
+'@keyframes df7ssail{0%{transform:translateX(-190px) translateY(0) rotate(-1.2deg)}20%{transform:translateX(-30px) translateY(-6px) rotate(1deg)}45%{transform:translateX(90px) translateY(4px) rotate(-1deg)}70%{transform:translateX(220px) translateY(-5px) rotate(1deg)}100%{transform:translateX(calc(100vw + 30px)) translateY(0) rotate(-1deg)}}',
+'@keyframes df7swave{from{transform:translateX(-40px)}to{transform:translateX(40px)}}',
+'@keyframes df7sglow{from{opacity:.7}to{opacity:1}}',
+'@keyframes df7smoon{from{transform:translateY(0)}to{transform:translateY(-6px)}}',
+'@keyframes df7sblink{0%,100%{opacity:.35}50%{opacity:1}}',
+'/* ===== DF7: 스토리 일지 ===== */',
+'.df7j-head{padding:11px 12px;border-radius:15px;background:linear-gradient(150deg,rgba(90,40,26,.6),rgba(30,14,20,.7));border:1px solid rgba(255,170,110,.35);margin-bottom:8px}',
+'.df7j-now{font-size:9px;font-weight:900;letter-spacing:2px;color:#ffb677}',
+'.df7j-ttl{font-size:15.5px;font-weight:900;color:#fff0d4;margin-top:3px;line-height:1.3;word-break:keep-all}',
+'.df7j-sub{font-size:10px;font-weight:800;color:#ffcf9a;margin-top:2px}',
+'.df7j-bar{height:8px;border-radius:6px;background:#32141e;margin-top:8px;overflow:hidden;border:1px solid rgba(255,150,110,.3)}',
+'.df7j-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ffb347,#ff5a00)}',
+'.df7j-cnt{font-size:9.5px;color:#c9a190;margin-top:4px;font-weight:800}',
+'.df7j-replay{width:100%;font-family:inherit;font-size:11.5px;font-weight:900;padding:9px 12px;border-radius:11px;color:#2a1200;background:linear-gradient(160deg,#ffe08a,#ff9a3c);border:1px solid #fff0c8;margin-bottom:9px}',
+'.df7j-replay:active{transform:scale(.985)}',
+'.df7j-list{display:flex;flex-direction:column;gap:7px}',
+'.df7j-ch{background:rgba(255,255,255,.045);border:1px solid rgba(255,160,110,.22);border-radius:13px;padding:9px 11px}',
+'.df7j-ch.now{border-color:rgba(255,210,74,.65);background:rgba(255,180,60,.09)}',
+'.df7j-ch.lock{opacity:.62}',
+'.df7j-ch-h{display:flex;justify-content:space-between;align-items:center;gap:6px}',
+'.df7j-num{font-size:8.5px;font-weight:900;letter-spacing:2px;color:#ffb677}',
+'.df7j-st{font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px;background:#3a1c24;color:#ffd0a8}',
+'.df7j-ch.done .df7j-st{background:#1f6e42;color:#c8ffe0}',
+'.df7j-ch.now .df7j-st{background:#ffb347;color:#2a1200}',
+'.df7j-ch-t{font-size:13px;font-weight:900;color:#fff0d8;margin-top:4px;line-height:1.3;word-break:keep-all}',
+'.df7j-ch-s{font-size:9.5px;font-weight:800;color:#c9a190;margin-top:1px}',
+'.df7j-clue{font-size:10.5px;line-height:1.65;color:#ffe2c8;margin-top:6px;background:rgba(0,0,0,.24);border-radius:9px;padding:6px 8px;word-break:keep-all}',
+'.df7j-clue b{color:#ffd24a}',
+'.df7j-clue.lock{color:#a8897c}',
+'.df7j-subrow{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}',
+'.df7j-subchip{font-size:9px;font-weight:900;padding:3px 8px;border-radius:999px;background:#2a1a24;color:#a8897c;border:1px solid rgba(255,150,110,.2)}',
+'.df7j-subchip.on{background:#1f6e42;color:#d4ffe8;border-color:rgba(120,255,190,.4)}',
+'.df7j-btn{margin-top:7px;width:100%;font-family:inherit;font-size:10.5px;font-weight:900;padding:7px 10px;border-radius:10px;color:#ffe9d2;background:linear-gradient(160deg,rgba(72,32,44,.94),rgba(30,14,22,.94));border:1.2px solid rgba(255,170,120,.5)}',
+'.df7j-btn:active{transform:scale(.98);background:linear-gradient(160deg,#ffb04a,#d2501c);color:#2a0e00}',
+'.df7j-miles{margin-top:10px;background:rgba(255,255,255,.04);border:1px solid rgba(255,160,110,.2);border-radius:13px;padding:9px 11px}',
+'.df7j-miles h4{margin:0 0 6px;font-size:11px;font-weight:900;color:#ffd0a8}',
+'.df7j-mrow{display:flex;align-items:center;gap:6px;font-size:10.5px;padding:3px 0;color:#c9a190;font-weight:800}',
+'.df7j-mrow.on{color:#c8ffe0}',
+'.df7j-mrow .dot{width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-size:9px;font-weight:900;background:#3a1c24;color:#ffd0a8;flex:0 0 auto}',
+'.df7j-mrow.on .dot{background:#1f6e42;color:#d4ffe8}',
+'.df7j-mb .bg-title{font-size:10px;font-weight:900;letter-spacing:2px;color:#c8b0ff}',
+'.df7j-mb .bg-name{background:linear-gradient(180deg,#f6e6ff,#ff7ad6 48%,#7a2dff);-webkit-background-clip:text;background-clip:text;color:transparent}',
+'.df7j-mb .bg-foot{color:#d9c4ff}',
+'#btnStory{border-color:rgba(255,210,120,.55)}'
+].join('\n');
+function injectStyle(){
+  try{
+    if(!document.getElementById('df7style')){
+      var st=document.createElement('style'); st.id='df7style'; st.textContent=DF7_CSS;
+      (document.head||document.documentElement).appendChild(st);
+    }
+  }catch(e){ DF7_err('style',e); }
+}
+
+/* =====================================================================
+   2. 몬스터볼 3D — 종류별 텍스처 + 금속 밴드 · 버튼 · 엠블럼
+   ===================================================================== */
+function DF7_ballTopTex(kind){
+  var c=document.createElement('canvas'); c.width=512; c.height=256;
+  var g=c.getContext('2d');
+  function grad(c0,c1){ var gr=g.createLinearGradient(0,0,0,256); gr.addColorStop(0,c0); gr.addColorStop(.55,c1); gr.addColorStop(1,c1); return gr; }
+  if(kind==='superball'){
+    g.fillStyle=grad('#3f7ff0','#1b4fc4'); g.fillRect(0,0,512,256);
+    g.globalAlpha=.18; g.fillStyle='#cfe6ff'; g.beginPath(); g.ellipse(256,26,170,64,0,0,7); g.fill(); g.globalAlpha=1;
+    /* 진홍색 측면 핀(스트라이프) — 오른쪽(u=.5)과 왼쪽(u=0/1) */
+    g.fillStyle='#e0322a';
+    g.fillRect(232,0,48,256); g.fillRect(0,0,24,256); g.fillRect(488,0,24,256);
+    g.fillStyle='rgba(255,255,255,.35)'; g.fillRect(236,0,4,256); g.fillRect(2,0,3,256); g.fillRect(490,0,3,256);
+  } else if(kind==='hyperball'){
+    g.fillStyle=grad('#35353f','#1f1f27'); g.fillRect(0,0,512,256);
+    for(var i=0;i<900;i++){ g.fillStyle='rgba(255,255,255,'+(0.02+Math.random()*.05)+')'; g.fillRect(Math.random()*512,Math.random()*256,1.4,1.4); }
+    /* 노란 H 스트라이프: 가로 띠 + 앞/뒤 세로 띠 */
+    g.fillStyle='#ffd02e';
+    g.fillRect(0,118,512,34);
+    g.fillRect(112,44,32,150); g.fillRect(368,44,32,150);
+    g.fillStyle='rgba(0,0,0,.25)';
+    g.fillRect(0,148,512,4); g.fillRect(112,190,32,4); g.fillRect(368,190,32,4);
+    g.fillStyle='rgba(255,255,255,.22)'; g.fillRect(0,120,512,3);
+  } else if(kind==='masterball'){
+    g.fillStyle=grad('#8b45ec','#4d1a9e'); g.fillRect(0,0,512,256);
+    g.globalAlpha=.22; g.fillStyle='#e2c4ff'; g.beginPath(); g.ellipse(256,24,180,62,0,0,7); g.fill(); g.globalAlpha=1;
+    /* 자홍색 돔 돌기 (앞면 좌우 위쪽: u=.25 → x=128) */
+    [80,176].forEach(function(bx){
+      var rg=g.createRadialGradient(bx-8,78,2,bx,88,34);
+      rg.addColorStop(0,'#ffd0f4'); rg.addColorStop(.35,'#ff64d8'); rg.addColorStop(1,'#c81e9a');
+      g.fillStyle=rg; g.beginPath(); g.arc(bx,88,30,0,7); g.fill();
+      g.strokeStyle='rgba(255,255,255,.55)'; g.lineWidth=3; g.beginPath(); g.arc(bx,88,30,0,7); g.stroke();
+    });
+    /* 흰색 M 엠블럼 (앞면 중앙, 밴드 위) */
+    g.textAlign='center'; g.textBaseline='middle';
+    g.font='900 88px Arial Black,Arial,sans-serif';
+    g.lineJoin='round'; g.lineWidth=10; g.strokeStyle='rgba(40,8,70,.9)'; g.strokeText('M',128,180);
+    g.fillStyle='#ffffff'; g.fillText('M',128,180);
+    g.fillStyle='rgba(255,255,255,.75)'; g.fillRect(0,232,512,6);
+  } else {
+    g.fillStyle=grad('#ff4a3a','#c6221c'); g.fillRect(0,0,512,256);
+    g.globalAlpha=.2; g.fillStyle='#ffd9c4'; g.beginPath(); g.ellipse(256,26,170,60,0,0,7); g.fill(); g.globalAlpha=1;
+    g.fillStyle='rgba(0,0,0,.16)'; g.fillRect(0,238,512,18);
+  }
+  g.fillStyle='rgba(0,0,0,.35)'; g.fillRect(0,252,512,4);
+  var t=new THREE.CanvasTexture(c);
+  try{ t.encoding=THREE.sRGBEncoding; }catch(e){}
+  t.anisotropy=4; t.needsUpdate=true;
+  return t;
+}
+function DF7_makeBall3(kind){
+  kind=(kind==='superball'||kind==='hyperball'||kind==='masterball')?kind:'ball';
+  var R=0.5;
+  var g=new THREE.Group();
+  var topG=new THREE.Group(), botG=new THREE.Group(); g.add(topG); g.add(botG);
+  var pal={
+    ball:{topEm:0xff4a2a,emi:.24,rough:.2,metal:.12,cc:1,btn:0xffffff,btnCss:'rgba(255,255,255,.9)',glow:'rgba(255,120,40,.85)'},
+    superball:{topEm:0x2458e0,emi:.24,rough:.2,metal:.12,cc:1,btn:0xffffff,btnCss:'rgba(255,255,255,.9)',glow:'rgba(80,150,255,.9)'},
+    hyperball:{topEm:0x22222c,emi:.1,rough:.72,metal:.05,cc:.15,btn:0xffd24a,btnCss:'rgba(255,214,80,.95)',glow:'rgba(255,214,80,.9)'},
+    masterball:{topEm:0x7a35e0,emi:.26,rough:.22,metal:.12,cc:1,btn:0xffd6f6,btnCss:'rgba(255,140,240,.95)',glow:'rgba(190,110,255,.95)'}
+  }[kind];
+  var topMap=DF7_ballTopTex(kind);
+  var topM;
+  try{
+    topM=new THREE.MeshPhysicalMaterial({map:topMap,roughness:pal.rough,metalness:pal.metal,clearcoat:pal.cc,clearcoatRoughness:.08,
+      emissive:pal.topEm,emissiveIntensity:pal.emi});
+  }catch(e){
+    topM=new THREE.MeshStandardMaterial({map:topMap,roughness:pal.rough,metalness:pal.metal,emissive:pal.topEm,emissiveIntensity:pal.emi});
+  }
+  var botM=new THREE.MeshStandardMaterial({color:0xf4f0e6,roughness:.3,metalness:.06,emissive:0xfff2dc,emissiveIntensity:.07});
+  var top=new THREE.Mesh(new THREE.SphereGeometry(R,36,22,0,Math.PI*2,0,Math.PI/2),topM);
+  var bot=new THREE.Mesh(new THREE.SphereGeometry(R,36,18,0,Math.PI*2,Math.PI/2,Math.PI/2),botM);
+  top.castShadow=true; bot.castShadow=true;
+  topG.add(top); botG.add(bot);
+  /* 금속 적도 밴드 + 크롬 림 */
+  var bandMat=new THREE.MeshStandardMaterial({color:0x121318,roughness:.26,metalness:.88,emissive:0x05060a,emissiveIntensity:.25});
+  var band=new THREE.Mesh(new THREE.TorusGeometry(R*0.992,0.052,12,48),bandMat);
+  band.rotation.x=Math.PI/2; botG.add(band);
+  var rimMat=new THREE.MeshStandardMaterial({color:0xaab2c0,roughness:.16,metalness:.96});
+  [0.055,-0.055].forEach(function(dy){
+    var rim=new THREE.Mesh(new THREE.TorusGeometry(R*0.965,0.013,8,48),rimMat);
+    rim.rotation.x=Math.PI/2; rim.position.y=dy; botG.add(rim);
+  });
+  /* 버튼: 안쪽 칼라 + 돌출 베벨 + 발광 코어 */
+  var collar=new THREE.Mesh(new THREE.TorusGeometry(0.116,0.028,10,24),new THREE.MeshStandardMaterial({color:0x14151b,roughness:.3,metalness:.85}));
+  collar.position.z=R*0.905; botG.add(collar);
+  var btnOuter=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.112,0.06,24),new THREE.MeshStandardMaterial({color:0x20222a,roughness:.3,metalness:.7}));
+  btnOuter.rotation.x=Math.PI/2; btnOuter.position.z=R*0.955; botG.add(btnOuter);
+  var btnMat=new THREE.MeshStandardMaterial({color:pal.btn,roughness:.24,metalness:.15,emissive:pal.btn,emissiveIntensity:.65});
+  var btn=new THREE.Mesh(new THREE.CylinderGeometry(0.062,0.075,0.05,22),btnMat);
+  btn.rotation.x=Math.PI/2; btn.position.z=R*1.005; botG.add(btn);
+  var btnCap=new THREE.Mesh(new THREE.SphereGeometry(0.062,16,10,0,Math.PI*2,0,Math.PI/2),btnMat);
+  btnCap.rotation.x=Math.PI/2; btnCap.position.z=R*1.005; botG.add(btnCap);
+  var btnGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(pal.btnCss),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.32}));
+  btnGlow.scale.set(.55,.55,1); btnGlow.position.z=R*1.06; botG.add(btnGlow);
+
+  if(kind==='superball'){
+    var finMat=new THREE.MeshStandardMaterial({color:0xe0322a,roughness:.28,metalness:.1,emissive:0xa01410,emissiveIntensity:.35});
+    [-1,1].forEach(function(sx){
+      var fin=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.42,0.16),finMat);
+      fin.position.set(sx*R*0.88,0.12,0); fin.rotation.z=-sx*0.28; fin.rotation.y=sx*0.12; topG.add(fin);
+    });
+  } else if(kind==='hyperball'){
+    var stripeM=new THREE.MeshStandardMaterial({color:0xffd02e,roughness:.4,metalness:.1,emissive:0xffb400,emissiveIntensity:.35});
+    var ring=new THREE.Mesh(new THREE.TorusGeometry(R*0.745,0.022,8,40),stripeM);
+    ring.rotation.x=Math.PI/2; ring.position.y=0.335; topG.add(ring);
+    [-1,1].forEach(function(sx){
+      var fin=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.34,0.11),stripeM);
+      fin.position.set(sx*R*0.875,0.02,0); fin.rotation.z=-sx*0.18; topG.add(fin);
+    });
+  } else if(kind==='masterball'){
+    var bumpMat;
+    try{ bumpMat=new THREE.MeshPhysicalMaterial({color:0xff5ad6,roughness:.26,metalness:.08,clearcoat:1,clearcoatRoughness:.1,emissive:0xd822a8,emissiveIntensity:.45}); }
+    catch(e){ bumpMat=new THREE.MeshStandardMaterial({color:0xff5ad6,roughness:.26,metalness:.08,emissive:0xd822a8,emissiveIntensity:.45}); }
+    [[-0.1428,0.429,0.214],[0.1428,0.429,0.214]].forEach(function(p){
+      var bp=new THREE.Vector3(p[0],p[1],p[2]);
+      var bump=new THREE.Mesh(new THREE.SphereGeometry(0.125,18,14),bumpMat);
+      bump.position.copy(bp); bump.scale.set(1.12,1.12,0.5);
+      bump.lookAt(bp.clone().multiplyScalar(3)); topG.add(bump);
+    });
+    var auraMat=new THREE.MeshBasicMaterial({color:0xc77bff,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+    var auraRing=new THREE.Mesh(new THREE.TorusGeometry(R*1.22,0.016,8,44),auraMat);
+    auraRing.rotation.x=Math.PI/2; g.add(auraRing);
+    g.userData.auraRing=auraRing; g.userData.auraMat=auraMat;
+    var auraSp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(190,110,255,.85)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.32}));
+    auraSp.scale.set(2.6,2.6,1); g.add(auraSp); g.userData.auraSp=auraSp;
+  }
+  /* 발광 글로우 (기존 throwBall3가 조작) */
+  var gl=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(pal.glow),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0}));
+  gl.scale.set(2.2,2.2,1); g.add(gl);
+  g.userData.top=topG; g.userData.bot=botG; g.userData.topM=topM; g.userData.botM=botM;
+  g.userData.btnM=btnMat; g.userData.btnGlow=btnGlow; g.userData.glowSprite=gl; g.userData.kind=kind;
+  g.castShadow=true;
+  try{
+    if(typeof B3!=='undefined'&&B3&&B3.fx){
+      B3.fx.push({life:0,update:function(dt){
+        this.life+=dt;
+        if(!g.parent) return false;
+        var boost=(gl.material.opacity||0);
+        btnGlow.material.opacity=.28+.12*Math.sin(this.life*5)+boost*.55;
+        btnMat.emissiveIntensity=.55+.25*Math.sin(this.life*4)+boost*1.2;
+        if(g.userData.auraRing){
+          g.userData.auraRing.rotation.z+=dt*1.9;
+          g.userData.auraMat.opacity=.32+.16*Math.sin(this.life*3.4)+boost*.25;
+          g.userData.auraRing.scale.setScalar(1+Math.sin(this.life*2.6)*.06);
+          g.userData.auraSp.material.opacity=.24+.1*Math.sin(this.life*2.2);
+          if(typeof B3!=='undefined'&&B3&&B3.particles&&Math.random()<dt*10){
+            try{ B3.particles.spawn(g.position.x+rnd(-.45,.45),g.position.y+rnd(-.35,.45),g.position.z+rnd(-.45,.45),1,
+              {color:'#c98bff',speed:.35,life:.7,gravity:-.25,up:.5,size:.16}); }catch(e){}
+          }
+        }
+        return true;
+      }});
+    }
+  }catch(e){}
+  return g;
+}
+try{ makeBall3=DF7_makeBall3; }catch(e){ DF7_err('ball',e); }
+
+/* =====================================================================
+   3. 스토리 — 서사 데이터 · 일지 · 프롤로그/에필로그 컷신
+   ===================================================================== */
+function STORY_f(){ DF7_ensure(); return (S&&S.flags)||{}; }
+var DF7_STORY=[
+  {id:'prologue', num:'PROLOGUE', tag:'불꽃 균열', title:'두 세계가 겹친 날', icon:'🔥',
+   done:function(){ return !!STORY_f().prologueSeen; },
+   clue:'포켓몬의 세계와 디지털 세계가 <b>불꽃 균열(Fire Rift)</b>로 하나의 3D 세계에 겹쳐졌다. 체육관 배지 4개를 모아 균열의 진원을 추적하라.',
+   panels:[
+     {tag:'PROLOGUE · 불꽃 균열', name:'두 세계가 겹친 날', line:'포켓몬의 세계와 디지털 세계가 <b>불꽃 균열(Fire Rift)</b>로 하나의 3D 세계에 겹쳐졌다.<br>하늘에서는 붉은 파편이, 땅에서는 낯선 몬스터들이 쏟아졌다.', chars:['p6','d4'], dur:4600, heavy:true},
+     {tag:'PROLOGUE · 두 라이벌', name:'파이리와 아구몬', line:'지우의 <b>파이리</b>와 태일의 <b>아구몬</b>.<br>서로 다른 세계의 불꽃이 한곳에서 만나 길을 밝힌다.', chars:['p25','d4'], dur:4000},
+     {tag:'PROLOGUE · 너의 임무', name:'균열의 진원을 찾아서', line:'체육관 배지 4개를 모아 균열의 원인을 추적하라.<br>푸른 호수 너머 <b>디지파이어 호</b>가 바다 균열의 비밀을 싣고 기다린다.', chars:['p4','d1'], dur:4200}
+   ]},
+  {id:'c1', num:'CHAPTER 1', tag:'불꽃 초원 · 새싹 체육관', title:'관장 풀잎 — 숲속에 박힌 붉은 파편', icon:'🌿',
+   done:function(){ try{ return DF2_hasBadge('leaf'); }catch(e){ return false; } },
+   clue:'관장 풀잎은 숲속 뿌리에 박힌 <b>붉은 파편</b>을 보여 주었다. "이 하늘의 불씨는 북쪽 화산에서 흘러왔다…"',
+   panels:[
+     {tag:'CHAPTER 1 · 불꽃 초원', name:'관장 풀잎', line:'뿌리가 깊구나! <b>새싹배지</b>를 받아라.<br>…그런데 숲속 뿌리에 박힌 붉은 파편, <b>불꽃 균열</b>의 조각이 북쪽 화산으로 흘러갔다.', chars:['p3'], dur:4000}
+   ]},
+  {id:'c2', num:'CHAPTER 2', tag:'화산 기슭 · 불꽃 체육관', title:'관장 화염 — 용광로 아래의 불씨', icon:'🔥',
+   done:function(){ try{ return DF2_hasBadge('fire'); }catch(e){ return false; } },
+   clue:'관장 화염은 용광로 아래 타오르는 균열 조각을 가리켰다. "용암이 흐르는 곳에 다음 문이 있다."',
+   panels:[
+     {tag:'CHAPTER 2 · 화산 기슭', name:'관장 화염', line:'훌륭하다… <b>불꽃배지</b>는 그대의 것이다!<br>내 용광로 아래에도 균열의 불씨가 타오른다. 용암 아래 <b>고대 수로</b>가 푸른 호수로 이어진다.', chars:['p126'], dur:4200}
+   ]},
+  {id:'c3', num:'CHAPTER 3', tag:'용암 협곡 · 용암 체육관', title:'관장 이그니스 — 고대 수로의 문', icon:'🌋',
+   done:function(){ try{ return DF2_hasBadge('lava'); }catch(e){ return false; } },
+   clue:'관장 이그니스는 용암 협곡 아래 <b>고대 수로</b>가 푸른 호수로 이어진다고 말했다. "물길 끝에서 균열의 진원을 찾아라."',
+   panels:[
+     {tag:'CHAPTER 3 · 용암 협곡', name:'관장 이그니스', line:'뜨겁다… <b>용암배지</b>를 가져라!<br>고대 수로가 <b>푸른 호수</b>로 이어진다. 호수 남쪽 부두의 <b>디지파이어 호</b>를 찾아가라.', chars:['p6','d2'], dur:4200}
+   ]},
+  {id:'c4', num:'CHAPTER 4', tag:'푸른 호수 · 호수 체육관', title:'관장 푸른물결 — 남쪽 부두의 배', icon:'💧',
+   done:function(){ try{ return DF2_hasBadge('lake'); }catch(e){ return false; } },
+   clue:'관장 푸른물결: "호수 남쪽 부두에 <b>디지파이어 호</b>가 정박해 있다. 선장이 균열과 마스터볼의 전설을 알고 있지."',
+   panels:[
+     {tag:'CHAPTER 4 · 푸른 호수', name:'관장 푸른물결', line:'이 바다를 건너다니… <b>호수배지</b>는 너의 것이다!<br>남쪽 부두의 <b>디지파이어 호</b>로 가라. 선장이 바다 균열과 <b>마스터볼</b>의 전설을 알고 있다.', chars:['p131'], dur:4200}
+   ]},
+  {id:'c45', num:'CHAPTER 4.5', tag:'항해편 · 디지파이어 호', title:'선상 습격 사건과 마스터볼', icon:'🚢',
+   done:function(){ return !!STORY_f().cruiseCleared; },
+   clue:'디지파이어 호 갑판에서 밀항단을 물리치고 <b>마스터볼</b>을 받았다. "세계가 갈라질 때 바다가 건네는 열쇠 — 어떤 몬스터도 거절할 수 없는 단 한 번의 찬스."',
+   panels:[
+     {tag:'CHAPTER 4.5 · 항해편', name:'디지파이어 호', line:'푸른 호수 남쪽 부두에서 <b>디지파이어 호</b>에 몸을 실었다.<br>고대 수로를 지나 바다로 이어지는 항로 — 수면 아래로 붉은 균열이 번쩍인다.', chars:['p131'], dur:4200},
+     {tag:'갑판 위의 습격', name:'밀항단 두목 녹스', line:'수상한 승객 베일과 밀항단 두목 녹스의 습격을 물리쳤다.<br>균열이 잠잠해지자 선장이 전설의 열쇠 — <b>마스터볼</b>을 건넸다.', chars:['d13','d22'], dur:4400, heavy:true},
+     {tag:'DIGIFIRE HO · 선장 넵튠', name:'세계가 갈라질 때 바다가 건네는 열쇠', line:'"마스터볼은 단 한 번의 찬스라네. 어떤 몬스터든 거절할 수 없지."<br>배는 <b>성역 부두</b>에 정박했다.', chars:['p131','p9'], dur:4000}
+   ]},
+  {id:'chosen', num:'CHOSEN', tag:'선택받은 자들 · 태일 → 지우', title:'두 세계의 불꽃이 맞물리다', icon:'⚔',
+   done:function(){ var f=STORY_f(); return !!(f.taichiWin&&f.satoshiWin); },
+   clue:'태일의 <b>용기의 문장</b>과 지우의 <b>불꽃의 증표</b>가 맞물려 두 세계를 잇는 길이 열렸다.',
+   panels:[
+     {tag:'CHAMPION · 용기의 문장', name:'태일', line:'태일과 워그레이몬은 두 세계를 잇는 <b>용기의 문장</b>을 건넸다.<br>"파이널파이어를 이길 힘은 네 안에 있어."', chars:['d4'], dur:4000},
+     {tag:'CHAMPION · 불꽃의 증표', name:'지우', line:'태일의 문장과 맞물려 지우가 길을 열었다.<br>"이제 두 세계의 불꽃이 하나가 될 차례야." — <b>불꽃의 증표</b> 획득.', chars:['p25','p6'], dur:4400, heavy:true}
+   ]},
+  {id:'c5', num:'CHAPTER 5', tag:'시련의 정상 · 하늘의 제단', title:'파이널파이어 — 불꽃의 계승자', icon:'🌟',
+   done:function(){ var f=STORY_f(); return !!(f.fusionWin||f.ending1); },
+   clue:'Lv.62 파이널파이어는 약점이 없고 볼로는 잡히지 않는다. 격파하면 메인 파트너가 되어 <b>1차 스토리 엔딩</b>과 도감 레이더가 열린다.',
+   panels:[
+     {tag:'CHAPTER 5 · 시련의 정상', name:'파이널파이어', line:'용기의 문장과 불꽃의 증표가 맞물려 <b>시련의 정상</b>이 열렸다.<br>하늘의 제단에서 Lv.62 <b>파이널파이어</b>가 기다린다.', chars:['z1'], dur:4400, heavy:true},
+     {tag:'1차 엔딩 · 불꽃의 계승자', name:'두 세계의 불꽃이 하나가 되다', line:'파이널파이어는 패배를 인정하고 메인 파트너가 되었다.<br>불꽃의 초원에서 시작된 여행이 하늘의 제단에서 완성되었다. — <b>1차 스토리 엔딩</b>', chars:['z1','p6'], dur:4600, heavy:true}
+   ]},
+  {id:'epilogue', num:'EPILOGUE', tag:'파이어 · 주작몬', title:'전설의 각성 — 이야기의 끝에서', icon:'🕊',
+   done:function(){ return !!STORY_f().ending1; },
+   clue:'1차 엔딩 이후, <b>파이어(p146)</b>와 <b>주작몬(d12)</b>이 진정한 각성을 시작한다. 시련의 정상과 하늘의 제단에서 그 모습을 드러낸다.',
+   subs:function(){ var f=STORY_f(); var seen=(S&&S.seen)||{}, dex=(S&&S.dex)||[];
+     return [
+       {t:'🦅 파이어(p146) 각성', on:!!f.bossPWin},
+       {t:'🐦 주작몬(d12) 각성', on:!!(seen.d12||dex.indexOf('d12')>=0)}
+     ]; },
+   panels:[
+     {tag:'EPILOGUE · 파이어', name:'불사조의 각성', line:'하늘의 제단 너머, 도감의 모든 불꽃이 모이자 <b>파이어(p146)</b>가 다시 날개를 폈다.<br>전설은 이제 각성의 시험을 기다린다.', chars:['p146'], dur:4200, heavy:true},
+     {tag:'EPILOGUE · 주작몬', name:'남방의 불꽃이 깨어난다', line:'시련의 정상 깊은 곳에서 <b>주작몬(d12)</b>이 울음을 터뜨렸다.<br>두 전설의 각성이, 진정한 이야기의 끝을 연다.', chars:['d12'], dur:4200}
+   ]}
+];
+function DF7_findChapter(id){ for(var i=0;i<DF7_STORY.length;i++) if(DF7_STORY[i].id===id) return DF7_STORY[i]; return null; }
+function DF7_chapterDone(ch){ try{ return !!(ch&&ch.done&&ch.done()); }catch(e){ return false; } }
+function DF7_currentChapter(){
+  for(var i=0;i<DF7_STORY.length;i++){ if(!DF7_chapterDone(DF7_STORY[i])) return DF7_STORY[i]; }
+  return DF7_STORY[DF7_STORY.length-1];
+}
+function DF7_milestones(){
+  DF7_ensure(); var f=STORY_f(); var seen=(S&&S.seen)||{}, dex=(S&&S.dex)||[];
+  var ls=[
+    {t:'프롤로그 · 불꽃 균열',on:!!f.prologueSeen},
+    {t:'새싹배지 (CHAPTER 1)',on:DF7_chapterDone(DF7_STORY[1])},
+    {t:'불꽃배지 (CHAPTER 2)',on:DF7_chapterDone(DF7_STORY[2])},
+    {t:'용암배지 (CHAPTER 3)',on:DF7_chapterDone(DF7_STORY[3])},
+    {t:'호수배지 (CHAPTER 4)',on:DF7_chapterDone(DF7_STORY[4])},
+    {t:'디지파이어 호 항해 완료 · 마스터볼 획득',on:!!f.cruiseCleared},
+    {t:'챔피언 태일 격파 · 용기의 문장',on:!!f.taichiWin},
+    {t:'챔피언 지우 격파 · 불꽃의 증표',on:!!f.satoshiWin},
+    {t:'CHAPTER 5 · 시련의 정상 개방',on:!!f.ch5Open},
+    {t:'파이널파이어 격파 · 1차 엔딩',on:!!(f.fusionWin||f.ending1)},
+    {t:'진엔딩 · 도감 100%',on:!!f.trueEnd},
+    {t:'에필로그 · 파이어(p146) 각성',on:!!f.bossPWin},
+    {t:'에필로그 · 주작몬(d12) 각성',on:!!(seen.d12||dex.indexOf('d12')>=0)}
+  ];
+  return ls;
+}
+function DF7_storyReplay(id){
+  DF7_ensure();
+  if(typeof curScreen!=='undefined'&&curScreen!=='scrWorld') return;
+  if(typeof B!=='undefined'&&B.active) return;
+  if(typeof DF2!=='undefined'&&DF2.cine) return;
+  var ch=DF7_findChapter(id); if(!ch) return;
+  try{ closeSheet(); }catch(e){}
+  if(typeof W3==='undefined'||!W3) return;
+  W3.locked=true;
+  setTimeout(function(){
+    try{
+      DF2_cinemaSeq(ch.panels.map(function(p){ return {tag:p.tag,name:p.name,line:p.line,chars:p.chars,dur:p.dur||3600,heavy:!!p.heavy}; }))
+        .then(function(){ try{ W3.locked=false; }catch(e){} })
+        .catch(function(){ try{ W3.locked=false; }catch(e){} });
+    }catch(e){ try{ W3.locked=false; }catch(e2){} DF7_err('replay',e); }
+  },120);
+}
+function openStoryJournal(){
+  DF7_ensure();
+  if(typeof S==='undefined'||!S){ return; }
+  var doneCount=0; for(var i=0;i<DF7_STORY.length;i++) if(DF7_chapterDone(DF7_STORY[i])) doneCount++;
+  var cur=DF7_currentChapter();
+  var curDone=DF7_chapterDone(cur);
+  if(curDone) cur={icon:'🏆',num:'COMPLETE',tag:'모든 이야기가 기록되었다',title:'불꽃의 완성자'};
+  var pct=Math.round(doneCount/DF7_STORY.length*100);
+  var html='<div class="df7j-head"><div class="df7j-now">📍 현재 챕터</div>'+
+    '<div class="df7j-ttl">'+cur.icon+' '+cur.num+' · '+cur.title+'</div>'+
+    '<div class="df7j-sub">'+cur.tag+'</div>'+
+    '<div class="df7j-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<div class="df7j-cnt">스토리 진행 '+doneCount+' / '+DF7_STORY.length+' 챕터 ('+pct+'%)</div></div>'+
+    '<button class="df7j-replay" data-replay="prologue">▶ 프롤로그 다시 보기</button>'+
+    '<div class="df7j-list">';
+  for(var k=0;k<DF7_STORY.length;k++){
+    var ch=DF7_STORY[k], done=DF7_chapterDone(ch);
+    var isCur=!done&&ch.id===cur.id;
+    var cls=done?'done':(isCur?'now':'lock');
+    var stTxt=done?'완료 ✓':(isCur?'진행 중':'잠김');
+    html+='<div class="df7j-ch '+cls+'">'+
+      '<div class="df7j-ch-h"><span class="df7j-num">'+ch.num+'</span><span class="df7j-st">'+stTxt+'</span></div>'+
+      '<div class="df7j-ch-t">'+ch.icon+' '+(isCur||done?ch.title:'??? — 아직 밝혀지지 않았다')+'</div>'+
+      '<div class="df7j-ch-s">'+(isCur||done?ch.tag:'앞선 이야기를 완료하면 열린다')+'</div>'+
+      '<div class="df7j-clue'+(isCur||done?'':' lock')+'">'+(isCur||done?('🔎 '+ch.clue):'🔒 단서 미확인')+'</div>';
+    if(ch.subs&&(isCur||done)){
+      var subs=[]; try{ subs=ch.subs()||[]; }catch(e){}
+      html+='<div class="df7j-subrow">'+subs.map(function(sb){ return '<span class="df7j-subchip'+(sb.on?' on':'')+'">'+(sb.on?'✓ ':'· ')+sb.t+'</span>'; }).join('')+'</div>';
+    }
+    if(done||isCur) html+='<button class="df7j-btn" data-replay="'+ch.id+'">▶ 요약 다시 보기</button>';
+    html+='</div>';
+  }
+  html+='</div>';
+  var ms=DF7_milestones();
+  html+='<div class="df7j-miles"><h4>🏁 이정표</h4>'+ms.map(function(m){
+    return '<div class="df7j-mrow'+(m.on?' on':'')+'"><span class="dot">'+(m.on?'✓':'·')+'</span><span>'+m.t+'</span></div>';
+  }).join('')+'</div>';
+  openSheet('📜 스토리 일지',html);
+  try{
+    var btns=document.querySelectorAll('#sheetBody [data-replay]');
+    for(var b=0;b<btns.length;b++){
+      (function(btn){ btn.onclick=function(){ try{ SFX&&SFX.click&&SFX.click(); }catch(e){} DF7_storyReplay(btn.getAttribute('data-replay')); }; })(btns[b]);
+    }
+  }catch(e){ DF7_err('journal',e); }
+}
+function DF7_playPrologue(){
+  if(typeof S==='undefined'||!S) return;
+  DF7_ensure();
+  if(B.active||DF2.cine) return;
+  var ch=DF7_findChapter('prologue'); if(!ch) return;
+  W3.locked=true;
+  DF2_cinemaSeq(ch.panels).then(function(){
+    S.flags.prologueSeen=true; try{ writeSave(); }catch(e){}
+    W3.locked=false;
+    try{ wtoast('📜 프롤로그가 스토리 일지에 기록되었다',2300); }catch(e){}
+  }).catch(function(e){ W3.locked=false; DF7_err('prologue',e); });
+}
+function DF7_playEpilogue(){
+  if(typeof S==='undefined'||!S) return;
+  DF7_ensure();
+  if(DF7._epiRunning) return;
+  if(!S.flags.ending1||S.flags.epilogueSeen) return;
+  if(B.active||DF2.cine) return;
+  var ch=DF7_findChapter('epilogue'); if(!ch) return;
+  DF7._epiRunning=true;
+  W3.locked=true;
+  DF2_cinemaSeq(ch.panels).then(function(){
+    S.flags.epilogueSeen=true; try{ writeSave(); }catch(e){}
+    DF7._epiRunning=false; W3.locked=false;
+    try{ wtoast('📜 에필로그가 기록되었다 — 파이어 · 주작몬',2500); }catch(e){}
+  }).catch(function(e){ DF7._epiRunning=false; W3.locked=false; DF7_err('epilogue',e); });
+}
+function DF7_scheduleEpilogue(){
+  try{
+    var t0=Date.now(), sawModal=false;
+    var iv=setInterval(function(){
+      try{
+        if(!S||!S.flags||!S.flags.ending1||S.flags.epilogueSeen){ clearInterval(iv); return; }
+        if(Date.now()-t0>600000){ clearInterval(iv); return; }
+        var modalOn=false; try{ modalOn=document.getElementById('modal').classList.contains('on'); }catch(e){}
+        if(modalOn) sawModal=true;
+        var cine=!!(DF2&&DF2.cine), batt=!!(B&&B.active);
+        var deck=DF7Cruise.active||(typeof DF6Gym!=='undefined'&&DF6Gym.active);
+        if(sawModal&&!modalOn&&!cine&&!batt&&!deck&&typeof curScreen!=='undefined'&&curScreen==='scrWorld'&&!W3.locked){
+          clearInterval(iv); DF7_playEpilogue();
+        }
+      }catch(e){ clearInterval(iv); }
+    },450);
+  }catch(e){}
+}
+
+/* =====================================================================
+   4. 디지파이어 호 — 부두 · 선박 모델 · 갑판 아레나
+   ===================================================================== */
+if(typeof PLACES!=='undefined'){
+  try{
+    if(!PLACES.some(function(p){ return p.id==='cruise_s'; }))
+      PLACES.push({id:'cruise_s',name:'디지파이어 호 · 남쪽 부두',kind:'cruise',dock:'s',x:8,z:-236,r:8.5,cr:3.0,warp:true});
+    if(!PLACES.some(function(p){ return p.id==='cruise_n'; }))
+      PLACES.push({id:'cruise_n',name:'디지파이어 호 · 성역 부두',kind:'cruise',dock:'n',x:0,z:-285,r:8.5,cr:3.0,warp:true});
+  }catch(e){}
+}
+var DECK={};
+DECK.exit={x:0,z:10.45,r:2.0};
+DECK.sail={x:0,z:-7.35,r:2.25};
+DECK.captain={x:-2.6,z:-7.15,r:2.25};
+DECK.researcher={x:3.0,z:-4.95,r:2.1};
+DECK.rival={x:0,z:0.2,r:2.25};
+DECK.heal={x:-3.2,z:3.6,r:2.15};
+DECK.store={x:3.2,z:4.0,r:2.15};
+var DECK_OBST=[
+  {x:-2.6,z:-7.15,r:.8},{x:3.0,z:-4.95,r:.8},{x:0,z:0.2,r:.85},
+  {x:-3.2,z:3.6,r:1.0},{x:3.2,z:4.0,r:1.0}
+];
+
+var DF7Cruise = window.DF7Cruise = {
+  active:false, leaving:false, busy:false, scene:null, outdoor:null, dock:'s',
+  px:0, pz:8.2, py:0, facing:Math.PI, vx:0, vz:0, moving:false, t:0, walkPhase:0,
+  player:null, partner:null, near:null, promptT:'',
+  room:null, worldBuilt:false, worldShips:[], worldLights:[], worldLanterns:[],
+  nodes:{}, lanterns:[], healOrb:null, healGlow:null, healLight:null, skyStars:[], waterMats:[], waterTex:null, shopGlow:null
+};
+DF7Cruise.tickWorld=function(dt){
+  var t=(DF7Cruise.worldT=(DF7Cruise.worldT||0)+dt);
+  var ws=DF7Cruise.worldShips||[];
+  for(var i=0;i<ws.length;i++){
+    var s=ws[i]; s.position.y=s.userData.baseY+Math.sin(t*0.9+i*1.3)*0.18; s.rotation.z=Math.sin(t*0.6+i)*0.012;
+  }
+  var lts=DF7Cruise.worldLanterns||[];
+  for(var k=0;k<lts.length;k++){
+    var l=lts[k], ph=l.userData.ph||0;
+    l.material.opacity=.62+Math.sin(t*5.2+ph)*.22;
+    var sc2=1+Math.sin(t*7+ph)*.07; l.scale.set(l.userData.s*sc2,l.userData.s*sc2,1);
+  }
+};
+
+/* ---- 세계 부두 + 선박 모델 ---- */
+function buildShipModel(){
+  var g=new THREE.Group();
+  var white=matStd(0xf2f4f7,{rough:.62,metal:.05}), white2=matStd(0xdfe6ee,{rough:.7,metal:.05});
+  var navy=matStd(0x16365e,{rough:.55,metal:.15}), navy2=matStd(0x0f2848,{rough:.6,metal:.1});
+  var wood=matStd(0x8a5a30,{rough:.85});
+  var warm=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffa63c,emissiveIntensity:1.1,roughness:.4});
+  var red=matStd(0xd8451c,{rough:.55,emissive:0x5a1604,emissiveIntensity:.35});
+  /* 선체 */
+  var hull=addBox(g,9.8,2.6,21,0xf2f4f7,-0,0,0,{shadow:true}); hull.material=white; hull.position.y=-1.7;
+  var keel=addBox(g,9.4,1.4,20.4,0x16365e,0,0,0,{shadow:true}); keel.material=navy; keel.position.y=-2.7;
+  /* 뱃머리 V자 */
+  [-1,1].forEach(function(sx){
+    var pr=addBox(g,0.5,2.6,6.2,0xf2f4f7,0,0,0,{shadow:true}); pr.material=white;
+    pr.position.set(sx*2.6,-1.7,-11.6); pr.rotation.y=sx*0.5;
+  });
+  var bowTop=addBox(g,2.0,0.5,3.4,0xf2f4f7,0,0,0,{shadow:false}); bowTop.material=white2; bowTop.position.set(0,-0.5,-13.0);
+  /* 갑판 */
+  var deck=addBox(g,9.2,0.16,20.6,0x9a6a3c,0,0,0,{shadow:false}); deck.material=wood; deck.position.y=-0.32;
+  /* 상부 구조물(브리지) */
+  var sup=addBox(g,7.8,3.1,4.0,0xf2f4f7,0,0,0,{shadow:true}); sup.material=white; sup.position.set(0,1.15,-8.3);
+  var sup2=addBox(g,6.0,1.5,2.8,0xf2f4f7,0,0,0,{shadow:true}); sup2.material=white2; sup2.position.set(0,3.45,-8.4);
+  addBox(g,8.3,0.28,4.5,0xdfe6ee,0,2.82,-8.3,{shadow:false});
+  addBox(g,6.4,0.22,3.2,0xdfe6ee,0,4.28,-8.4,{shadow:false});
+  /* 창문(발광) */
+  for(var i=-3;i<=3;i++){
+    if(i===0) continue;
+    var wn=addBox(g,0.95,0.62,0.12,0xffd27a,0,0,0,{shadow:false}); wn.material=warm; wn.position.set(i*0.95,1.7,-6.24);
+  }
+  var door=addBox(g,0.95,1.7,0.12,0x2a1a18,0,1.0,-6.24,{shadow:false});
+  for(var i2=-2;i2<=2;i2++){
+    var wn2=addBox(g,0.7,0.5,0.12,0xffd27a,0,0,0,{shadow:false}); wn2.material=warm; wn2.position.set(i2*1.05,3.45,-6.94);
+  }
+  /* 측면 현창 */
+  [-1,1].forEach(function(sx){
+    for(var z=-6;z<=9;z+=2.4){
+      var ph=addBox(g,0.12,0.5,0.8,0xffd27a,0,0,0,{shadow:false}); ph.material=warm; ph.position.set(sx*4.93,-1.05,z);
+    }
+  });
+  /* 굴뚝 + 돛대 */
+  var fn=new THREE.Mesh(new THREE.CylinderGeometry(0.9,1.05,3.4,18),red); fn.position.set(0,5.6,-9.0); fn.castShadow=true; g.add(fn);
+  var fnTop=new THREE.Mesh(new THREE.CylinderGeometry(0.94,0.94,0.55,18),matStd(0x1c1c22,{rough:.7})); fnTop.position.set(0,7.45,-9.0); g.add(fnTop);
+  var fnBand=new THREE.Mesh(new THREE.CylinderGeometry(0.98,1.0,0.4,18),matStd(0xf2f4f7,{rough:.6})); fnBand.position.set(0,6.4,-9.0); g.add(fnBand);
+  var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.09,3.2,8),matStd(0xcfd6df,{rough:.5})); mast.position.set(0,5.6,-7.4); g.add(mast);
+  /* 난간 */
+  [-1,1].forEach(function(sx){
+    var rail=addBox(g,0.09,0.5,18.6,0xf2f4f7,0,0,0,{shadow:false}); rail.material=white; rail.position.set(sx*4.6,0.12,-1.0);
+  });
+  /* 갑판 조명 */
+  for(var z2=-4;z2<=8;z2+=4){
+    [-1,1].forEach(function(sx){
+      var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,110,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+      sp.position.set(sx*4.2,1.4,z2); sp.scale.set(1.6,1.6,1); sp.userData.ph=z2+sx; sp.userData.s=1.6; g.add(sp);
+      DF7Cruise.worldLanterns.push(sp);
+    });
+  }
+  try{
+    var nm=makeTextSprite('디지파이어 호',{scale:1.05,color:'#fff3d6',font:'900 34px "Apple SD Gothic Neo",system-ui'});
+    nm.position.set(0,9.2,-8.6); g.add(nm);
+  }catch(e){}
+  return g;
+}
+function buildWorldDocks(sc){
+  DF7Cruise.worldLanterns=[]; DF7Cruise.worldShips=[];
+  var wood=matStd(0x8a5a30,{rough:.85}), wood2=matStd(0x6e4524,{rough:.9});
+  var white=matStd(0xf2f4f7,{rough:.6});
+  ['cruise_s','cruise_n'].forEach(function(id){
+    var p=PLACES.find(function(q){ return q.id===id; }); if(!p) return;
+    var y=groundY3(p.x,p.z); var g=new THREE.Group(); g.position.set(p.x,y,p.z);
+    var dir=(p.dock==='s')?-1:1;
+    /* 부두 잔교 */
+    var pier=addBox(g,3.0,0.22,7.6,0x8a5a30,0,0.42,dir*3.6,{shadow:false}); pier.material=wood;
+    for(var z=0.6; z<=7.0; z+=1.25){
+      addBox(g,3.05,0.06,0.14,0x4e3018,0,0.55,dir*z,{shadow:false});
+    }
+    [[-1.35,-0.6],[1.35,-0.6],[-1.35,7.0],[1.35,7.0]].forEach(function(c){
+      var post=new THREE.Mesh(cap3(0.13,1.4,5,8),wood2); post.position.set(c[0],0.25,dir*c[1]); post.castShadow=true; g.add(post);
+    });
+    /* 조명 기둥 2개 */
+    [[-1.5,1.0],[1.5,1.0]].forEach(function(c,i){
+      var pole=new THREE.Mesh(cap3(0.07,2.4,5,8),matStd(0x3a2a20)); pole.position.set(c[0],1.6,dir*c[1]); g.add(pole);
+      var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,110,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.85}));
+      sp.position.set(c[0],2.95,dir*c[1]); sp.scale.set(1.9,1.9,1); sp.userData.ph=i*1.7; sp.userData.s=1.9; g.add(sp);
+      DF7Cruise.worldLanterns.push(sp);
+      var lt=new THREE.PointLight(0xffb060,0.9,14,2); lt.position.set(c[0],2.8,dir*c[1]); g.add(lt);
+    });
+    /* 간판 */
+    try{
+      var sign=makeTextSprite(p.name,{scale:0.95,color:'#ffe9c4',font:'900 30px "Apple SD Gothic Neo",system-ui'});
+      sign.position.set(0,3.9,dir*1.6); g.add(sign);
+    }catch(e){}
+    /* 매표소 부스 */
+    addBox(g,1.8,1.5,1.2,0xf2f4f7,2.4,0.85,0.4,{shadow:true});
+    addBox(g,2.0,0.5,1.4,0xd8451c,2.4,1.8,0.4,{shadow:true});
+    var wg=addBox(g,1.2,0.6,0.08,0xffd27a,2.4,1.15,1.02,{shadow:false});
+    wg.material=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffa63c,emissiveIntensity:1.0,roughness:.4});
+    sc.add(g); p.dockObj=g;
+    /* 선박 */
+    var ship=buildShipModel();
+    if(p.dock==='s'){ ship.position.set(8, y+0.78, -249.8); ship.rotation.y=0; }
+    else{ ship.position.set(0, y+0.78, -272.6); ship.rotation.y=Math.PI; }
+    ship.userData.baseY=ship.position.y;
+    sc.add(ship); DF7Cruise.worldShips.push(ship);
+    /* 잔교 끝 보행 램프 */
+    var ramp=addBox(g,2.0,0.1,2.6,0x7a4e28,0,0.32,dir*7.4,{shadow:false}); ramp.material=wood2;
+  });
+}
+DF7Cruise.ensureWorld=function(){
+  if(DF7Cruise.worldBuilt) return;
+  if(typeof W3==='undefined'||!W3||!W3.built||!W3.scene) return;
+  if(typeof THREE==='undefined') return;
+  DF7Cruise.worldBuilt=true;
+  try{ buildWorldDocks(W3.scene); }catch(e){ DF7_err('docks',e); }
+};
+
+/* ---- 갑판 씬 빌더 ---- */
+function deckPlankTex(){
+  var c=document.createElement('canvas'); c.width=256; c.height=256;
+  var g=c.getContext('2d');
+  g.fillStyle='#8a5a30'; g.fillRect(0,0,256,256);
+  for(var r=0;r<8;r++){
+    var y=r*32;
+    var v=Math.floor(Math.random()*16-8);
+    g.fillStyle='rgb('+(138+v)+','+(90+v)+','+(48+v)+')';
+    g.fillRect(0,y+1,256,30);
+    g.fillStyle='rgba(40,22,10,.55)'; g.fillRect(0,y,256,2);
+    for(var k=0;k<18;k++){
+      var gx=Math.random()*256, gy=y+3+Math.random()*26, gl=10+Math.random()*44;
+      g.strokeStyle='rgba(60,34,14,'+(0.12+Math.random()*0.2)+')'; g.lineWidth=1;
+      g.beginPath(); g.moveTo(gx,gy); g.lineTo(gx+gl,gy+Math.random()*2-1); g.stroke();
+    }
+    g.fillStyle='rgba(30,16,8,.6)';
+    g.fillRect((r%2)*128, y, 2, 32);
+  }
+  var t=new THREE.CanvasTexture(c);
+  try{ t.encoding=THREE.sRGBEncoding; }catch(e){}
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2.4,5.4); t.anisotropy=4;
+  return t;
+}
+function deckWaterTex(){
+  var c=document.createElement('canvas'); c.width=256; c.height=256;
+  var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,0,0,256); gr.addColorStop(0,'#1d5682'); gr.addColorStop(1,'#0a2038');
+  g.fillStyle=gr; g.fillRect(0,0,256,256);
+  for(var i=0;i<90;i++){
+    var y=Math.random()*256, x=Math.random()*256, w=12+Math.random()*46;
+    g.strokeStyle='rgba(190,232,255,'+(0.05+Math.random()*0.16)+')'; g.lineWidth=1+Math.random()*1.8;
+    g.beginPath(); g.moveTo(x,y);
+    g.bezierCurveTo(x+w*.3,y-3,x+w*.7,y+3,x+w,y); g.stroke();
+  }
+  var t=new THREE.CanvasTexture(c);
+  t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(9,9);
+  return t;
+}
+function deckSkyTex(){
+  var c=document.createElement('canvas'); c.width=64; c.height=256;
+  var g=c.getContext('2d');
+  var gr=g.createLinearGradient(0,0,0,256);
+  gr.addColorStop(0,'#05101f'); gr.addColorStop(.45,'#0d2c52'); gr.addColorStop(.68,'#3a5f86'); gr.addColorStop(.78,'#e08a3c'); gr.addColorStop(.84,'#6a3a3a'); gr.addColorStop(1,'#071a2c');
+  g.fillStyle=gr; g.fillRect(0,0,64,256);
+  var t=new THREE.CanvasTexture(c); return t;
+}
+DF7Cruise.buildDeck=function(){
+  if(DF7Cruise.room) return;
+  var sc=new THREE.Scene();
+  sc.background=new THREE.Color(0x0a1e36);
+  sc.fog=new THREE.FogExp2(0x0a1e36,0.011);
+  var R=DF7Cruise;
+  R.lanterns=[]; R.skyStars=[]; R.waterMats=[]; R.nodes={};
+  /* 하늘 돔 */
+  var sky=new THREE.Mesh(new THREE.SphereGeometry(95,24,14),new THREE.MeshBasicMaterial({map:deckSkyTex(),side:THREE.BackSide,fog:false,depthWrite:false}));
+  sc.add(sky);
+  try{
+    var moon=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,240,200,.95)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.85,fog:false}));
+    moon.position.set(-22,30,-52); moon.scale.set(14,14,1); sc.add(moon);
+  }catch(e){}
+  for(var si=0;si<70;si++){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(220,238,255,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,opacity:.5+Math.random()*.5}));
+    var a=rnd(0,Math.PI*2), el=rnd(.18,1.25);
+    sp.position.set(Math.cos(a)*Math.cos(el)*80, Math.sin(el)*80+4, Math.sin(a)*Math.cos(el)*80);
+    var ss=.25+Math.random()*.5; sp.scale.set(ss,ss,1); sp.userData.ph=Math.random()*6.28; R.skyStars.push(sp); sc.add(sp);
+  }
+  /* 조명 */
+  var hemi=new THREE.HemisphereLight(0xa9ccff,0x0a1420,0.8); sc.add(hemi);
+  var moonL=new THREE.DirectionalLight(0xbfd8ff,0.85); moonL.position.set(-14,22,-10); sc.add(moonL);
+  var warmL1=new THREE.PointLight(0xffb060,1.0,20,2); warmL1.position.set(0,3.2,-3); sc.add(warmL1);
+  var warmL2=new THREE.PointLight(0xffb060,1.0,20,2); warmL2.position.set(0,3.2,5.5); sc.add(warmL2);
+  R._deckLights=[warmL1,warmL2];
+  /* 바다 (움직이는 배경) */
+  R.waterTex=deckWaterTex();
+  var water=new THREE.Mesh(new THREE.PlaneGeometry(320,320),new THREE.MeshStandardMaterial({map:R.waterTex,color:0x9fc8e8,roughness:.25,metalness:.35,transparent:true,opacity:.96}));
+  water.rotation.x=-Math.PI/2; water.position.y=-2.3; water.receiveShadow=true; sc.add(water);
+  R.waterMats.push(water);
+  /* 먼 섬 실루엣 */
+  [[-42,-70,14,10],[38,-78,18,12],[-58,-30,12,8],[52,-24,16,9]].forEach(function(isl){
+    var m=new THREE.Mesh(new THREE.ConeGeometry(isl[2],isl[3],7),new THREE.MeshBasicMaterial({color:0x0c2136,fog:true}));
+    m.position.set(isl[0],-2.0+isl[3]/2-1,isl[1]); sc.add(m);
+  });
+  /* 갑판 */
+  var deckMat=new THREE.MeshStandardMaterial({map:deckPlankTex(),roughness:.8,metalness:.05});
+  var deck=new THREE.Mesh(new THREE.PlaneGeometry(9.4,22),deckMat);
+  deck.rotation.x=-Math.PI/2; deck.position.set(0,0,0.4); deck.receiveShadow=true; sc.add(deck);
+  R._deck=deck;
+  /* 선체 옆벽 */
+  var white=matStd(0xf2f4f7,{rough:.62,metal:.05}), navy=matStd(0x16365e,{rough:.55,metal:.15});
+  [-1,1].forEach(function(sx){
+    var wall=new THREE.Mesh(new THREE.BoxGeometry(0.3,2.6,22),white); wall.position.set(sx*4.85,-1.2,0.4); wall.receiveShadow=true; sc.add(wall);
+    var lower=new THREE.Mesh(new THREE.BoxGeometry(0.32,1.2,22),navy); lower.position.set(sx*4.86,-2.9,0.4); sc.add(lower);
+  });
+  var sternWall=new THREE.Mesh(new THREE.BoxGeometry(9.4,2.6,0.3),white); sternWall.position.set(0,-1.2,11.4); sc.add(sternWall);
+  /* 난간 함수 */
+  function rail(z0,z1,x){
+    var len=Math.abs(z1-z0), zc=(z0+z1)/2;
+    var top=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.11,len),white); top.position.set(x,1.12,zc); sc.add(top);
+    var mid=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,len),white); mid.position.set(x,0.62,zc); sc.add(mid);
+    var n=Math.max(2,Math.round(len/1.55));
+    for(var i=0;i<=n;i++){
+      var z=z0+(z1-z0)*(i/n);
+      var post=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,1.1,7),white); post.position.set(x,0.55,z); sc.add(post);
+    }
+  }
+  rail(-8.2,11.2,-4.4); rail(-8.2,11.2,4.4);
+  /* 선미 난간 (하선 갭 제외) */
+  function sternRail(x0,x1){ var len=x1-x0; var top=new THREE.Mesh(new THREE.BoxGeometry(len,0.11,0.11),white); top.position.set((x0+x1)/2,1.12,11.2); sc.add(top); var mid=new THREE.Mesh(new THREE.BoxGeometry(len,0.06,0.06),white); mid.position.set((x0+x1)/2,0.62,11.2); sc.add(mid); var n=Math.max(1,Math.round(len/1.2)); for(var i=0;i<=n;i++){ var px=x0+len*(i/n); var post=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.06,1.1,7),white); post.position.set(px,0.55,11.2); sc.add(post);} }
+  sternRail(-4.4,-1.25); sternRail(1.25,4.4);
+  /* 하선 잔교 */
+  var gw=matStd(0x7a4e28,{rough:.88});
+  var gwPlank=new THREE.Mesh(new THREE.BoxGeometry(2.1,0.14,2.8),gw); gwPlank.position.set(0,0.02,12.35); sc.add(gwPlank);
+  [-1.05,1.05].forEach(function(x){ var r=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.06,2.8),white); r.position.set(x,0.95,12.35); sc.add(r); });
+  try{ var gt=makeTextSprite('⚓ 하선 · 부두',{scale:.5,color:'#e2f6ff',font:'900 30px "Apple SD Gothic Neo",system-ui'}); gt.position.set(0,2.15,12.0); sc.add(gt); }catch(e){}
+
+  /* 브리지(갑판 앞쪽 상부구조) */
+  var bridge=new THREE.Group(); bridge.position.set(0,0,-9.95); sc.add(bridge);
+  var bBody=new THREE.Mesh(new THREE.BoxGeometry(8.6,3.7,3.3),white); bBody.position.y=1.85; bridge.add(bBody);
+  var bRoof=new THREE.Mesh(new THREE.BoxGeometry(9.1,0.3,3.8),matStd(0xdfe6ee,{rough:.65})); bRoof.position.y=3.85; bridge.add(bRoof);
+  var winMat=new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffa63c,emissiveIntensity:1.15,roughness:.4});
+  for(var wi=-3;wi<=3;wi++){
+    if(wi===0) continue;
+    var wp=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.64),winMat); wp.position.set(wi*1.02,2.55,1.67); bridge.add(wp);
+  }
+  var doorM=new THREE.MeshStandardMaterial({color:0x3a2620,roughness:.6,emissive:0x1a0c06,emissiveIntensity:.4});
+  var doorP=new THREE.Mesh(new THREE.PlaneGeometry(1.1,2.0),doorM); doorP.position.set(0,1.0,1.66); bridge.add(doorP);
+  var doorGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,120,.85)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.4}));
+  doorGlow.position.set(0,2.2,1.9); doorGlow.scale.set(3.2,3.2,1); bridge.add(doorGlow); R.doorGlow=doorGlow;
+  var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.12,4.2,8),matStd(0xcfd6df,{rough:.5})); mast.position.set(0,8.0,0); bridge.add(mast);
+  var mastLight=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,110,90,.95)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+  mastLight.position.set(0,10.2,0); mastLight.scale.set(1.6,1.6,1); bridge.add(mastLight);
+  var funnel=new THREE.Mesh(new THREE.CylinderGeometry(0.98,1.14,3.4,18),matStd(0xd8451c,{rough:.55,emissive:0x5a1604,emissiveIntensity:.35}));
+  funnel.position.set(0,5.8,-0.3); bridge.add(funnel);
+  var fTop=new THREE.Mesh(new THREE.CylinderGeometry(1.0,1.0,0.6,18),matStd(0x1c1c22,{rough:.7})); fTop.position.set(0,7.75,-0.3); bridge.add(fTop);
+  var fBand=new THREE.Mesh(new THREE.CylinderGeometry(1.03,1.06,0.42,18),matStd(0xf2f4f7,{rough:.6})); fBand.position.set(0,6.6,-0.3); bridge.add(fBand);
+  try{ var bt=makeTextSprite('디지파이어 호',{scale:.72,color:'#fff3d6',font:'900 34px "Apple SD Gothic Neo",system-ui'}); bt.position.set(0,4.7,1.8); bridge.add(bt); }catch(e){}
+  R.bridge=bridge;
+
+  /* 등불 (난간 위) */
+  var lanternZ=[-6.1,-2.2,1.8,5.8,9.6];
+  lanternZ.forEach(function(z){
+    [-4.15,4.15].forEach(function(x){
+      var pole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,0.45,7),matStd(0x2a2a30)); pole.position.set(x,1.36,z); sc.add(pole);
+      var ls=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,200,110,.92)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+      ls.position.set(x,1.78,z); var s=1.35; ls.scale.set(s,s,1); ls.userData.ph=z*0.7+x; ls.userData.s=s;
+      sc.add(ls); R.lanterns.push(ls);
+    });
+  });
+
+  /* 조타실 상호작용 — 조타륜 */
+  var helm=new THREE.Group(); helm.position.set(0,0,-7.9); sc.add(helm);
+  var ped=new THREE.Mesh(new THREE.CylinderGeometry(0.24,0.34,0.95,12),matStd(0x6b4028,{rough:.85})); ped.position.y=0.48; helm.add(ped);
+  var wheelMat=matStd(0xc8923c,{rough:.45,metal:.5,emissive:0x5a3208,emissiveIntensity:.35});
+  var wheel=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.055,8,26),wheelMat); wheel.position.set(0,1.42,0.05); helm.add(wheel);
+  for(var spk=0;spk<4;spk++){
+    var spoke=new THREE.Mesh(new THREE.BoxGeometry(0.07,1.0,0.07),wheelMat); spoke.position.set(0,1.42,0.05); spoke.rotation.z=spk*Math.PI/4; helm.add(spoke);
+  }
+  R.helmWheel=wheel;
+  try{ var ht=makeTextSprite('🧭 조타실 · 항해',{scale:.52,color:'#bfe8ff',font:'900 30px "Apple SD Gothic Neo",system-ui'}); ht.position.set(0,2.55,-7.9); sc.add(ht); }catch(e){}
+
+  /* 선장 */
+  var cap=new THREE.Group(); cap.position.set(-2.6,0,-7.15); cap.rotation.y=0.25; sc.add(cap); R.nodes.captain=cap;
+  var capM=makeHuman3({jacket:0x1c3a66,accent:0xffd24a,pants:0x142238,hair:0xcfd4dc,hat:true},{scale:1.14}); cap.add(capM);
+  try{ var ct=makeTextSprite('선장 넵튠',{scale:.5,color:'#ffe9c0',font:'900 30px "Apple SD Gothic Neo",system-ui'}); ct.position.set(0,2.45,0); cap.add(ct); }catch(e){}
+
+  /* 비밀 연구원 */
+  var res=new THREE.Group(); res.position.set(3.0,0,-4.95); res.rotation.y=-0.35; sc.add(res); R.nodes.researcher=res;
+  var resM=makeHuman3({jacket:0xeceef6,accent:0x7a4aff,pants:0x2a2a3a,hair:0x6a3a8a,hat:false},{scale:1.04}); res.add(resM);
+  try{ var rt=makeTextSprite('비밀 연구원 리라',{scale:.5,color:'#e2d2ff',font:'900 30px "Apple SD Gothic Neo",system-ui'}); rt.position.set(0,2.35,0); res.add(rt); }catch(e){}
+  /* 연구원 책상 */
+  addBox(sc,1.2,0.75,0.7,0x2a2a3a,3.9,0.38,-4.2,{shadow:true});
+  var rG=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(150,110,255,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.65}));
+  rG.position.set(3.9,1.05,-4.2); rG.scale.set(1.3,1.3,1); sc.add(rG); R.resGlow=rG;
+
+  /* 수상한 승객 / 밀항단 두목 */
+  var riv=new THREE.Group(); riv.position.set(0,0,0.2); riv.rotation.y=0; sc.add(riv); R.nodes.rival=riv;
+  var rivM=makeHuman3({jacket:0x2a2438,accent:0xb06bff,pants:0x181420,hair:0xcfd6e6,hat:true},{scale:1.1}); riv.add(rivM);
+  try{ var vtg=makeTextSprite('수상한 승객',{scale:.5,color:'#d8c4ff',font:'900 30px "Apple SD Gothic Neo",system-ui'}); vtg.position.set(0,2.42,0); riv.add(vtg); R.rivalTag=vtg; }catch(e){}
+
+  /* 선상 회복소 */
+  var heal=new THREE.Group(); heal.position.set(-3.2,0,3.6); sc.add(heal); R.nodes.heal=heal;
+  addBox(heal,1.5,0.85,0.8,0xf4f7fa,0,0.43,0,{shadow:true});
+  addBox(heal,1.6,0.14,0.9,0xbfeaff,0,0.92,0,{shadow:false,emissive:0x3fa8d0,emissiveIntensity:.8});
+  var orb=new THREE.Mesh(new THREE.SphereGeometry(0.28,18,14),new THREE.MeshBasicMaterial({color:0xc8f4ff})); orb.position.set(0,1.55,0); heal.add(orb); R.healOrb=orb;
+  var hg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(140,235,255,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.8}));
+  hg.position.set(0,1.55,0); hg.scale.set(2.2,2.2,1); heal.add(hg); R.healGlow=hg;
+  var hl=new THREE.PointLight(0x8fe0ff,1.2,12,2); hl.position.set(0,1.8,0.6); heal.add(hl); R.healLight=hl;
+  var crossM=new THREE.MeshStandardMaterial({color:0xff5a6a,emissive:0xff2a4a,emissiveIntensity:1.0,roughness:.4});
+  var c1=addBox(heal,0.4,0.13,0.06,0xff5a6a,0,1.12,0.46,{shadow:false}); c1.material=crossM;
+  var c2=addBox(heal,0.13,0.4,0.06,0xff5a6a,0,1.12,0.46,{shadow:false}); c2.material=crossM;
+  try{ var htl=makeTextSprite('선상 회복소',{scale:.48,color:'#c8f4ff',font:'900 30px "Apple SD Gothic Neo",system-ui'}); htl.position.set(0,2.35,0); heal.add(htl); }catch(e){}
+
+  /* 간이 매점 */
+  var store=new THREE.Group(); store.position.set(3.2,0,4.0); sc.add(store); R.nodes.store=store;
+  addBox(store,1.7,0.86,0.8,0x8a5a30,0,0.43,0,{shadow:true});
+  addBox(store,1.9,0.12,1.0,0x6e4524,0,0.92,0,{shadow:false});
+  [-0.8,0.8].forEach(function(x){ var p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.07,2.0,7),matStd(0x3a2a20)); p.position.set(x,1.0,-0.35); store.add(p); });
+  for(var aw=0;aw<5;aw++){
+    var seg=addBox(store,0.38,0.1,1.3,aw%2?0xf4f0e6:0xe0483c,-0.76+aw*0.38,2.1,0,{shadow:false});
+  }
+  var sg=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex('rgba(255,190,100,.9)'),transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.75}));
+  sg.position.set(0,1.6,0.2); sg.scale.set(1.8,1.8,1); store.add(sg);
+  var sl=new THREE.PointLight(0xffb060,1.0,12,2); sl.position.set(0,1.9,0.8); store.add(sl);
+  try{ var stl=makeTextSprite('간이 매점',{scale:.48,color:'#ffe9c0',font:'900 30px "Apple SD Gothic Neo",system-ui'}); stl.position.set(0,2.7,0); store.add(stl); }catch(e){}
+
+  /* 화물 상자 (장식) */
+  [[-3.9,-1.4],[3.9,-1.6],[-3.8,8.3],[3.8,8.5]].forEach(function(c,i){
+    var b=addBox(sc,0.9,0.8,0.9,i%2?0x6e4524:0x7a4e28,c[0],0.4,c[1],{shadow:true}); b.rotation.y=i*0.4;
+  });
+
+  DF7Cruise.scene=sc;
+  DF7Cruise.room={scene:sc};
+};
+
+/* ---- 갑판 카메라 ---- */
+DF7Cruise.cam=function(dt,instant){
+  var cam=(typeof W3!=='undefined'&&W3&&W3.camera)||GLR.camera; if(!cam) return;
+  var tx=DF7Cruise.px, ty=1.35, tz=DF7Cruise.pz;
+  var yaw=(typeof W3!=='undefined'&&W3&&W3.yaw)||0;
+  var dist=6.4, pitch=0.36;
+  var D=dist*Math.cos(pitch), H=dist*Math.sin(pitch)+1.05;
+  var cx=tx+Math.sin(yaw)*D, cz=tz+Math.cos(yaw)*D, cy=ty+H;
+  cx=DF7_clamp(cx,-6.0,6.0); cz=DF7_clamp(cz,-9.4,14.0); if(cy<1.7) cy=1.7;
+  if(instant){ cam.position.set(cx,cy,cz); }
+  else{
+    cam.position.x=lerp(cam.position.x,cx,Math.min(1,dt*8));
+    cam.position.y=lerp(cam.position.y,cy,Math.min(1,dt*8));
+    cam.position.z=lerp(cam.position.z,cz,Math.min(1,dt*8));
+  }
+  cam.lookAt(tx,ty,tz);
+};
+
+/* ---- 갑판 스텝 ---- */
+DF7Cruise.step=function(dt){
+  var R=DF7Cruise; R.t+=dt; var t=R.t;
+  var ix=W3.stick.x, iy=W3.stick.y, kx=0, ky=0;
+  if(W3.keys){ if(W3.keys.left) kx-=1; if(W3.keys.right) kx+=1; if(W3.keys.up) ky+=1; if(W3.keys.down) ky-=1; }
+  if(kx||ky){ ix=kx; iy=ky; }
+  var sl=Math.hypot(ix,iy);
+  var moving=false;
+  var spd=4.4*((W3.stick.dash||(W3.keys&&W3.keys.shift))?1.45:1);
+  if(sl>0.12&&!W3.locked){
+    var nx=ix/sl, ny=iy/sl;
+    var fwdX=-Math.sin(W3.yaw), fwdZ=-Math.cos(W3.yaw);
+    var rgtX=Math.cos(W3.yaw), rgtZ=-Math.sin(W3.yaw);
+    var wx=fwdX*ny+rgtX*nx, wz=fwdZ*ny+rgtZ*nx;
+    var wl=Math.hypot(wx,wz)||1; wx/=wl; wz/=wl;
+    var mag=Math.min(1,sl);
+    R.vx=wx*spd*mag; R.vz=wz*spd*mag;
+    R.facing=Math.atan2(wx,wz); moving=true;
+    var now=performance.now();
+    if(!W3.drag&&(!W3.dragPauseUntil||now>W3.dragPauseUntil)){
+      var wantYaw=R.facing-Math.PI;
+      var dy=((wantYaw-W3.yaw+Math.PI*3)%(Math.PI*2))-Math.PI;
+      if(Math.abs(dy)>0.002) W3.yaw+=dy*Math.min(1,dt*2.2);
+    }
+  } else { R.vx=0; R.vz=0; }
+  var nx2=R.px+R.vx*dt, nz2=R.pz+R.vz*dt;
+  nx2=DF7_clamp(nx2,-4.05,4.05); nz2=DF7_clamp(nz2,-8.35,10.75);
+  if(!W3.locked){
+    for(var i=0;i<DECK_OBST.length;i++){
+      var o=DECK_OBST[i], dx=nx2-o.x, dz=nz2-o.z, d=Math.hypot(dx,dz);
+      if(d<o.r&&d>0.0001){ nx2=o.x+dx/d*o.r; nz2=o.z+dz/d*o.r; }
+    }
+    /* 조타륜 기둥 */
+    var hd=Math.hypot(nx2,nz2+7.9); if(hd<0.6&&hd>0.0001){ nx2=nx2/hd*0.6; nz2=-7.9+(nz2+7.9)/hd*0.6; }
+  }
+  R.px=nx2; R.pz=nz2; R.py=0;
+  var pl=R.player;
+  if(pl){
+    pl.position.set(nx2,0,nz2);
+    if(moving) pl.rotation.y=R.facing;
+    if(moving) R.walkPhase+=dt*spd*0.95;
+    if(pl.userData&&pl.userData.bill) animBill3D(pl.userData,pl,t,{moving:moving,speed:spd,dt:dt});
+  }
+  R.moving=moving;
+  var pn=R.partner;
+  if(pn){
+    var ptx=nx2-Math.sin(R.facing)*0.95+Math.cos(R.facing)*1.05;
+    var ptz=nz2-Math.cos(R.facing)*0.95-Math.sin(R.facing)*1.05;
+    ptx=DF7_clamp(ptx,-4.0,4.0); ptz=DF7_clamp(ptz,-8.2,10.6);
+    var pdx=ptx-pn.position.x, pdz=ptz-pn.position.z, pm=Math.hypot(pdx,pdz)>0.14;
+    pn.position.x=lerp(pn.position.x,ptx,Math.min(1,dt*4.6));
+    pn.position.z=lerp(pn.position.z,ptz,Math.min(1,dt*4.6));
+    pn.position.y=0;
+    if(pm) pn.rotation.y=lerp(pn.rotation.y,Math.atan2(pdx,pdz),Math.min(1,dt*8));
+    if(pn.userData&&pn.userData.model) animMon3D(pn.userData.model,t,{moving:pm,speed:spd,dt:dt});
+  }
+  /* 모델 idle */
+  try{
+    if(R.nodes.captain) R.nodes.captain.position.y=Math.sin(t*1.6)*0.02;
+    if(R.nodes.researcher) R.nodes.researcher.position.y=Math.sin(t*1.9+1)*0.02;
+    if(R.nodes.rival) R.nodes.rival.position.y=Math.sin(t*1.7+2)*0.02;
+  }catch(e){}
+  /* 물결 · 등불 · 오브 */
+  if(R.waterTex){ R.waterTex.offset.x=(t*0.014)%1; R.waterTex.offset.y=(t*0.024)%1; }
+  for(var k=0;k<R.lanterns.length;k++){
+    var lf=R.lanterns[k], ph=lf.userData.ph||0;
+    var kk=1+Math.sin(t*6.4+ph)*0.09;
+    lf.scale.set(lf.userData.s*kk,lf.userData.s*(0.95+Math.sin(t*8.2+ph)*0.07),1);
+    lf.material.opacity=0.62+Math.sin(t*5.1+ph)*0.2;
+  }
+  for(var s2=0;s2<R.skyStars.length;s2++){
+    var st=R.skyStars[s2]; st.material.opacity=0.4+Math.abs(Math.sin(t*1.6+st.userData.ph))*0.55;
+  }
+  if(R.healOrb){ R.healOrb.position.y=1.55+Math.sin(t*2.2)*0.12; R.healOrb.rotation.y+=dt*1.4; }
+  if(R.healGlow){ R.healGlow.material.opacity=0.62+Math.sin(t*3.2)*0.2; }
+  if(R.healLight){ R.healLight.intensity=1.1+Math.sin(t*3)*0.25; }
+  if(R.helmWheel){ R.helmWheel.rotation.z=Math.sin(t*0.8)*0.35; }
+  if(R.doorGlow){ R.doorGlow.material.opacity=0.32+Math.sin(t*1.9)*0.12; }
+  if(R.resGlow){ R.resGlow.material.opacity=0.5+Math.sin(t*2.6)*0.18; }
+  if(R.rivalTag){ R.rivalTag.position.y=2.42+Math.sin(t*2)*0.05; }
+  if(R._deckLights){ R._deckLights[0].intensity=0.95+Math.sin(t*3.1)*0.12; R._deckLights[1].intensity=0.95+Math.sin(t*2.7+1)*0.12; }
+
+  /* 상호작용 대상 */
+  var flags=(S&&S.flags)||{};
+  var near=null, nd=1e9;
+  function consider(type,N){ var d=Math.hypot(nx2-N.x,nz2-N.z); if(d<N.r&&d<nd){ nd=d; near={type:type}; } }
+  consider('exit',DECK.exit); consider('sail',DECK.sail); consider('captain',DECK.captain);
+  consider('researcher',DECK.researcher); consider('heal',DECK.heal); consider('store',DECK.store);
+  if(!flags.cruiseCleared) consider('rival',DECK.rival);
+  R.near=near;
+  var pr=document.getElementById('wprompt');
+  if(pr){
+    if(near&&!W3.locked){
+      var txt='';
+      if(near.type==='exit') txt='⚓ A · 부두로 하선';
+      else if(near.type==='sail') txt=flags.cruiseCleared?'🧭 A · 조타실 — 항해지 선택':'🧭 A · 조타실 (선장의 허가 필요)';
+      else if(near.type==='captain') txt=flags.cruiseCapTalk?'💬 A · 선장 넵튠과 대화':'💬 A · 선장 넵튠에게 이야기';
+      else if(near.type==='researcher') txt='💬 A · 비밀 연구원 리라와 대화';
+      else if(near.type==='rival') txt=!flags.cruiseCapTalk?'💬 A · 수상한 승객에게 말 걸기':(flags.cruiseWave1?'⚔ A · 밀항단 두목과 결전':'⚔ A · 수상한 승객과 대결');
+      else if(near.type==='heal') txt='💧 A · 선상 회복소에서 회복';
+      else if(near.type==='store') txt='🛒 A · 간이 매점';
+      if(txt!==R.promptT){ pr.innerHTML=txt; R.promptT=txt; }
+      pr.classList.add('on'); pr.dataset.df7='1';
+    } else {
+      if(pr.classList.contains('on')||pr.dataset.df7==='1') pr.classList.remove('on');
+      if(pr.dataset.df7==='1') delete pr.dataset.df7;
+      if(R.promptT){ pr.textContent=''; R.promptT=''; }
+    }
+  }
+};
+
+/* ---- 갑판 상호작용 ---- */
+DF7Cruise.interact=function(){
+  var near=DF7Cruise.near; if(!near) return;
+  var flags=(S&&S.flags)||{};
+  if(near.type==='exit'){ try{ SFX&&SFX.select&&SFX.select(); }catch(e){} DF7Cruise.leave(false,DF7Cruise.dock); return; }
+  if(near.type==='sail'){ DF7Cruise.openSailMenu(); return; }
+  if(near.type==='captain'){ DF7Cruise.talkCaptain(); return; }
+  if(near.type==='researcher'){ DF7Cruise.talkResearcher(); return; }
+  if(near.type==='rival'){ DF7Cruise.talkRival(); return; }
+  if(near.type==='heal'){ try{ SFX&&SFX.heal&&SFX.heal(); }catch(e){} try{ healParty3(); }catch(e){} return; }
+  if(near.type==='store'){ DF7Cruise.openStore(); return; }
+};
+DF7Cruise.talkCaptain=function(){
+  if(!S||W3.locked||(typeof B!=='undefined'&&B.active)||DF2.cine) return;
+  var f=S.flags;
+  try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+  if(!f.cruiseCapTalk){
+    W3.locked=true;
+    DF2_cinemaSeq([
+      {tag:'DIGIFIRE HO · 선장실', name:'선장 넵튠', line:'어서 오게! 이 배는 <b>디지파이어 호</b>. 고대 수로를 지나 푸른 호수와 바다를 오가지.', chars:['p131'], dur:4200},
+      {tag:'차원의 균열', name:'수면 아래의 불꽃', line:'요즘 호수 밑에서 <b>불꽃 균열</b>이 번쩍인다… 수상한 승객들이 화물칸을 뒤지고 있지. 갑판의 <b>수상한 승객</b>을 살펴봐 주게.', chars:['p131'], dur:4400},
+      {tag:'전설', name:'마스터볼의 전해지는 이야기', line:'세계가 갈라질 때 바다가 건네는 열쇠 — <b>마스터볼</b>. 어떤 몬스터도 거절할 수 없는 단 한 번의 찬스라네.', chars:['p131','p9'], dur:4200}
+    ]).then(function(){
+      S.flags.cruiseCapTalk=true; try{ writeSave(); }catch(e){}
+      W3.locked=false; try{ wtoast('갑판 중앙의 수상한 승객에게 말을 걸어보자',2400); }catch(e){}
+    }).catch(function(e){ W3.locked=false; DF7_err('cap',e); });
+    return;
+  }
+  if(!f.cruiseCleared){
+    wtoast('선장: 수상한 승객을 먼저 설득해 주게. 수면이 계속 심상치 않아.',2600);
+    return;
+  }
+  DF7Cruise.openSailMenu();
+};
+DF7Cruise.talkResearcher=function(){
+  if(!S||W3.locked||(typeof B!=='undefined'&&B.active)||DF2.cine) return;
+  try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+  var f=S.flags;
+  if(!f.cruiseResearcher){
+    W3.locked=true;
+    DF2_cinemaSeq([
+      {tag:'연구 노트 · 불꽃 균열', name:'비밀 연구원 리라', line:'불꽃 균열은 두 세계가 서로를 부르며 생긴 상처야. 그 상처가 이 바다 밑에 가장 크게 열려 있어.', chars:['d3'], dur:4200},
+      {tag:'전설의 각성', name:'파이어 · 주작몬', line:'균열이 봉인되면 <b>파이어</b>와 <b>주작몬</b>이 각성한다고 전해져. 시련의 정상 너머에서 그 징조를 볼 수 있을 거야.', chars:['d3','d12'], dur:4400}
+    ]).then(function(){
+      S.flags.cruiseResearcher=true; try{ writeSave(); }catch(e){}
+      W3.locked=false; try{ wtoast('연구 노트가 스토리 일지에 기록되었다',2200); }catch(e){}
+    }).catch(function(e){ W3.locked=false; DF7_err('res',e); });
+    return;
+  }
+  if(!f.cruiseCleared) wtoast('연구원: 선장과 수상한 승객부터 확인해 봐. 수면이 흔들리고 있어.',2400);
+  else wtoast('연구원: 마스터볼은 단 한 번의 찬스야. 전설을 만날 때까지 아껴 두는 것도 방법이지.',2600);
+};
+DF7Cruise.talkRival=function(){
+  if(!S||W3.locked||(typeof B!=='undefined'&&B.active)||DF2.cine) return;
+  try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+  var f=S.flags;
+  if(f.cruiseCleared){ wtoast('수상한 승객: …이 바다는 이제 잠잠하다. 항해나 즐기지.',2200); return; }
+  if(!f.cruiseCapTalk){
+    W3.locked=true;
+    DF2_cinema({tag:'절벽 위의 승객', name:'수상한 승객', line:'…별일 아니다. 지나가게.', chars:['d22'], dur:2600})
+      .then(function(){ W3.locked=false; try{ wtoast('선장에게 먼저 이야기를 들어보자',2000); }catch(e){} })
+      .catch(function(e){ W3.locked=false; });
+    return;
+  }
+  if(!f.cruiseWave1){
+    W3.locked=true;
+    DF2_cinemaSeq([
+      {tag:'갑판 위의 수상한 그림자', name:'수상한 승객 · 베일', line:'…결국 들켰군. 이 배의 균열을 봉인하려면 <b>강함</b>이 필요하다. 증명해 봐라!', chars:['d22'], dur:3200, heavy:true}
+    ]).then(function(){ DF7Cruise.startBattle(1); }).catch(function(e){ W3.locked=false; DF7_err('riv1',e); });
+    return;
+  }
+  if(!f.cruiseCleared){
+    W3.locked=true;
+    DF2_cinemaSeq([
+      {tag:'갑판 위의 결전', name:'밀항단 두목 · 녹스', line:'이 바다의 균열을 봉인하지 못하면 모두 삼켜진다. <b>마스터볼</b>을 건지려면 나를 넘어라!', chars:['d13','d22'], dur:3600, heavy:true}
+    ]).then(function(){ DF7Cruise.startBattle(2); }).catch(function(e){ W3.locked=false; DF7_err('riv2',e); });
+  }
+};
+DF7Cruise.startBattle=function(wave){
+  if(typeof B!=='undefined'&&B.active) return;
+  var tr = wave===1
+    ? {id:'cruise1', name:'수상한 승객 베일', party:[['p59',33],['p77',34],['d22',35]], reward:1500, win:'…제법이군. 하지만 진짜 밀항단 두목은 따로 있다!'}
+    : {id:'cruise2', name:'밀항단 두목 녹스', party:[['p38',36],['d13',37],['p126',38],['d2',39]], reward:2600, win:'…이 배의 균열을 멈출 수는 없어. 마스터볼로 봉인하지 못하면 이 바다가 삼켜진다!'};
+  W3.locked=true;
+  startBattle3({kind:'trainer', enemy:makeMon(tr.party[0][0],tr.party[0][1]), trainer:tr, theme:'sea'});
+  setTimeout(function(){
+    try{ setLog3('<b>'+tr.name+'</b>: '+(wave===1?'이 배의 균열을 봉인하려면 강함을 증명해 봐라!':'이 바다의 균열을 봉인하지 못하면 모두 삼켜진다!')); }catch(e){}
+  },700);
+};
+DF7Cruise.showMasterBallModal=function(){
+  try{ SFX&&SFX.success&&SFX.success(); }catch(e){}
+  openSheet('🟣 마스터볼 획득!', '<div class="bossgift df7j-mb">'+
+    '<div class="bg-title">DIGIFIRE HO · SHIP CRISIS CLEARED</div>'+
+    '<div class="bg-name">마스터볼</div>'+
+    '<div class="bg-desc">선상 습격 사건을 해결하고 <b>전설의 열쇠</b>를 받았다!<br><br>'+
+      '🟣 <b>마스터볼 ×1</b> — 어떤 몬스터든 반드시 잡는다.<br>'+
+      '🪙 2,500 코인 · 🔵 수퍼볼 ×3 · 🟡 하이퍼볼 ×2<br><br>'+
+      '<span style="font-size:10px;color:#c9a190">"세계가 갈라질 때 바다가 건네는 열쇠 — 단 한 번의 찬스."</span></div>'+
+    '<div class="bg-foot">디지파이어 호는 성역 부두에 정박했다</div></div>'+
+    '<button class="df7j-btn" id="df7LandBtn" style="margin-top:9px;background:linear-gradient(160deg,#9fe8ff,#3f9ae0);color:#04202c;border-color:#e2f6ff">⚓ 성역 부두에 상륙하기</button>'+
+    '<div style="margin-top:7px;font-size:10px;color:#a8897c;text-align:center">잠시 갑판을 둘러보려면 닫고 — 조타실에서 언제든 상륙할 수 있습니다</div>');
+  setTimeout(function(){
+    try{
+      var b=document.getElementById('df7LandBtn');
+      if(b) b.onclick=function(){ try{ SFX&&SFX.select&&SFX.select(); }catch(e){} DF7Cruise.arriveNorth(); };
+    }catch(e){}
+  },60);
+};
+DF7Cruise.arriveNorth=function(){
+  if(!DF7Cruise.active||DF7Cruise.leaving) return;
+  try{ closeSheet(); }catch(e){}
+  DF7Cruise.busy=true;
+  SailCinematic('north').then(function(){
+    DF7Cruise.busy=false;
+    DF7Cruise.leave(true,'n');
+  });
+};
+DF7Cruise.sailTo=function(dest){
+  if(!DF7Cruise.active||DF7Cruise.leaving) return;
+  if(!S||!S.flags.cruiseCleared) return;
+  if(dest===DF7Cruise.dock){ try{ wtoast('이미 이 부두에 정박 중이다',1800); }catch(e){} return; }
+  try{ closeSheet(); }catch(e){}
+  DF7Cruise.busy=true;
+  SailCinematic(dest==='n'?'north':'south').then(function(){
+    DF7Cruise.busy=false;
+    DF7Cruise.leave(true,dest);
+  });
+};
+DF7Cruise.openSailMenu=function(){
+  if(!S) return;
+  if(!S.flags.cruiseCleared){ wtoast('🧭 조타실 — 선장의 허가가 필요하다',2200); return; }
+  var cur=DF7Cruise.dock;
+  var html='<div class="hintbox" style="margin-bottom:9px"><b>🧭 조타실 · 항해지 선택</b><br><span class="dim">디지파이어 호는 어느 부두에든 다시 탑승할 수 있습니다.</span></div>'+
+    '<div class="list">'+
+    '<div class="li"><div style="font-size:20px;width:30px;text-align:center">⚓</div><div class="info"><div class="t">성역 부두</div><div class="s">고대 신전 · 챔피언 · 시련의 정상 방향</div></div>'+
+      '<button class="buy" data-sail="n" '+(cur==='n'?'disabled':'')+'>'+(cur==='n'?'현재 위치':'항해')+'</button></div>'+
+    '<div class="li"><div style="font-size:20px;width:30px;text-align:center">🚢</div><div class="info"><div class="t">남쪽 부두</div><div class="s">푸른 호수 입구 · 고대 수로 방향</div></div>'+
+      '<button class="buy" data-sail="s" '+(cur==='s'?'disabled':'')+'>'+(cur==='s'?'현재 위치':'항해')+'</button></div>'+
+    '</div>';
+  openSheet('🧭 조타실 · 항해', html);
+  try{
+    var bs=document.querySelectorAll('#sheetBody [data-sail]');
+    for(var i=0;i<bs.length;i++){ (function(btn){ btn.onclick=function(){ try{ SFX&&SFX.select&&SFX.select(); }catch(e){} DF7Cruise.sailTo(btn.getAttribute('data-sail')); }; })(bs[i]); }
+  }catch(e){}
+};
+DF7Cruise.openStore=function(){
+  if(!S) return;
+  try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+  var order=['ball','superball','hyperball','potion','superpotion','candy','berry'];
+  var html='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">'+
+      '<div style="font-size:12px;color:#ffd0a8">🪙 <b>'+S.coins+'</b> 코인</div>'+
+      '<div style="font-size:10px;color:#a8897c">선상 간이 매점 · 마스터볼은 취급하지 않는다</div></div>'+
+    '<div class="list">'+order.filter(function(k){ return !!ITEMS[k]; }).map(function(k){
+      var it=ITEMS[k];
+      return '<div class="li"><div style="font-size:22px;width:34px;text-align:center">'+it.icon+'</div>'+
+        '<div class="info"><div class="t">'+it.name+' <span style="font-size:10px;color:#c9a190">보유 '+bagCount(k)+'</span></div>'+
+        '<div class="s">'+it.desc+'</div></div>'+
+        '<button class="buy" data-buy="'+k+'" '+(S.coins<it.price?'disabled':'')+'>🪙 '+it.price+'</button></div>';
+    }).join('')+'</div>';
+  openSheet('🛒 선상 간이 매점', html);
+  try{
+    var bs=document.querySelectorAll('#sheetBody [data-buy]');
+    for(var i=0;i<bs.length;i++){
+      (function(btn){ btn.onclick=function(){
+        var k=btn.getAttribute('data-buy'), it=ITEMS[k];
+        if(!it) return;
+        if(S.coins<it.price){ toast('코인이 부족하다'); return; }
+        S.coins-=it.price; addItem(k,1); try{ SFX&&SFX.coin&&SFX.coin(); }catch(e){} writeSave(); updateHud3();
+        DF7Cruise.openStore(); toast(it.name+' 구입!');
+      }; })(bs[i]);
+    }
+  }catch(e){}
+};
+DF7Cruise.leave=function(auto,destDock){
+  var R=DF7Cruise;
+  if(!R.active||R.leaving) return;
+  if(typeof B!=='undefined'&&B.active) return;
+  R.leaving=true;
+  var dd=destDock||R.dock||'s';
+  R.dock=dd;
+  var p=PLACES.find(function(q){ return q.id===(dd==='n'?'cruise_n':'cruise_s'); });
+  var fb=document.getElementById('fadeblack'); if(fb){ fb.style.background=''; fb.classList.add('on'); }
+  setTimeout(function(){
+    try{
+      W3.scene=R.outdoor||W3.scene;
+      R.active=false;
+      var scr=document.getElementById('scrWorld'); if(scr) scr.classList.remove('df7-deck');
+      var pr=document.getElementById('wprompt'); if(pr){ pr.classList.remove('on'); delete pr.dataset.df7; }
+      R.promptT=''; R.near=null;
+      if(p&&W3){
+        var gx=p.x, gz=p.z+(dd==='n'?-1.4:1.4);
+        var gy=groundY3(gx,gz);
+        W3.px=DF7_clamp(gx,-68,68); W3.pz=DF7_clamp(gz,(typeof DF2!=='undefined'&&DF2.zin!=null?DF2.zin:-152),76);
+        W3.py=gy; W3.vx=0; W3.vz=0; W3.airY=0; W3.jumpV=0;
+        if(dd==='n'){ W3.facing=Math.PI; W3.yaw=0; } else { W3.facing=0; W3.yaw=Math.PI; }
+        W3.cool=2.0; W3._ci=null;
+        if(W3.player){ W3.player.visible=true; W3.player.position.set(W3.px,W3.py,W3.pz); W3.player.rotation.y=W3.facing; }
+        if(W3.partner){ W3.partner.visible=true; try{ W3.partner.position.set(W3.px+0.9,W3.py,W3.pz+0.9); }catch(e){} }
+        if(S){ S.px=W3.px; S.pz=W3.pz; S.yaw=W3.yaw; S.visited=S.visited||{}; S.visited[p.id]=1;
+          if(dd==='n') S.flags.cruiseArrived=true;
+          try{ writeSave(); }catch(e){} }
+        try{ DF5.curCh=null; DF5._ch=null; }catch(e){}
+        try{ updateCamera3(1,true); }catch(e){}
+      }
+      if(fb) setTimeout(function(){ try{ fb.classList.remove('on'); }catch(e){} },60);
+      try{ wtoast(auto?(dd==='n'?'⚓ 성역 부두에 상륙했다':'🚢 남쪽 부두로 돌아왔다'):'🚢 부두로 내렸다',2000); }catch(e){}
+    }catch(e){ DF7_err('leave',e); }
+    R.leaving=false; R.busy=false;
+  },460);
+};
+DF7Cruise.abortToDock=function(){
+  var R=DF7Cruise;
+  try{
+    W3.scene=R.outdoor||W3.scene; R.active=false; R.leaving=false; R.busy=false;
+    var scr=document.getElementById('scrWorld'); if(scr) scr.classList.remove('df7-deck');
+    var pr=document.getElementById('wprompt'); if(pr){ pr.classList.remove('on'); delete pr.dataset.df7; }
+    R.promptT=''; R.near=null;
+    try{ DF5.curCh=null; DF5._ch=null; }catch(e){}
+    try{ updateCamera3(1,true); }catch(e){}
+  }catch(e){}
+};
+DF7Cruise.setupActors=function(){
+  var sc=DF7Cruise.scene; if(!sc) return;
+  try{ if(sc.userData.df7Player){ sc.remove(sc.userData.df7Player); sc.userData.df7Player=null; } }catch(e){}
+  try{ if(sc.userData.df7Partner){ sc.remove(sc.userData.df7Partner); sc.userData.df7Partner=null; } }catch(e){}
+  try{
+    var pk=(typeof playerArtKey3==='function')?playerArtKey3():'plyr';
+    var pl=buildSpriteMon3(ART[pk]?pk:'plyr',{h:1.78});
+    pl.userData.player=true; pl.position.set(0,0,8.2); pl.rotation.y=Math.PI;
+    sc.add(pl); DF7Cruise.player=pl; sc.userData.df7Player=pl;
+  }catch(e){ DF7_err('dplayer',e); }
+  try{
+    var ph=makeMonHolder3(1.55);
+    setMonHolderKey3(ph,DF7_partnerKey(),{h:1.35,lod:1});
+    ph.position.set(1.0,0,8.7); sc.add(ph); DF7Cruise.partner=ph; sc.userData.df7Partner=ph;
+  }catch(e){ DF7_err('dpartner',e); }
+};
+DF7Cruise.board=async function(dockId){
+  var R=DF7Cruise;
+  if(!S||R.active||R.leaving||R.busy) return;
+  if((typeof B!=='undefined'&&B.active)||W3.locked||DF2.cine) return;
+  if(!DF7_hasLakeBadge()){ wtoast('호수배지가 있어야 디지파이어 호가 출항한다',2400); return; }
+  if(dockId==='n'&&!S.flags.cruiseCleared){ wtoast('디지파이어 호는 남쪽 부두에서만 탑승할 수 있다',2400); return; }
+  R.busy=true; W3.locked=true;
+  try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+  var fb=document.getElementById('fadeblack'); if(fb){ fb.style.background=''; fb.classList.add('on'); }
+  await sleep(420);
+  await SailCinematic(dockId==='n'?'north':'out');
+  try{ R.buildDeck(); }catch(e){ DF7_err('deckBuild',e); }
+  R.dock=dockId;
+  R.setupActors();
+  R.outdoor=W3.scene;
+  R.px=0; R.pz=8.2; R.py=0; R.facing=Math.PI; R.vx=0; R.vz=0; R.t=0; R.walkPhase=0; R.near=null; R.promptT='';
+  W3.scene=R.scene;
+  W3.yaw=0; W3.pitch=0.32; W3._ci=null; W3.vx=0; W3.vz=0;
+  var scr=document.getElementById('scrWorld'); if(scr) scr.classList.add('df7-deck');
+  var tag=document.getElementById('df7DeckTag');
+  if(tag) tag.textContent='🚢 디지파이어 호 · '+(dockId==='n'?'성역 부두':'남쪽 부두')+(S.flags.cruiseCleared?' · 운항 중':' · 첫 항해');
+  R.active=true;
+  try{ updateCamera3(1,true); }catch(e){}
+  await sleep(160);
+  if(fb) fb.classList.remove('on');
+  W3.locked=false; R.busy=false;
+  try{ wtoast(S.flags.cruiseCleared?'🚢 디지파이어 호 갑판 — 조타실에서 항해지를 정하자':'🚢 디지파이어 호 갑판 — 선장에게 이야기를 들어보자',2600); }catch(e){}
+};
+function SailCinematic(kind){
+  return new Promise(function(res){
+    var el=document.getElementById('df7Sail');
+    if(!el){ el=document.createElement('div'); el.id='df7Sail'; var st=document.getElementById('stage')||document.body; st.appendChild(el); }
+    var T={
+      out:{small:'DIGIFIRE HO · SET SAIL',big:'디지파이어 호, 출항',desc:'푸른 호수를 가르는 항해 —<br>수면 아래로 <b>붉은 불꽃 균열</b>이 번쩍인다.'},
+      north:{small:'DIGIFIRE HO · ARRIVING',big:'성역 부두 입항',desc:'고대 신전이 보이는 북쪽 부두 —<br><b>성역 부두</b>에 닻을 내렸다.'},
+      south:{small:'DIGIFIRE HO · ARRIVING',big:'남쪽 부두 입항',desc:'디지파이어 호가 <b>남쪽 부두</b>로 돌아왔다.'}
+    }[kind]||{};
+    el.innerHTML='<div class="sky"></div><div class="moon"></div><div class="sea"><div class="wave w1"></div><div class="wave w2"></div><div class="wave w3"></div></div>'+
+      '<div class="ship"><div class="funnel"></div><div class="cab"></div><div class="hull"></div><div class="light"></div></div>'+
+      '<div class="cap"><small>'+T.small+'</small><b>'+T.big+'</b><i>'+T.desc+'</i></div><div class="skip">탭하면 건너뛰기 ▶</div>';
+    el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+    try{ SFX&&SFX.ball&&SFX.ball(); }catch(e){}
+    var done=false;
+    function fin(){ if(done) return; done=true; try{ el.classList.remove('on'); el.onclick=null; }catch(e){} res(); }
+    el.onclick=fin;
+    setTimeout(fin,3400);
+  });
+}
+
+/* =====================================================================
+   5. 훅 연결
+   ===================================================================== */
+/* 5-1. 월드 스텝 (갑판 활성 시 갑판 스텝만) */
+var _df7_worldStep3=worldStep3;
+worldStep3=function(dt){
+  if(DF7Cruise.active){
+    if(typeof curScreen!=='undefined'&&curScreen==='scrWorld'){ try{ DF7Cruise.step(dt); }catch(e){ DF7_err('step',e); } }
+    return;
+  }
+  _df7_worldStep3(dt);
+  try{ if(!(typeof DF6Gym!=='undefined'&&DF6Gym.active)&&typeof curScreen!=='undefined'&&curScreen==='scrWorld') DF7Cruise.tickWorld(dt); }catch(e){}
+};
+/* 5-2. 카메라 */
+var _df7_updateCamera3=updateCamera3;
+updateCamera3=function(dt,instant){
+  if(DF7Cruise.active){ try{ DF7Cruise.cam(dt,instant); }catch(e){} return; }
+  return _df7_updateCamera3(dt,instant);
+};
+/* 5-3. 상호작용 */
+var _df7_interact3=interact3;
+interact3=function(){
+  if(DF7Cruise.active){
+    if(!W3.locked&&!(typeof B!=='undefined'&&B.active)&&!(typeof DF2!=='undefined'&&DF2.cine)) DF7Cruise.interact();
+    return;
+  }
+  var o=(typeof W3!=='undefined'&&W3)?W3.near:null;
+  if(o&&o.kind==='cruise'&&!(typeof DF2!=='undefined'&&DF2.cine)&&!(typeof B!=='undefined'&&B.active)&&!W3.locked){
+    try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+    DF7Cruise.board(o.dock||'s');
+    return;
+  }
+  return _df7_interact3();
+};
+/* 5-4. 패배 → 갑판에서 나왔으면 부두로 복귀 */
+var _df7_doLose3=doLose3;
+doLose3=async function(s){
+  var wasCruise=DF7Cruise.active;
+  var r=await _df7_doLose3(s);
+  if(wasCruise){ try{ DF7Cruise.abortToDock(); }catch(e){} }
+  return r;
+};
+/* 5-5. 승리 — 크루즈선 선상 이벤트 진행 */
+var _df7_winBattle3=winBattle3;
+winBattle3=async function(){
+  var id=null; try{ id=(B&&B.trainer&&B.trainer.id)||null; }catch(e){}
+  var r=await _df7_winBattle3();
+  try{ await DF7_onWin(id); }catch(e){ DF7_err('win',e); }
+  return r;
+};
+async function DF7_onWin(id){
+  if(!id||!S) return;
+  if(id==='cruise1'){
+    S.flags.cruiseWave1=true; try{ writeSave(); }catch(e){}
+    if(DF7Cruise.active){
+      W3.locked=true;
+      await DF2_cinemaSeq([
+        {tag:'밀항단의 진실', name:'수상한 승객 베일', line:'큭… 제법이군. 하지만 나는 겉잡이일 뿐. <b>두목</b>이 직접 나설 것이다!', chars:['d22'], dur:3000},
+        {tag:'갑판 위의 결전', name:'밀항단 두목 · 녹스', line:'이 바다의 균열을 봉인하지 못하면 모두 삼켜진다. <b>마스터볼</b>을 건지려면 나를 넘어라!', chars:['d13','d22'], dur:3600, heavy:true}
+      ]);
+      DF7Cruise.startBattle(2);
+    }
+    return;
+  }
+  if(id==='cruise2'){
+    S.flags.cruiseCleared=true;
+    try{ S.coins=(S.coins||0)+2500; addItem('superball',3); addItem('hyperball',2);
+      if(!S.flags.cruiseMasterBall){ S.flags.cruiseMasterBall=true; addItem('masterball',1); }
+      writeSave(); updateHud3();
+    }catch(e){ DF7_err('reward',e); }
+    if(DF7Cruise.active){
+      W3.locked=true;
+      await DF2_cinemaSeq([
+        {tag:'불꽃 균열 · 봉인', name:'바다가 잠잠해진다', line:'두목이 쓰러지자 수면 아래의 균열이 빛을 감추었다.<br>선장과 비밀 연구원이 갑판으로 달려온다.', chars:['p131','d2'], dur:4200, heavy:true},
+        {tag:'DIGIFIRE HO · 선장 넵튠', name:'전설의 열쇠', line:'역시 자네였군! 약속대로 이 배가 지켜온 <b>마스터볼</b>을 건네지.', chars:['p131'], dur:3800},
+        {tag:'비밀 연구원 리라', name:'세계가 갈라질 때 바다가 건네는 열쇠', line:'이 배에는 하나뿐이야. <b>어떤 몬스터든 반드시 잡는 단 한 번의 찬스</b> — 신중하게 써.', chars:['d3'], dur:4000}
+      ]);
+      DF7Cruise.showMasterBallModal();
+      W3.locked=false;
+    }
+    return;
+  }
+}
+/* 5-6. 배틀 테마 'sea' */
+var _df7_themeBattle3=themeBattle3;
+themeBattle3=function(theme){
+  if(theme==='sea'){
+    try{
+      var T={plat:0x162434,ground:0x0a121c,moat:0xffc24a,ring:0xffe08a,sky:0x143a66,rim:0xffd27a,fog:0x0a1c2e};
+      B3.platMat.color.setHex(T.plat);
+      B3.groundMat.color.setHex(T.ground);
+      B3.moatMat.color.setHex(T.moat); B3.moatMat.emissive.setHex(T.moat);
+      B3.topRing.material.color.setHex(T.ring);
+      B3.inner.material.color.setHex(T.ring);
+      B3.rim.color.setHex(T.rim);
+      B3.skyMat.uniforms.mid.value.setHex(T.sky);
+      B3.scene.fog.color.setHex(T.fog);
+      return;
+    }catch(e){ DF7_err('theme',e); }
+  }
+  return _df7_themeBattle3(theme);
+};
+/* 5-7. 월드 진입 — 부두 빌드 + 프롤로그/에필로그 */
+var _df7_enterWorld3=enterWorld3;
+enterWorld3=function(fromSave){
+  var r=_df7_enterWorld3(fromSave);
+  try{
+    DF7_ensure();
+    DF7Cruise.ensureWorld();
+    setTimeout(function(){
+      try{
+        if(!S||typeof curScreen==='undefined'||curScreen!=='scrWorld') return;
+        if(B.active||DF2.cine||DF7Cruise.active||(typeof DF6Gym!=='undefined'&&DF6Gym.active)) return;
+        if(!S.flags.prologueSeen){ DF7_playPrologue(); return; }
+        if(S.flags.ending1&&!S.flags.epilogueSeen){ DF7_playEpilogue(); return; }
+      }catch(e){ DF7_err('enterStory',e); }
+    },1400);
+  }catch(e){ DF7_err('enter',e); }
+  return r;
+};
+/* 5-8. 1차 엔딩 직후 에필로그 예약 */
+try{
+  var _df7_fusionEnding=DF2_fusionEnding;
+  DF2_fusionEnding=async function(){
+    var r=await _df7_fusionEnding();
+    try{ setTimeout(DF7_scheduleEpilogue,1500); }catch(e){}
+    return r;
+  };
+}catch(e){}
+/* 5-9. 전체 지도 — 항해 완료 후 디지파이어 호 부두 거점 표시 */
+try{
+  if(typeof DF2_warpPoints==='function'){
+    var _df7_warpPoints=DF2_warpPoints;
+    DF2_warpPoints=function(){
+      var pts=_df7_warpPoints();
+      try{
+        if(S&&S.flags&&S.flags.cruiseCleared){
+          PLACES.forEach(function(p){ if(p.kind==='cruise'&&pts.indexOf(p)<0) pts.push(p); });
+        }
+      }catch(e){}
+      return pts;
+    };
+  }
+  if(typeof DF4_spotIcon==='function'){
+    var _df7_spotIcon=DF4_spotIcon;
+    DF4_spotIcon=function(p){ if(p&&p.kind==='cruise') return '🚢'; return _df7_spotIcon(p); };
+  }
+}catch(e){}
+/* 5-10. 체육관 · 챔피언 대사에 서사(균열 단서) 보강 */
+try{
+  if(typeof DF2_GYMS!=='undefined'&&DF2_GYMS){
+    if(DF2_GYMS.gym1){
+      DF2_GYMS.gym1.intro='뿌리가 얕으면 바람에 뽑힌단다. 네 뿌리를 보여 봐!<br><span style="font-size:10px;color:#cfe8b8">…그런데 요즘 숲속 뿌리에 하늘에서 떨어진 붉은 파편이 박혀 있지. 불꽃 균열의 조각 같아.</span>';
+      DF2_GYMS.gym1.win='뿌리가 깊구나… 이 새싹배지는 네 것이다! 그 붉은 파편은 북쪽 화산으로 흘러갔어. 불씨를 따라가 봐.';
+    }
+    if(DF2_GYMS.gym3){
+      DF2_GYMS.gym3.intro='불꽃을 이겼다고? 그럼 이번엔 용암이다. 타 버릴 준비를 해라!<br><span style="font-size:10px;color:#ffc8a0">균열의 열기가 용암을 데우고 있다. 네 불꽃으로 견뎌 봐라.</span>';
+      DF2_GYMS.gym3.win='뜨겁다… 너의 불꽃이 내 용암보다 뜨거웠다. 용암배지를 가져라! 고대 수로가 푸른 호수로 이어진다 — 호수 남쪽 부두의 디지파이어 호를 찾아가라.';
+    }
+    if(DF2_GYMS.gym4){
+      DF2_GYMS.gym4.intro='호수가 조용하다고 얕보지 마라. 물은 모든 것을 삼킨다.<br><span style="font-size:10px;color:#bfe8ff">…호수 밑에서 불꽃 균열이 번쩍이고 있어. 이 물을 가라앉힐 수 있겠나?</span>';
+      DF2_GYMS.gym4.win='이 바다를 건너다니… 호수배지는 너의 것이다! 네가 진짜 챔피언이야. 남쪽 부두에 디지파이어 호가 정박 중이지 — 선장이 마스터볼의 전설을 알고 있다.';
+    }
+  }
+  if(typeof TRAINERS!=='undefined'&&TRAINERS){
+    if(TRAINERS.gym){
+      TRAINERS.gym.intro='불꽃의 정점에 서려는 자여, 나를 넘어라!<br><span style="font-size:10px;color:#ffc8a0">내 용광로 아래에도 불꽃 균열의 불씨가 타오른다. 이 불꽃을 이겨낼 수 있겠나?</span>';
+      TRAINERS.gym.win='훌륭하다… 이 불꽃배지는 그대의 것이다! 용암 아래 고대 수로가 푸른 호수로 이어진다… 그곳에 다음 문이 있다.';
+    }
+    if(TRAINERS.taichi){
+      TRAINERS.taichi.intro='체육관 네 곳을 모두 깼다고? 나와 워그레이몬이 마지막 시험이다!<br><span style="font-size:10px;color:#bfe0ff">두 세계가 겹친 이유… 그 답을 찾으려면 내 용기의 문장을 넘어라.</span>';
+      TRAINERS.taichi.win='용기의 문장을 받아라. 파이널파이어를 이길 힘은 네 안에 있어. 지우가 호수 위에서 기다린다 — 두 세계의 불꽃이 맞물릴 차례다.';
+    }
+    if(TRAINERS.satoshi){
+      TRAINERS.satoshi.intro='여기까지 왔구나! 나와 파이카가 마지막으로 길을 열어 줄게.<br><span style="font-size:10px;color:#ffd9a0">태일의 용기와 내 불꽃의 증표가 만나야 하늘의 제단이 열려.</span>';
+      TRAINERS.satoshi.win='네가 진짜 챔피언이야. 불꽃의 증표를 받아! 이제 두 세계의 불꽃이 하나가 된다 — 시련의 정상에서 파이널파이어가 기다려.';
+    }
+  }
+}catch(e){ DF7_err('storyText',e); }
+
+/* =====================================================================
+   6. UI 주입 + 부팅
+   ===================================================================== */
+function DF7_injectUI(){
+  try{
+    var scr=document.getElementById('scrWorld'); if(!scr) return;
+    if(!document.getElementById('df7DeckTag')){ var t=document.createElement('div'); t.id='df7DeckTag'; scr.appendChild(t); }
+    if(!document.getElementById('df7DeckExit')){
+      var ex=document.createElement('button'); ex.id='df7DeckExit'; ex.type='button'; ex.textContent='⚓ 하선'; ex.onclick=function(){ try{ SFX&&SFX.select&&SFX.select(); }catch(e){} DF7Cruise.leave(false,DF7Cruise.dock); };
+      scr.appendChild(ex);
+    }
+    var fab=document.getElementById('df6fab');
+    if(fab&&!document.getElementById('btnStory')){
+      var b=document.createElement('button'); b.id='btnStory'; b.type='button'; b.innerHTML='📜 스토리';
+      b.onclick=function(){ try{ SFX&&SFX.click&&SFX.click(); }catch(e){} openStoryJournal(); };
+      fab.appendChild(b);
+    }
+  }catch(e){ DF7_err('inject',e); }
+}
+window.DF7_openStoryJournal=openStoryJournal;
+window.DF7_storyReplay=DF7_storyReplay;
+window.DF7_playPrologue=DF7_playPrologue;
+window.DF7_playEpilogue=DF7_playEpilogue;
+window.DF7_STORY=DF7_STORY;
+window.DF7_makeBall3=DF7_makeBall3;
+
+function DF7_boot(){
+  try{
+    injectStyle();
+    DF7_ensure();
+    DF7_injectUI();
+    DF7.ready=true;
+  }catch(e){ DF7_err('boot',e); }
+}
+if(document.readyState==='loading'){
+  window.addEventListener('DOMContentLoaded',function(){ setTimeout(DF7_boot,60); });
+} else setTimeout(DF7_boot,60);
+window.addEventListener('load',function(){ setTimeout(function(){ try{ injectStyle(); DF7_injectUI(); DF7_ensure(); }catch(e){} },1200); });
+
+})();
+
 </script>
 
 <script>
