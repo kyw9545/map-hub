@@ -3960,6 +3960,8 @@ function buildRocks3(sc){
     m.rotation.set(rnd(0,3),rnd(0,6),rnd(0,3));
     m.castShadow=true; m.receiveShadow=true;
     sc.add(m);
+    /* v12: 보이는 바위 크기대로 충돌체 등록(기존에는 바위를 그냥 통과했다) */
+    W3.rocks=W3.rocks||[]; W3.rocks.push({x,z,r:s*1.1+0.05});
   }
 }
 
@@ -4654,36 +4656,61 @@ function worldStep3(dt){
     if(Math.abs(W3.dragVel)<0.0004) W3.dragVel=0;
   }
 
-  /* ---- move + collide ---- */
-  let nx=W3.px+W3.vx*dt, nz=W3.pz+W3.vz*dt;
-  /* 산·절벽 경계: 지형이 솟는 구간 밖으로는 못 나간다 */
-  const xLim=(typeof DF4_xLimitAt==='function')?DF4_xLimitAt(nz):68;
-  nx=clamp(nx,-xLim,xLim); nz=clamp(nz,(typeof DF2!="undefined"&&DF2.zin!=null?DF2.zin:-152),76);
-  /* 점프 중(높이 0.9 이상)에는 낮은 단차·작은 장식 턱을 넘어간다 */
+  /* ---- move + collide (v12: dt 클램프 + 서브스텝 + 3회 반복 push-out 으로 터널링·모서리 관통·끼임 방지) ---- */
+  const v12dt=(isFinite(dt)&&dt>0)?Math.min(dt,0.06):0;
+  const v12mx=W3.vx*v12dt, v12mz=W3.vz*v12dt;
+  const v12len=Math.hypot(v12mx,v12mz);
+  const v12steps=Math.max(1,Math.ceil(v12len/0.16));   /* 한 스텝 최대 0.16유닛 — 벽·기둥·바위를 건너뛰지 못한다 */
+  let nx=W3.px, nz=W3.pz;
   const airJump=(W3.airY||0)>0.9;
-  for(const p of PLACES){
-    const rr=p.kind==='trainer'?1.3:(p.kind==='champion'?13.4:((p.kind==='gym'||p.kind==='df2gym')?5.4:(p.kind==='shop'?8.2:(p.kind==='fountain'?7.4:(p.cr||1.2)))));
-    if(airJump&&rr<=3.8) continue;
-    const d=Math.hypot(nx-p.x,nz-p.z);
-    if(d<rr){
-      const a=Math.atan2(nx-p.x,nz-p.z);
-      nx=p.x+Math.sin(a)*rr; nz=p.z+Math.cos(a)*rr;
-    }
-  }
-  /* 나무·바위 등 소형 장애물 충돌 */
-  if(!airJump){
-    if(Array.isArray(W3.trees)){
-      for(const tr of W3.trees){
-        if(Math.abs(nx-tr.x)>2.6||Math.abs(nz-tr.z)>2.6) continue;
-        const rr=tr.r+0.42, dx=nx-tr.x, dz=nz-tr.z, d=Math.hypot(dx,dz);
-        if(d<rr&&d>0.0001){ nx=tr.x+dx/d*rr; nz=tr.z+dz/d*rr; }
+  for(let _s=0;_s<v12steps;_s++){
+    nx+=v12mx/v12steps; nz+=v12mz/v12steps;
+    for(let _it=0;_it<3;_it++){
+      /* 산·절벽·맵 외곽 경계 */
+      const xLim=(typeof DF4_xLimitAt==='function')?DF4_xLimitAt(nz):68;
+      nx=clamp(nx,-xLim,xLim); nz=clamp(nz,(typeof DF2!="undefined"&&DF2.zin!=null?DF2.zin:-152),76);
+      /* 건물·장소 충돌 — 보이는 기단 크기와 일치시킨다 */
+      for(const p of PLACES){
+        if(p.kind==='df2gate'){
+          /* 고대의 문: 기둥 2개만 막고 아치 아래 통로는 열어 둔다 */
+          for(const gx of [-3.2,3.2]){
+            const cx=p.x+gx, cz=p.z, cr=0.95;
+            const dx=nx-cx, dz=nz-cz, d=Math.hypot(dx,dz);
+            if(d<cr){ if(d>0.0001){ nx=cx+dx/d*cr; nz=cz+dz/d*cr; } else { nx=cx+cr; } }
+          }
+          continue;
+        }
+        const rr=p.kind==='trainer'?1.3:(p.kind==='champion'?13.4:(p.kind==='gym'?6.6:(p.kind==='df2gym'?6.9:(p.kind==='shop'?8.2:(p.kind==='fountain'?7.4:(p.cr||1.2))))));
+        if(airJump&&rr<=1.4) continue;   /* 점프로 넘을 수 있는 건 사람·표지판 정도만 (벽·건물·나무·바위는 불가) */
+        const dx=nx-p.x, dz=nz-p.z, d=Math.hypot(dx,dz);
+        if(d<rr){
+          if(d>0.0001){ nx=p.x+dx/d*rr; nz=p.z+dz/d*rr; }
+          else { nx=p.x+rr; }
+        }
       }
-    }
-    if(typeof DF4_extraColliders==='function'){
-      for(const c of DF4_extraColliders()){
-        if(Math.abs(nx-c.x)>c.r+2||Math.abs(nz-c.z)>c.r+2) continue;
-        const dx=nx-c.x, dz=nz-c.z, d=Math.hypot(dx,dz);
-        if(d<c.r&&d>0.0001){ nx=c.x+dx/d*c.r; nz=c.z+dz/d*c.r; }
+      /* 나무 */
+      if(Array.isArray(W3.trees)){
+        for(const tr of W3.trees){
+          if(Math.abs(nx-tr.x)>3.2||Math.abs(nz-tr.z)>3.2) continue;
+          const rr=tr.r+0.42, dx=nx-tr.x, dz=nz-tr.z, d=Math.hypot(dx,dz);
+          if(d<rr){ if(d>0.0001){ nx=tr.x+dx/d*rr; nz=tr.z+dz/d*rr; } else { nx=tr.x+rr; } }
+        }
+      }
+      /* 바위(스테이지 1~3 신규 콜라이더 포함) */
+      if(Array.isArray(W3.rocks)){
+        for(const rk of W3.rocks){
+          if(Math.abs(nx-rk.x)>rk.r+2.5||Math.abs(nz-rk.z)>rk.r+2.5) continue;
+          const rr=rk.r+0.35, dx=nx-rk.x, dz=nz-rk.z, d=Math.hypot(dx,dz);
+          if(d<rr){ if(d>0.0001){ nx=rk.x+dx/d*rr; nz=rk.z+dz/d*rr; } else { nx=rk.x+rr; } }
+        }
+      }
+      /* 추가 콜라이더(STAGE 4 바위 등) */
+      if(typeof DF4_extraColliders==='function'){
+        for(const c of DF4_extraColliders()){
+          if(Math.abs(nx-c.x)>c.r+2.5||Math.abs(nz-c.z)>c.r+2.5) continue;
+          const dx=nx-c.x, dz=nz-c.z, d=Math.hypot(dx,dz);
+          if(d<c.r){ if(d>0.0001){ nx=c.x+dx/d*c.r; nz=c.z+dz/d*c.r; } else { nx=c.x+c.r; } }
+        }
       }
     }
   }
@@ -5534,7 +5561,7 @@ async function startBattle3(o){
   const alive=S.party.filter(m=>m.hp>0);
   if(!alive.length){ healParty3(); return; }
   B.active=true; B.over=false; B.busy=true; B.turn=0;
-  B.stages={p:{},e:{}}; B.kind=o.kind||'wild'; B.trainer=o.trainer||null; B.enemyIdx=o.enemyIdx||0;
+  B.stages={p:{},e:{}}; B.kind=o.kind||'wild'; B.trainer=o.trainer||null; B.enemyIdx=o.enemyIdx||0; B.firstSide=null;
   B.theme=o.theme||'volcano';
   B.me=alive[0]||S.party[0];
   B.participants=[B.me];
@@ -5607,14 +5634,14 @@ function setLog3(html){ const el=$('#blog'); if(el) el.innerHTML=html; }
 function refreshPlates3(instant){
   const dEl=id=>document.getElementById(id);
   const pmx=monStats(B.me).maxhp, php=clamp(B.me.hp,0,pmx);
-  dEl('aName').textContent=spName(B.me.key);
+  dEl('aName').textContent=spName(B.me.key)+(B.firstSide==='p'?' ⚡선공':'');
   dEl('aLv').textContent='Lv.'+B.me.lvl;
   const ab=dEl('aHp'); ab.style.width=(php/pmx*100)+'%'; ab.className=php/pmx>0.5?'':(php/pmx>0.2?'mid':'low');
   dEl('aHpTxt').textContent=php+' / '+pmx;
   dEl('aSt').textContent=B.me.burn?'화상':'';
   const at=dEl('aTypes'); if(at) at.innerHTML=typeChipsHTML((SPECIES[B.me.key]||{}).types,{faction:factionOf(B.me.key),key:B.me.key});
   const emx=monStats(B.foe).maxhp, ehp=clamp(B.foe.hp,0,emx);
-  dEl('eName').textContent=spName(B.foe.key);
+  dEl('eName').textContent=spName(B.foe.key)+(B.firstSide==='e'?' ⚡선공':'');
   dEl('eLv').textContent='Lv.'+B.foe.lvl;
   const eb=dEl('eHp'); eb.style.width=(ehp/emx*100)+'%'; eb.className=ehp/emx>0.5?'':(ehp/emx>0.2?'mid':'low');
   dEl('eHpTxt').textContent=ehp+' / '+emx;
@@ -5733,8 +5760,11 @@ async function resolveTurn3(choice){
   }
   if(choice.type==='switch'){ await doSwitch3(choice.idx); return; }
   if(choice.type==='move'){
-    /* 교체 직후에도 항상 '현재 출전 몬스터'의 기술칸을 기준으로 실행 (이전 몬스터 기술 사용 방지) */
-    const curMoves=(B.me&&Array.isArray(B.me.moves))?B.me.moves:[];
+    /* v12: 교체(수동 [교체]·기절 후 교체·트레이너 다음 몬스터) 뒤에도 실행 무대는 '지금 출전 중인 몬스터' 기준.
+       ① 기술은 현재 몬스터의 moves 슬롯으로 다시 확인 ② 턴 도중 출전 몬스터가 바뀌면(기절·교체)
+          이전 몬스터가 예약한 행동은 무효화한다 — 새 몬스터가 이전 몬스터의 기술을 쓰지 않는다. */
+    const actorMe=B.me, actorFoe=B.foe;
+    const curMoves=(actorMe&&Array.isArray(actorMe.moves))?actorMe.moves:[];
     let pKey=choice.k;
     if(typeof choice.slot==='number'&&choice.slot>=0&&curMoves[choice.slot]&&MOVES[curMoves[choice.slot].k]){
       pKey=curMoves[choice.slot].k;
@@ -5742,17 +5772,18 @@ async function resolveTurn3(choice){
       pKey=(curMoves.find(x=>x.pp>0)||curMoves[0]||{}).k||'tackle';
     }
     const eMove=enemyChoose3();
-    const pPri=MOVES[pKey].pri||0, ePri=MOVES[eMove].pri||0;
-    const pS=monStats(B.me).spe, eS=monStats(B.foe).spe;
-    /* 선후공: 우선도 → 스피드(동속이면 무작위) */
-    const eFirst=(ePri>pPri)||(ePri===pPri&&(eS>pS||(eS===pS&&Math.random()<0.5)));
+    const pS=effSpe3('p',actorMe), eS=effSpe3('e',actorFoe);
+    /* 선후공: 모든 몬스터의 유효 스피드(종족값·레벨·스피드 랭크)가 빠른 쪽이 무조건 선공, 완전 동속이면 50:50 */
+    const eFirst=(eS>pS)||(eS===pS&&Math.random()<0.5);
     const order=eFirst?[{side:'e',k:eMove},{side:'p',k:pKey}]:[{side:'p',k:pKey},{side:'e',k:eMove}];
     B.lastOrder=order.map(o=>o.side);
     B.lastSpeed={p:pS,e:eS};
+    B.firstSide=order[0].side;
+    try{ refreshPlates3(); }catch(e){}
     for(const act of order){
       if(B.over||!B.active) return;
-      if(act.side==='p'&&B.me.hp<=0) continue;
-      if(act.side==='e'&&B.foe.hp<=0) continue;
+      if(act.side==='p'&&(B.me!==actorMe||B.me.hp<=0)) continue;
+      if(act.side==='e'&&(B.foe!==actorFoe||B.foe.hp<=0)) continue;
       await executeMove3(act.side,act.k);
       const stop=await checkFaints3();
       if(stop) return;
@@ -6122,6 +6153,14 @@ async function executeMove3(side,moveKey){
 }
 function accMul3(s){ s=s||0; return clamp((3+s)/3,0.33,3); }
 function stageMul3(s){ s=s||0; return s>=0?(2+s)/2:2/(2-s); }
+/* v12: 유효 스피드 — 종족값(monStats.spe: 종족 spd·레벨·진화등급) × 스피드 랭크(±3) */
+function effSpe3(side,mon){
+  try{
+    const m=mon||(side==='p'?B.me:B.foe);
+    const st=(side==='p'?B.stages.p:B.stages.e)||{};
+    return Math.max(1,Math.round(monStats(m).spe*stageMul3(st.spe)));
+  }catch(e){ return 1; }
+}
 function calcDamage3(atkMon,defMon,mv,as,ds){
   const aS=monStats(atkMon), dS=monStats(defMon);
   const A0=as==='p'?B.stages.p:B.stages.e;
@@ -6247,6 +6286,18 @@ async function checkFaints3(){
       B.enemyIdx++;
       if(B.enemyIdx<B.trainer.party.length){
         const [k,lv]=B.trainer.party[B.enemyIdx];
+        /* v12: 상대 트레이너 다음 몬스터 등장 — 생존 아군 2마리 이상이면 교체 확인 창([예]/[아니오]) + 무료 교체 */
+        try{
+          const aliveN=S.party.filter(m=>m.hp>0).length;
+          if(aliveN>=2&&!B.noSwitchPrompt){
+            const knm=spName(k);
+            const yesFoe=await V12_askSwitch('상대가 다음으로 <b>'+knm+'</b>'+josa(knm,'을','를')+' 내보내려 합니다.<br>몬스터를 교체하시겠습니까?');
+            if(yesFoe){
+              const siFoe=await V12_pickSwitch();
+              if(siFoe!=null) await V12_freeSwitch(siFoe);
+            }
+          }
+        }catch(e){ logErr('v12 foe switch: '+e.message); }
         B.foe=makeMon(k,lv); B.stages.e={};
         B.participants=[B.me];
         setMon3('e',k,{flip:false});
@@ -6273,7 +6324,19 @@ async function checkFaints3(){
     h.visible=false; setMonOpacity3(h,1);
     setLog3('<b>'+spName(B.me.key)+'</b>'+josa(spName(B.me.key),'이','가')+' 쓰러졌다!');
     await sleep(700);
-    const next=S.party.find(m=>m.hp>0);
+    let next=S.party.find(m=>m.hp>0);
+    /* v12: 내 몬스터가 기절했을 때 — 교체 가능한 생존 아군이 2마리 이상이면 교체 확인 창 + 선택 UI */
+    try{
+      const aliveN=S.party.filter(m=>m.hp>0).length;
+      if(next&&aliveN>=2){
+        const fnm=spName(B.me.key);
+        const yesFaint=await V12_askSwitch('<b>'+fnm+'</b>'+josa(fnm,'이','가')+' 쓰러졌다!<br>몬스터를 교체하시겠습니까?');
+        if(yesFaint){
+          const siFaint=await V12_pickSwitch();
+          if(siFaint!=null){ const pm=S.party[siFaint]; if(pm&&pm.hp>0) next=pm; }
+        }
+      }
+    }catch(e){ logErr('v12 faint switch: '+e.message); }
     if(next){
       B.me=next; B.stages.p={}; B.participants=B.participants||[]; if(B.participants.indexOf(next)<0) B.participants.push(next);
       setMon3('p',next.key,{flip:true});
@@ -6587,6 +6650,79 @@ async function doSwitch3(idx){
   setLog3('가자, <b>'+spName(m.key)+'</b>!');
   await sleep(560);
   await enemyAttackOnly3();
+}
+
+/* ---------- v12: 교체 확인 창 / 무료 교체 ---------- */
+function V12_askSwitch(msgHtml){
+  return new Promise(res=>{
+    try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+    const prevClose=closeSheet;
+    let done=false;
+    const finish=(v)=>{
+      if(done) return; done=true;
+      try{ closeSheet=prevClose; }catch(e){}
+      try{ prevClose(); }catch(e){}
+      res(v);
+    };
+    try{ closeSheet=function(){ finish(null); }; }catch(e){}
+    openSheet('몬스터 교체',
+      '<div class="hintbox" id="v12swMsg" style="font-size:12.5px;line-height:1.7;text-align:center;padding:14px 10px">'+msgHtml+'</div>'+
+      '<div style="display:flex;gap:8px;margin-top:12px">'+
+        '<button class="buy" id="v12swYes" style="flex:1;padding:13px 0;font-size:13.5px">예</button>'+
+        '<button class="buy" id="v12swNo" style="flex:1;padding:13px 0;font-size:13.5px;background:rgba(255,255,255,.08);color:#ffd9b0;border-color:rgba(255,150,80,.35)">아니오</button>'+
+      '</div>');
+    const y=$('#v12swYes'), n=$('#v12swNo');
+    if(y) y.onclick=()=>finish(true);
+    if(n) n.onclick=()=>finish(false);
+  });
+}
+function V12_pickSwitch(){
+  return new Promise(res=>{
+    const prevClose=closeSheet;
+    let done=false;
+    const finish=(v)=>{
+      if(done) return; done=true;
+      try{ closeSheet=prevClose; }catch(e){}
+      try{ prevClose(); }catch(e){}
+      res(v);
+    };
+    try{ closeSheet=function(){ finish(null); }; }catch(e){}
+    const rows=S.party.map((m,i)=>{
+      const mx=monStats(m).maxhp; const cur=m===B.me;
+      return `<div class="li" ${m.hp<=0||cur?'style="opacity:.45"':''}>
+        <img src="${artURL(m.key)}" alt="">
+        <div class="info"><div class="t">${spName(m.key)} <span style="font-size:10px;color:#ffbe7a">Lv.${m.lvl}</span>${cur?' <span style="font-size:9px;color:#8bf59a">출전중</span>':''}${m.hp<=0?' <span style="font-size:9px;color:#ff6b6b">기절</span>':''}</div>
+        <div class="s">HP ${Math.max(0,m.hp)} / ${mx}</div>
+        <div class="hpb" style="margin-top:4px"><i style="width:${Math.max(0,m.hp)/mx*100}%"></i></div></div>
+        ${(!cur&&m.hp>0)?`<button class="buy" data-v12sw="${i}">교체</button>`:''}</div>`;
+    }).join('');
+    openSheet('교체할 몬스터 선택',`<div class="list">${rows}</div>`);
+    $$('#sheetBody [data-v12sw]').forEach(b=>b.onclick=()=>{
+      try{ SFX&&SFX.select&&SFX.select(); }catch(e){}
+      finish(+b.dataset.v12sw);
+    });
+  });
+}
+async function V12_freeSwitch(idx){
+  const m=S.party[idx];
+  if(!m||m.hp<=0||m===B.me) return false;
+  setLog3('돌아와, <b>'+spName(B.me.key)+'</b>!');
+  const h=B3.ally;
+  try{
+    await waitTween(0.3,(p)=>{ h.position.x=B3.allyHome.x-p*3.4; });
+    await waitTween(0.22,(p)=>{ h.position.x=B3.allyHome.x-3.4+p*3.4; });
+  }catch(e){}
+  h.position.copy(B3.allyHome);
+  B.me=m; B.stages.p={}; B.participants=B.participants||[]; if(B.participants.indexOf(m)<0) B.participants.push(m);
+  setMon3('p',m.key,{flip:true});
+  h.scale.setScalar(0.02);
+  SFX.ball();
+  try{ await waitTween(.4,(p)=>{ h.scale.setScalar(0.02+p*.98); }); }catch(e){ h.scale.setScalar(1); }
+  refreshPlates3(true);
+  try{ renderMoves3(); renderActions3(); }catch(e){}
+  setLog3('가자, <b>'+spName(m.key)+'</b>!');
+  await sleep(520);
+  return true;
 }
 
 /* ---------- 3D 진화 시네마틱 ---------- */
@@ -8074,6 +8210,7 @@ function DF2_buildStage4(sc){
     tr.position.set(x,y+1.1*s,z); tr.castShadow=true; sc.add(tr);
     const cr=new THREE.Mesh(cone3(1.5*s,3.2*s,7),treeMat);
     cr.position.set(x,y+3.1*s,z); cr.castShadow=true; sc.add(cr);
+    W3.trees.push({x,z,r:0.5*s});   /* v12: STAGE 4 고목도 충돌체 등록 */
   }
   /* 바위: 물 안(d<1.08)·길·주요 시설·포털 위를 피해 배치하고 충돌체로 등록 */
   if(typeof DF4!=='undefined'&&DF4) DF4.colRocks=[];
@@ -15634,8 +15771,8 @@ refreshPlates3=function(instant){
   var r=_df6_refreshPlates3(instant);
   try{
     if(typeof B!=='undefined'&&B){
-      if(B.foe){ var en=document.getElementById('eName'); if(en){ var b=spName(B.foe.key); if(B.foe.alpha) b='🔴 '+b; if(B.foe.shiny) b='★ '+b; en.textContent=b; } }
-      if(B.me){ var an=document.getElementById('aName'); if(an){ var b2=spName(B.me.key); if(B.me.alpha) b2='🔴 '+b2; if(B.me.shiny) b2='★ '+b2; an.textContent=b2; } }
+      if(B.foe){ var en=document.getElementById('eName'); if(en){ var b=spName(B.foe.key); if(B.foe.alpha) b='🔴 '+b; if(B.foe.shiny) b='★ '+b; en.textContent=b+(B.firstSide==='e'?' ⚡선공':''); } }
+      if(B.me){ var an=document.getElementById('aName'); if(an){ var b2=spName(B.me.key); if(B.me.alpha) b2='🔴 '+b2; if(B.me.shiny) b2='★ '+b2; an.textContent=b2+(B.firstSide==='p'?' ⚡선공':''); } }
     }
   }catch(e){}
   return r;
@@ -17981,6 +18118,13 @@ window.DF8_onFoeKO=async function(foe, me, kind){
   try{
     if(typeof S==='undefined'||!S||!foe||!me) return;
     if(me.key!=='z1') return;
+    /* v12: 자동 영입은 순수 야생 배틀에서만 — 관장·챔피언·지우·태일·일반 트레이너·크루즈·밀항단 몬스터는 절대 포획 금지 */
+    if(kind!=='wild') return;
+    if(typeof B!=='undefined'&&B){
+      if(B.kind!=='wild'||B.trainer||B.noCatch) return;
+      if(B.foe!==foe) return;
+    }
+    try{ if(typeof isAceBattle==='function'&&isAceBattle()) return; }catch(e){ return; }
     var k=foe.key;
     if(!k||LEGENDS.indexOf(k)>=0) return;
     if(k==='p151'){
@@ -18662,6 +18806,16 @@ DF9.bothLegends=bothLegends;
 /* =====================================================================
    2. 파트너 z1 — 도감 미등록 몬스터만 야생 출현
    ===================================================================== */
+function hasZ1(){
+  /* v12: 파이널파이어(z1)를 '보유/획득'한 뒤에는 파트너가 누구든 미등록 종만 야생 출현 */
+  try{
+    if(typeof S==='undefined'||!S) return false;
+    if(Array.isArray(S.dex)&&S.dex.indexOf('z1')>=0) return true;
+    if(Array.isArray(S.party)&&S.party.some(function(m){ return m&&m.key==='z1'; })) return true;
+    if(Array.isArray(S.box)&&S.box.some(function(m){ return m&&m.key==='z1'; })) return true;
+  }catch(e){}
+  return false;
+}
 function partnerZ1(){
   try{
     if(typeof DF2!=='undefined'&&DF2&&typeof DF2.partnerKey==='function') return DF2.partnerKey()==='z1';
@@ -18695,7 +18849,7 @@ try{
   var _df9_DF2_pick=DF2_pick;
   DF2_pick=function(zi,onWater){
     try{
-      if(partnerZ1()){
+      if(hasZ1()){
         var un=unregZonePool(zi,onWater);
         if(un.length) return wPick(un);
       }
@@ -18708,7 +18862,7 @@ try{
   var _df9_pickCh5=DF5_pickCh5Wild;
   DF5_pickCh5Wild=function(){
     try{
-      if(partnerZ1()){
+      if(hasZ1()){
         var un=unregCh5Pool();
         if(un.length) return wPick(un);
       }
@@ -18732,7 +18886,7 @@ function rekeyRoamer(r,key){
   }catch(e){ err('rekey',e); }
 }
 function syncRoamers(){
-  if(!partnerZ1()) return;
+  if(!hasZ1()) return;
   try{
     var dex=dexSet();
     var list=(typeof W3!=='undefined'&&W3&&W3.roamers)?W3.roamers:[];
@@ -18742,7 +18896,7 @@ function syncRoamers(){
         var zi=(r.zone!=null)?r.zone:0;
         var onW=!!r.df2w||(typeof DF2_isWaterKey==='function'&&DF2_isWaterKey(r.key));
         var un=unregZonePool(zi,onW);
-        if(!un.length&&onW) un=unregZonePool(zi,false);
+        /* v12: 물 로머는 미등록 물 종이 없으면 기존(물) 풀로 복귀 — 땅 종으로 바꿔 물 위에 띄우지 않는다 */
         if(un.length) rekeyRoamer(r,wPick(un).key);
       }
     }
@@ -18770,7 +18924,7 @@ worldStep3=function(dt){
 var _df9_startBattle3=startBattle3;
 startBattle3=function(o){
   try{
-    if(o&&o.kind==='wild'&&o.enemyKey&&partnerZ1()){
+    if(o&&o.kind==='wild'&&o.enemyKey&&hasZ1()){
       var k=o.enemyKey;
       var evt=(k==='p151')||(window.DF8&&DF8._aceKey&&DF8._aceKey===k);
       if(!evt){
@@ -18781,7 +18935,7 @@ startBattle3=function(o){
           var zi=0; try{ zi=zoneAt3(W3.pz); }catch(e){}
           var onW=false; try{ onW=!!(typeof DF2_isWaterKey==='function'&&DF2_isWaterKey(k)); }catch(e){}
           var un=inCh5?unregCh5Pool():unregZonePool(zi,onW);
-          if(!un.length&&onW) un=unregZonePool(zi,false);
+          /* v12: 물 로머는 미등록 물 종이 없으면 기존(물) 풀로 복귀 — 땅 종으로 바꿔 물 위에 띄우지 않는다 */
           if(un.length){
             var e=wPick(un), o2={};
             for(var kk in o) o2[kk]=o[kk];
@@ -18870,7 +19024,7 @@ try{
       '<div class="gsec"><h4>🏆 전설 · 이벤트 한정</h4>'+
       '<div class="gtext">지우 격파 → <b>파이어(p146)</b> · 태일 격파 → <b>주작몬(d12)</b> · 둘 다 격파 → <b>파이널파이어(z1)</b><br>'+
       '모두 <b>볼 봉인 · 배틀 승리 합류</b>이며 야생에 출현하지 않습니다.<br>'+
-      '<b>파이널파이어(z1)를 필드 파트너</b>로 두면 야생에는 <b>도감에 없는 몬스터만</b> 나타납니다.</div></div>';
+      '<b>파이널파이어(z1)를 얻은 뒤</b>에는 파트너와 상관없이 야생에는 <b>도감에 아직 없는 몬스터만</b> 나타납니다.</div></div>';
   };
 }catch(e){ err('guideEvo',e); }
 
@@ -18883,8 +19037,8 @@ try{
         '· <b>청룡몬(d96)</b> 전기/비행 · <b>현무몬(d97)</b> 바위/물 · <b>백호몬(d98)</b> 격투/강철<br>'+
         '· STAGE 4 푸른 호수 · CHAPTER 5 시련의 정상에 <b>낮은 확률(Lv.48~55)</b>로 출현합니다.<br>'+
         '· 볼 봉인 없음 — 하이퍼볼·마스터볼로 확실하게 포획!</div></div>'+
-        '<div class="gsec"><h4>🌟 파트너가 파이널파이어(z1)일 때</h4><div class="gtext">'+
-        '· 야생 조우는 <b>도감에 아직 없는 몬스터만</b> 등장합니다.<br>'+
+        '<div class="gsec"><h4>🌟 파이널파이어(z1)를 얻은 뒤</h4><div class="gtext">'+
+        '· 파트너와 상관없이 야생 조우는 <b>도감에 아직 없는 몬스터만</b> 등장합니다.<br>'+
         '· 도감을 모두 채웠으면 기존 구역 풀로 돌아갑니다.</div></div>';
     }catch(e){}
     return h;
@@ -18897,7 +19051,7 @@ try{
     var h=''; try{ h=_df9_guideCatch(); }catch(e){}
     try{
       h+='<div class="gtext" style="margin-top:6px">· 🐉 <b>사성수 3종(청룡·현무·백호)</b>은 STAGE 4·시련의 정상 야생 희귀(Lv.48~55) — 볼 봉인 없음.<br>'+
-        '· 🌟 <b>파이널파이어(z1)</b>를 파트너로 두면 도감 미등록 몬스터만 야생에 출현합니다.</div>';
+        '· 🌟 <b>파이널파이어(z1)</b>를 얻은 뒤에는 파트너와 무관하게 도감 미등록 몬스터만 야생에 출현합니다.</div>';
     }catch(e){}
     return h;
   };
@@ -18944,6 +19098,7 @@ window.addEventListener('load',function(){ setTimeout(function(){ try{ repairFin
 /* 테스트/디버그용 노출 */
 DF9.SISHIN=SISHIN;
 DF9.NO_WILD=NO_WILD;
+DF9.hasZ1=hasZ1;
 DF9.partnerZ1=partnerZ1;
 DF9.dexSet=dexSet;
 DF9.unregZonePool=unregZonePool;
