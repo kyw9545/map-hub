@@ -19644,6 +19644,552 @@ DF13.PAD=PAD;
 </script>
 
 <script>
+/* ================= 디지파이어 14차 — 조작감(몸 방향→화면 앞) · 회복의 샘 전 스테이지 · 체육관 정문 자동 유도 · 카메라 세로 안정/벽 충돌 · 산 차단 =================
+   ① 왼쪽/임의 방향 입력 → 몸이 먼저 그 방향을 향하고(빠르게), 카메라가 그 몸 뒤로 빠르게 따라와 '몸이 향한 방향 = 화면 앞'이 된다.
+      · 입력은 누른 순간의 카메라 기준으로 월드 방향을 고정하고, 카메라가 정렬된 뒤의 스틱 각도 변화만 상대 회전으로 반영(나선 제거).
+      · 카메라 추종은 입력 변화·드래그 직후에도 60ms/650ms 멈춤 없이 부드럽게 이어진다.
+   ② 회복의 샘: STAGE 2 샘의 상호작용 반경(p.r+1.6=6.8)이 충돌 반경(7.4)보다 작아 A 프롬프트가 영원히 뜨지 않던 문제 → 모든 샘 반경 정렬.
+   ③ 체육관: 정문(+z) 앞에서만 문이 열리고, 뒤·옆에서 A 를 누르면 플레이어가 건물 밖을 돌아 정문까지 부드럽게 자동 이동한 뒤 문이 열리며 입장한다(4곳 전부).
+   ④ 카메라 세로: 지형 높이 추종을 저역통과(1.15/s)+슬루 제한으로 바꾸고 점프 높이는 카메라에 반영하지 않는다 → 걷기/뛰기/언덕에서 위아래 출렁임 제거.
+   ⑤ 벽·절벽·건물 뒤로 카메라를 돌릴 때: 카메라-플레이어 선분을 샘플링해 지형/경계/건물에 막히면 거리를 부드럽게 당겨오고(오클루전), 절대 산·벽 안으로 파고들지 않는다. 지형은 DoubleSide.
+   ⑥ 산: 보행 구역(|x|<xFace) 안쪽의 8~9m 산비탈(|x|>17)을 완만한 언덕으로 낮추고, STAGE 4 한가운데 걸친 거대 화산 콘을 남쪽 경계 너머 배경으로 옮겼다. 경사 안전망 추가. */
+(function(){
+'use strict';
+var DF14 = window.DF14 = {ver:14, ready:false, camRate:9.2, camSettle:0.085, warnSfx:false};
+function err(tag,e){ try{ if(typeof logErr==='function') logErr('df14'+tag+': '+(e&&e.message||e)); }catch(_){} }
+function norm(a){ return ((a+Math.PI*3)%(Math.PI*2))-Math.PI; }
+
+DF14.camGY = 0; DF14.camGYok = false; DF14.camF = 1; DF14._prevFT = 1;
+DF14.inp = {on:false, x:0, z:0, ang:0, mag:0};
+DF14.gym = null;
+DF14.enterFacing = 0;
+DF14.busy = false;
+
+/* ============================================================
+   1. 지형: 보행 가능 구역은 완만한 언덕, 산은 경계(xFace) 밖에만
+   ============================================================ */
+function DF14_base(x,z){
+  /* v14: 기본 물결 높이 40% 낮춤(걷기·달리기 시 화면 세로 출렁임 완화) */
+  var h=Math.sin(x*0.055)*Math.cos(z*0.045)*0.8+Math.sin((x+z*0.6)*0.032)*0.62+Math.sin(x*0.11+z*0.06)*0.28;
+  var d=Math.abs(x);
+  if(d>37){ var s=d-37; h+=Math.pow(s*0.08,1.65)*0.42; }   /* v13: |x|>17부터 8~9m 산비탈 → v14: 경계 근처의 완만한 언덕만 */
+  if(z<-70) h*=0.75;
+  if(z>62){ var s2=z-62; h+=Math.pow(s2*0.03,2)*0.45; }
+  return h;
+}
+function DF14_gy4(x,z){
+  var h=Math.sin(x*0.045)*Math.cos(z*0.036)*0.72+Math.sin((x*0.02-z*0.5)*0.03)*0.55+Math.sin(x*0.11+z*0.07)*0.26;
+  var d=Math.abs(x);
+  if(d>46){ var s=d-46; h+=Math.pow(s*0.055,1.8)*2.2; }
+  if(z<-300){ var s2=-300-z; h+=Math.pow(s2*0.04,1.7)*1.6; }
+  return h-4.2;
+}
+function DF14_baseGround(x,z){
+  var h=DF14_base(x,z);
+  if(z<-150){ var t=clamp((-150-z)/22,0,1); h=lerp(h,DF14_gy4(x,z),t); }
+  return h;
+}
+function DF14_ground(x,z){
+  var h=DF14_baseGround(x,z);
+  for(var i=0;i<DF2_WATERS.length;i++){
+    var w=DF2_WATERS[i];
+    var d=Math.hypot((x-w.cx)/w.rx,(z-w.cz)/w.rz);
+    if(d<1.3) h-=w.depth*Math.max(0,1-d*d);
+  }
+  return h;
+}
+DF14.ground=DF14_ground; DF14.base=DF14_base;
+try{ groundY3=DF14_ground; window.groundY3=DF14_ground; }catch(e){ err('ground',e); }
+
+/* 물 수면 높이는 예전 지형 기준으로 계산되므로, 새 지형에 맞춰 함께 내린다 */
+DF14.waterObjs=null;
+DF14.fixWaters=function(){
+  if(!DF14.waterObjs) return;
+  try{
+    for(var i=0;i<DF2_WATERS.length;i++){
+      var w=DF2_WATERS[i]; if(!w.mesh) continue;
+      var ynew=DF14_baseGround(w.cx,w.cz)-0.28;
+      var dy=(w.y==null)?0:(ynew-w.y);
+      if(Math.abs(dy)>0.0005){
+        var list=DF14.waterObjs[w.id]||[];
+        for(var j=0;j<list.length;j++){ list[j].position.y+=dy; }
+        w.y=ynew;
+      }
+    }
+  }catch(e){ err('waters',e); }
+};
+(function(){
+  try{
+    if(typeof DF2_buildWater!=='function') return;
+    var _bw=DF2_buildWater;
+    DF2_buildWater=function(sc){
+      var n0=(W3&&W3.scene&&W3.scene.children)?W3.scene.children.length:0;
+      _bw(sc);
+      try{
+        var added=(W3.scene.children||[]).slice(n0);
+        DF14.waterObjs={};
+        for(var i=0;i<added.length;i++){
+          var o=added[i]; if(!o||!o.position) continue;
+          for(var k=0;k<DF2_WATERS.length;k++){
+            var w=DF2_WATERS[k];
+            if(Math.abs(o.position.x-w.cx)<0.05&&Math.abs(o.position.z-w.cz)<0.05){
+              (DF14.waterObjs[w.id]=DF14.waterObjs[w.id]||[]).push(o);
+            }
+          }
+        }
+        DF14.fixWaters();
+      }catch(e){ err('bw',e); }
+    };
+  }catch(e){ err('bwWrap',e); }
+})();
+
+/* STAGE 4 한가운데 걸친 거대 화산 콘 → 보행 구역 남쪽 경계 너머 배경 산으로 이동 */
+DF14.fixVolcano=function(){
+  var v=W3&&W3.volcanics; if(!v||DF14.volDone) return;
+  DF14.volDone=true;
+  try{ if(v.vol){ v.vol.position.set(-6,-10,-432); v.vol.scale.set(1.3,1.3,1.3); } }catch(e){ err('vol',e); }
+  try{ if(v.crater){ v.crater.position.set(-6,32.2,-432); v.crater.scale.set(1.3,1.3,1.3); } }catch(e){}
+  try{ if(v.vGlow){ v.vGlow.position.set(-6,34.5,-430); } }catch(e){}
+};
+
+/* 회복의 샘: 상호작용 반경(p.r+1.6)이 충돌 반경(7.4)보다 커야 A 프롬프트가 뜬다 (STAGE 2 샘 r=5.2 → 6.8 < 7.4 였던 버그) */
+DF14.fixFountains=function(){
+  try{
+    PLACES.forEach(function(p){
+      if(p.kind!=='fountain') return;
+      if(p.r<9.6){
+        var s=9.6/p.r;
+        p.r=9.6;
+        if(p.ring&&p.ring.scale) p.ring.scale.set(s,s,s);
+      }
+    });
+  }catch(e){ err('fountain',e); }
+};
+
+function doubleSided(){
+  try{
+    if(W3.terrain&&W3.terrain.material) W3.terrain.material.side=THREE.DoubleSide;
+    if(W3.terrain4&&W3.terrain4.material) W3.terrain4.material.side=THREE.DoubleSide;
+    if(DF13&&DF13.cliffGroup) DF13.cliffGroup.traverse(function(o){ if(o.material&&o.isInstancedMesh) o.material.side=THREE.DoubleSide; });
+    if(typeof DF7Cruise!=='undefined'&&DF7Cruise&&DF7Cruise.scene&&DF7Cruise.scene!==W3.scene){}
+  }catch(e){ err('2side',e); }
+}
+
+DF14.ensureLate=function(){
+  if(!W3||!W3.scene||!W3.built) return;
+  if(!DF14.fixDone){
+    DF14.fixDone=true;
+    DF14.fixFountains();
+  }
+  DF14.fixVolcano();
+  doubleSided();
+  DF14.fixWaters();
+};
+
+/* ============================================================
+   2. 입력 → 몸 방향 → 카메라 정렬 (조작감)
+   ============================================================ */
+function readRawInput(){
+  var sx=W3.stick?W3.stick.x:0, sy=W3.stick?W3.stick.y:0;
+  var kx=0, ky=0;
+  if(W3.keys.left) kx-=1; if(W3.keys.right) kx+=1;
+  if(W3.keys.up) ky+=1; if(W3.keys.down) ky-=1;
+  var ix=sx, iy=sy;
+  if(kx||ky){ ix=kx; iy=ky; }
+  return {ix:ix||0, iy:iy||0};
+}
+function preInput(){
+  var r=readRawInput(), ix=r.ix, iy=r.iy;
+  var sl=Math.hypot(ix,iy);
+  if(!W3._ci || W3._ci!==DF14._lastCi) DF14.inp.on=false;   /* 워프·전환 등이 래치를 지웠으면 새 입력으로 본다 */
+  if(sl>0.05){
+    var ang=Math.atan2(ix,iy);
+    if(!DF14.inp.on){
+      /* 누른 순간의 카메라 기준: 왼쪽 = 지금 화면의 왼쪽 */
+      var fwdX=-Math.sin(W3.yaw), fwdZ=-Math.cos(W3.yaw);
+      var rightX=Math.cos(W3.yaw), rightZ=-Math.sin(W3.yaw);
+      var wx=fwdX*iy+rightX*ix, wz=fwdZ*iy+rightZ*ix;
+      var wl=Math.hypot(wx,wz)||1;
+      DF14.inp={on:true, x:wx/wl, z:wz/wl, ang:ang, mag:Math.min(1,sl)};
+    }else{
+      var da=norm(ang-DF14.inp.ang);
+      /* 카메라가 몸 뒤로 정렬된 뒤에만 스틱 각도 변화를 상대 회전으로 반영(정렬 전 흔들림 무시) */
+      var settled=Math.abs(norm(W3.yaw-(W3.facing-Math.PI)))<DF14.camSettle;
+      if(settled && Math.abs(da)>0.07){
+        var c=Math.cos(da), s=Math.sin(da);
+        var nx=DF14.inp.x*c - DF14.inp.z*s, nz=DF14.inp.z*c + DF14.inp.x*s;
+        var nl=Math.hypot(nx,nz)||1;
+        DF14.inp.x=nx/nl; DF14.inp.z=nz/nl;
+      }
+      DF14.inp.ang=ang; DF14.inp.mag=Math.min(1,sl);
+    }
+  }else{
+    DF14.inp={on:false, x:0, z:0, ang:0, mag:0};
+  }
+  /* 원본 worldStep3 가 _ci 를 다시 계산하지 않도록 원입력과 래치를 그대로 넣어 준다 */
+  if(DF14.inp.on) W3._ci={x:DF14.inp.x, z:DF14.inp.z, mag:DF14.inp.mag, ang:DF14.inp.ang, on:true};
+  else W3._ci={x:0, z:0, mag:0, ang:0, on:false};
+  DF14._lastCi=W3._ci;
+  W3._rawX=ix; W3._rawY=iy;
+}
+
+function camFollow(d){
+  if(W3.locked||!DF14.inp.on) return;
+  if(typeof DF6Gym!=='undefined'&&DF6Gym.active) return;
+  if(typeof DF7Cruise!=='undefined'&&DF7Cruise.active) return;
+  if(typeof curScreen!=='undefined'&&curScreen!=='scrWorld') return;
+  var now=performance.now();
+  if(W3.drag){ DF14._dragEndAt=now; return; }
+  if(DF14._dragEndAt && now-DF14._dragEndAt<150) return;   /* 드래그 직후 150ms만 양보 */
+  if(typeof DF4!=='undefined'&&DF4&&DF4.camReset) return;   /* 🎥 정면 리셋 연출에 맡김 */
+  var want=W3.facing-Math.PI;
+  var dy=norm(want-W3.yaw);
+  if(Math.abs(dy)>0.0015) W3.yaw=norm(W3.yaw+dy*Math.min(1,d*DF14.camRate));
+}
+
+/* ============================================================
+   3. 체육관 입구 — 앞에서만 열림 / 뒤·옆에서 A → 정문까지 자동 이동 후 입장
+   ============================================================ */
+function gymR(p){ return p.kind==='gym'?7.05:7.2; }
+function gymAngle(p){ return Math.atan2(W3.px-p.x, W3.pz-p.z); }   /* 0 = 정문(+z) 쪽 */
+DF14.atGymFront=function(p){
+  var a=gymAngle(p);
+  return Math.abs(a)<0.80;
+};
+function placeR(q){
+  return q.kind==='trainer'?1.3:(q.kind==='champion'?13.4:(q.kind==='gym'?7.05:(q.kind==='df2gym'?7.2:(q.kind==='shop'?8.2:(q.kind==='fountain'?7.4:(q.cr||1.2))))));
+}
+DF14.walkClear=function(x,z,gym){
+  try{ var cc=DF13_clampXZ(x,z); if(Math.hypot(cc.x-x,cc.z-z)>0.02) return false; }catch(e){}
+  try{ if(typeof DF2_inDeepWater==='function' && DF2_inDeepWater(x,z) && !(W3&&W3.surfing)) return false; }catch(e){}
+  for(var i=0;i<PLACES.length;i++){
+    var q=PLACES[i]; if(q===gym) continue;
+    if(q.kind==='df2gate'){
+      for(var g2=0;g2<2;g2++){ var gx=q.x+(g2?3.2:-3.2); if(Math.hypot(x-gx,z-q.z)<0.95+0.55) return false; }
+      continue;
+    }
+    if(Math.hypot(x-q.x,z-q.z)<placeR(q)+0.55) return false;
+  }
+  var tr=W3.trees||[];
+  for(var i2=0;i2<tr.length;i2++){ var t=tr[i2]; if(Math.hypot(x-t.x,z-t.z)<t.r+0.42+0.5) return false; }
+  var rk=W3.rocks||[];
+  for(var i3=0;i3<rk.length;i3++){ var r2=rk[i3]; if(Math.hypot(x-r2.x,z-r2.z)<r2.r+0.35+0.5) return false; }
+  if(typeof DF4_extraColliders==='function'){
+    var ex=DF4_extraColliders()||[];
+    for(var i4=0;i4<ex.length;i4++){ var c=ex[i4]; if(Math.hypot(x-c.x,z-c.z)<c.r+0.5) return false; }
+  }
+  return true;
+};
+DF14.planGymPath=function(p){
+  var R0=gymR(p), a0=gymAngle(p), d0=Math.hypot(W3.px-p.x,W3.pz-p.z);
+  if(d0<R0+0.55) return null;
+  for(var R=R0+0.7; R<=R0+6.5; R+=0.5){
+    var pts=[{x:W3.px,z:W3.pz}], ok=true;
+    var s0={x:p.x+Math.sin(a0)*R, z:p.z+Math.cos(a0)*R};
+    var segD=Math.hypot(s0.x-W3.px, s0.z-W3.pz);
+    var segN=Math.max(2, Math.ceil(segD/0.6));
+    for(var i=1;i<=segN;i++){
+      var t=i/segN, qx=W3.px+(s0.x-W3.px)*t, qz=W3.pz+(s0.z-W3.pz)*t;
+      if(i<segN && !DF14.walkClear(qx,qz,p)){ ok=false; break; }
+    }
+    if(!ok) continue;
+    pts.push(s0);
+    var steps=Math.max(2, Math.ceil(Math.abs(a0)/(Math.PI/36)));
+    for(var j=1;j<=steps;j++){
+      var a=a0*(1-j/steps);
+      var x=p.x+Math.sin(a)*R, z=p.z+Math.cos(a)*R;
+      if(!DF14.walkClear(x,z,p)){ ok=false; break; }
+      if(j<steps) pts.push({x:x, z:z});
+    }
+    if(ok){ pts.push({x:p.x, z:p.z+R}); return pts; }
+  }
+  return null;
+};
+DF14.startGymWalk=function(p){
+  if(DF14.gym) return;
+  var lk=''; try{ lk=DF4_gymLockReason(p)||''; }catch(e){}
+  if(lk){ return; }                         /* 잠김 → 기존 안내 토스트(DF4_enterGym)에 맡김 */
+  var path=null; try{ path=DF14.planGymPath(p); }catch(e){ err('plan',e); }
+  if(!path||path.length<2){ DF14.enterGymNow(p); return; }
+  DF14.gym={p:p, path:path, i:0, phase:'walk', speed:6.8, wait:0, acc:0};
+  W3.locked=true; W3.vx=0; W3.vz=0; W3._ci=null; W3.airY=0; W3.jumpV=0;
+  var dd=p.df4door; if(dd) dd.armed=false;
+  try{ wtoast('🚶 '+p.name+' 정문으로 이동합니다…', 1600); }catch(e){}
+};
+DF14.enterGymNow=function(p){
+  if(DF14.gym) DF14.gym=null;
+  try{ W3.locked=false; }catch(e){}
+  DF14.enterFacing=1.1;
+  try{ DF4_enterGym(p); }catch(e){ err('enterGym',e); W3.locked=false; }
+};
+DF14.endGymWalk=function(unlock){
+  DF14.gym=null;
+  if(unlock){ try{ W3.locked=false; }catch(e){} }
+};
+function tickGym(d){
+  var g=DF14.gym; if(!g) return;
+  if(typeof curScreen!=='undefined'&&curScreen!=='scrWorld'){ DF14.endGymWalk(true); return; }
+  var p=g.p, pl=W3.player;
+  var pr=document.getElementById('wprompt'); if(pr) pr.classList.remove('on');
+  if(g.phase==='walk'){
+    var remain=g.speed*d;
+    while(remain>0 && g.i<g.path.length-1){
+      var a=g.path[g.i], b=g.path[g.i+1];
+      var seg=Math.hypot(b.x-a.x,b.z-a.z);
+      if(seg<=1e-4){ g.i++; continue; }
+      var u=Math.min(1, remain/seg);
+      g.path[g.i]={x:a.x+(b.x-a.x)*u, z:a.z+(b.z-a.z)*u};
+      remain-=seg*u;
+      if(u>=1-1e-9) g.i++;
+    }
+    var cur=g.path[g.i]||g.path[g.path.length-1];
+    var dx=cur.x-W3.px, dz=cur.z-W3.pz, dl=Math.hypot(dx,dz);
+    if(dl>1e-3){
+      var tf=Math.atan2(dx,dz), fd=norm(tf-W3.facing);
+      W3.facing=norm(W3.facing+fd*Math.min(1,d*14));
+      var want=W3.facing-Math.PI, dyw=norm(want-W3.yaw);
+      W3.yaw=norm(W3.yaw+dyw*Math.min(1,d*8));
+    }
+    W3.px=cur.x; W3.pz=cur.z; W3.py=groundY3(cur.x,cur.z);
+    if(pl){ pl.position.set(W3.px,W3.py,W3.pz); pl.rotation.y=W3.facing;
+      if(pl.userData&&pl.userData.bill) animBill3D(pl.userData,pl,W3.t,{moving:true,speed:g.speed,dt:d});
+      else animMon3D(pl,W3.t,{moving:true,speed:g.speed,dt:d}); }
+    g.acc+=g.speed*d;
+    if(g.acc>1.9){ g.acc=0; try{
+      if(W3.particles) W3.particles.spawn(W3.px,W3.py+0.05,W3.pz,2,{color:'#c08a5a',speed:1.0,life:.45,gravity:-0.4,up:.4,size:.2});
+      if(typeof SFX!=='undefined'&&SFX&&SFX.step) SFX.step();
+    }catch(e){} }
+    if(g.i>=g.path.length-1){
+      g.phase='open'; g.wait=0;
+      W3.facing=Math.PI;
+      if(pl){ pl.rotation.y=Math.PI; pl.position.set(W3.px,W3.py,W3.pz); }
+      var dd=p.df4door; if(dd){ dd.target=1; dd.open=0; }
+      try{ if(typeof SFX!=='undefined'&&SFX&&SFX.select) SFX.select(); }catch(e){}
+    }
+  }else if(g.phase==='open'){
+    g.wait+=d;
+    /* 정문을 향해 선 자세로 카메라도 몸 뒤로 정렬 */
+    var dy2=norm((Math.PI-Math.PI)-W3.yaw);
+    if(Math.abs(dy2)>0.002) W3.yaw=norm(W3.yaw+dy2*Math.min(1,d*8));
+    if(g.wait>0.55){ DF14.enterGymNow(p); }
+  }
+}
+
+/* ============================================================
+   4·5. 카메라 — 세로 저역통과 · 오클루전(벽/산/건물) 당겨오기
+   ============================================================ */
+DF14._solids=null;
+function camSolids(){
+  if(DF14._solids) return DF14._solids;
+  var out=[];
+  try{
+    PLACES.forEach(function(p){
+      var r=0, h=0;
+      if(p.kind==='gym'){ r=7.05; h=12; }
+      else if(p.kind==='df2gym'){ r=7.2; h=11.5; }
+      else if(p.kind==='fountain'){ r=7.4; h=9; }
+      else if(p.kind==='shop'){ r=8.2; h=7.5; }
+      else if(p.kind==='champion'){ r=13.4; h=17; }
+      else if(p.kind==='df2temple'){ r=12.5; h=13; }
+      else if(p.kind==='gamecorner'){ r=8; h=9; }
+      if(r>0&&p.obj) out.push({x:p.x, z:p.z, r:r*0.95, h:h, y:(p.y||0)});
+    });
+  }catch(e){}
+  DF14._solids=out; return out;
+}
+DF14.resetSolids=function(){ DF14._solids=null; };
+function camBlocked(x,y,z,chP,rg){
+  if(Math.abs(x) > DF13.xFace(z) - 0.2) return true;
+  if(DF5.chapterAt(z) !== chP) return true;
+  if(z < rg[0]-0.25 || z > rg[1]+0.25) return true;
+  if(y < groundY3(x,z) + 0.5) return true;
+  var S=camSolids();
+  for(var i=0;i<S.length;i++){
+    var s=S[i];
+    if(Math.abs(x-s.x)>s.r||Math.abs(z-s.z)>s.r) continue;
+    if(y < s.y + s.h && Math.hypot(x-s.x, z-s.z) < s.r) return true;
+  }
+  return false;
+}
+DF14.camUpdate=function(dt, instant){
+  var cam=W3.camera; if(!cam) return;
+  var d=(dt>0&&isFinite(dt))?Math.min(dt,0.05):0.016;
+  var tx=W3.px, tz=W3.pz;
+  /* 세로: 지형(또는 수면) 높이만, 매우 차분한 저역통과 + 속도 제한. 점프 높이(airY)는 반영하지 않는다 */
+  var by=(W3.py||0)-(W3.airY||0);
+  if(instant || !DF14.camGYok){ DF14.camGY=by; DF14.camGYok=true; }
+  else{
+    var dy=by-DF14.camGY;
+    if(Math.abs(dy)>0.06){
+      var st=dy*(1-Math.exp(-d*0.95));
+      var mx=0.34*d;
+      if(st>mx) st=mx; else if(st<-mx) st=-mx;
+      DF14.camGY+=st;
+      if(by-DF14.camGY>1.2) DF14.camGY=by-1.2;
+      else if(DF14.camGY-by>1.2) DF14.camGY=by+1.2;
+    }
+  }
+  var ty=DF14.camGY+1.55;
+  var D=W3.dist*Math.cos(W3.pitch);
+  var H=W3.dist*Math.sin(W3.pitch)+1.0;
+  var ox=tx+Math.sin(W3.yaw)*D, oz=tz+Math.cos(W3.yaw)*D, oy=ty+H;
+  /* 오클루전: 타깃(머리) → 원하는 카메라 위치 선분을 샘플링해 막히면 그 앞까지만 */
+  var fT=1;
+  try{
+    var chP=DF5.chapterAt(W3.pz), rg=DF13.zRangeFor(chP), N=16;
+    for(var i=1;i<=N;i++){
+      var k=i/N;
+      if(camBlocked(tx+(ox-tx)*k, ty+(oy-ty)*k, tz+(oz-tz)*k, chP, rg)){
+        fT=Math.max(0.24,(i-1)/N); break;
+      }
+    }
+  }catch(e){}
+  if(instant||DF14.camF==null) DF14.camF=fT;
+  else if(fT<DF14.camF) DF14.camF+=(fT-DF14.camF)*Math.min(1, d*18);
+  else DF14.camF+=(fT-DF14.camF)*Math.min(1, d*1.8);
+  var f=DF14.camF;
+  var Dn=D*f, Hn=1.0+(H-1.0)*f;
+  var px2=tx+Math.sin(W3.yaw)*Dn, pz2=tz+Math.cos(W3.yaw)*Dn, py2=ty+Hn;
+  if(instant){
+    cam.position.set(px2,py2,pz2);
+  }else{
+    var kr=Math.min(1, d*(fT<DF14._prevFT? 24:9));
+    cam.position.x=lerp(cam.position.x,px2,kr);
+    cam.position.z=lerp(cam.position.z,pz2,kr);
+    cam.position.y=lerp(cam.position.y,py2,Math.min(1,d*6));
+  }
+  DF14._prevFT=fT;
+  /* 최종 안전: 절대 지형·경계 밖으로 파고들지 않는다 */
+  try{
+    var gy=groundY3(cam.position.x,cam.position.z)+0.85;
+    if(cam.position.y<gy) cam.position.y=gy;
+    var chP2=DF5.chapterAt(W3.pz), rg2=DF13.zRangeFor(chP2), m=0.6;
+    var cz=Math.max(rg2[0]+m, Math.min(rg2[1]-m, cam.position.z));
+    var xl=DF13.xFace(cz)-0.5;
+    var cx=Math.max(-xl, Math.min(xl, cam.position.x));
+    if(cx!==cam.position.x||cz!==cam.position.z){ cam.position.x=cx; cam.position.z=cz; }
+  }catch(e){}
+  cam.lookAt(tx,ty,tz);
+  if(W3.sun){ W3.sun.position.set(tx-24,40+ty,tz+20); W3.sun.target.position.set(tx,ty,tz); }
+  if(W3.playerLight){ W3.playerLight.position.set(tx,ty+3.2,tz+1.5); }
+};
+var _df14_updateCamera3=updateCamera3;
+updateCamera3=function(dt,instant){
+  if(typeof DF6Gym!=='undefined'&&DF6Gym.active) return _df14_updateCamera3(dt,instant);
+  if(typeof DF7Cruise!=='undefined'&&DF7Cruise.active) return _df14_updateCamera3(dt,instant);
+  if(typeof curScreen!=='undefined'&&curScreen!=='scrWorld') return _df14_updateCamera3(dt,instant);
+  if(typeof W3==='undefined'||!W3||!W3.camera) return;
+  DF14.camUpdate(dt, instant);
+  return undefined;
+};
+
+/* ============================================================
+   5. 상호작용 훅 — 체육관 뒤·옆에서 A → 정문 자동 이동
+   ============================================================ */
+var _df14_interact3=interact3;
+interact3=function(){
+  if(DF14.gym) return;                       /* 정문으로 이동 중에는 A 무시 */
+  var o=(typeof W3!=='undefined'&&W3)?W3.near:null;
+  if(o&&(o.kind==='gym'||o.kind==='df2gym')&&!DF14.atGymFront(o)){
+    if(W3.locked||(typeof B!=='undefined'&&B.active)||(typeof DF2!=='undefined'&&DF2.cine)) return;
+    var lk=''; try{ lk=DF4_gymLockReason(o)||''; }catch(e){}
+    if(!lk){
+      try{ if(typeof SFX!=='undefined'&&SFX&&SFX.select) SFX.select(); }catch(e){}
+      DF14.startGymWalk(o); return;
+    }
+  }
+  return _df14_interact3();
+};
+
+function updateGymPrompt(){
+  try{
+    var pr=document.getElementById('wprompt'); if(!pr) return;
+    var o=W3.near;
+    if(o&&(o.kind==='gym'||o.kind==='df2gym')&&!W3.locked&&!DF14.gym){
+      var lk=''; try{ lk=DF4_gymLockReason(o)||''; }catch(e){}
+      var txt=lk?('🔒 <b>'+o.name+'</b> · '+lk)
+        :(DF14.atGymFront(o)?('🚪 A · <b>'+o.name+'</b> 입구 열기'):('🚶 A · <b>'+o.name+'</b> 정문으로 이동'));
+      if(pr.dataset.df14!==txt){ pr.innerHTML=txt; pr.dataset.df14=txt; }
+      if(!pr.classList.contains('on')) pr.classList.add('on');
+    }else if(pr.dataset&&pr.dataset.df14){
+      pr.dataset.df14='';
+    }
+  }catch(e){}
+}
+
+/* ============================================================
+   6. 월드 스텝 훅
+   ============================================================ */
+function postStep(d, px0, pz0, g0){
+  try{ DF14.ensureLate(); }catch(e){}
+  if(typeof DF6Gym!=='undefined'&&DF6Gym.active){ DF14.enterFacing=0; return; }
+  if(typeof DF7Cruise!=='undefined'&&DF7Cruise.active) return;
+  if(typeof curScreen!=='undefined'&&curScreen!=='scrWorld') return;
+  if(DF14.enterFacing>0){
+    DF14.enterFacing-=d;
+    try{ W3.facing=Math.PI; if(W3.player){ W3.player.rotation.y=Math.PI; } }catch(e){}
+  }
+  if(DF14.gym){ try{ tickGym(d); }catch(e){ err('gymTick',e); DF14.endGymWalk(true); } return; }
+  if(!W3.locked&&DF14.inp.on){
+    var tf=Math.atan2(DF14.inp.x,DF14.inp.z);
+    var fd=norm(tf-W3.facing);
+    if(Math.abs(fd)>0.0005){
+      W3.facing=norm(W3.facing+fd*Math.min(1,d*14));
+      if(W3.player) W3.player.rotation.y=W3.facing;
+    }
+    camFollow(d);
+  }
+  /* 급경사(산·절벽) 안전망: 한 스텝에 지형이 너무 가파르게 솟으면 되돌린다 */
+  if(!W3.locked){
+    var mv=Math.hypot(W3.px-px0,W3.pz-pz0);
+    if(mv>0.015){
+      var g1=groundY3(W3.px,W3.pz);
+      if((g1-g0)/mv > 0.9){
+        W3.px=px0; W3.pz=pz0; W3.vx=0; W3.vz=0;
+        W3.py=groundY3(W3.px,W3.pz);
+        if(W3.player){ W3.player.position.set(W3.px,W3.py,W3.pz); W3.player.rotation.y=W3.facing; }
+      }
+    }
+  }
+  updateGymPrompt();
+}
+
+var _df14_worldStep3=worldStep3;
+worldStep3=function(dt){
+  var d=(dt>0&&isFinite(dt))?Math.min(dt,0.05):0.016;
+  var px0=W3.px, pz0=W3.pz, g0=0;
+  var inGym=(typeof DF6Gym!=='undefined'&&DF6Gym.active), inDeck=(typeof DF7Cruise!=='undefined'&&DF7Cruise.active);
+  if(!DF14.gym && !inGym && !inDeck){ try{ preInput(); }catch(e){ err('pre',e); } }
+  try{ g0=groundY3(px0,pz0); }catch(e){}
+  _df14_worldStep3(dt);
+  try{ postStep(d, px0, pz0, g0); }catch(e){ err('post',e); }
+};
+
+/* ============================================================
+   7. 월드 진입 훅
+   ============================================================ */
+var _df14_enterWorld3=enterWorld3;
+enterWorld3=function(fromSave){
+  var r=_df14_enterWorld3(fromSave);
+  try{
+    DF14.camGYok=false; DF14.camF=1; DF14._prevFT=1; DF14.gym=null; DF14.enterFacing=0;
+    DF14.inp={on:false,x:0,z:0,ang:0,mag:0}; DF14._lastCi=null;
+    DF14.resetSolids();
+    DF14.ensureLate();
+  }catch(e){ err('enter',e); }
+  return r;
+};
+
+try{
+  if(document.readyState==='loading') window.addEventListener('DOMContentLoaded',function(){ setTimeout(function(){ try{ DF14.ensureLate(); }catch(e){} },900); });
+  else setTimeout(function(){ try{ DF14.ensureLate(); }catch(e){} },900);
+  window.addEventListener('load',function(){ setTimeout(function(){ try{ DF14.ensureLate(); }catch(e){} },1500); });
+}catch(e){}
+DF14.ready=true;
+})();
+</script>
+
+<script>
 /* ===== 오프라인 앱(PWA) 설치 — 2026-12-17 ===== */
 (function(){
   var btn = document.getElementById('btnInstallApp');
