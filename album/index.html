@@ -141,7 +141,22 @@ h1{
 .now-kicker .dot{color:var(--soft)}
 #nowMood{color:var(--gold)}
 .now-col h2{margin:2px 0 0; font-family:'Gowun Batang',serif; font-size:clamp(1.5rem,5.4vw,2rem); line-height:1.25; font-weight:700}
-.now-desc{margin:6px 0 0; color:var(--soft); font-size:.92rem}
+.now-desc{margin:6px 0 0; color:var(--soft); font-size:.92rem; order:9}
+
+/* mini lyrics bar (메인 재생 화면) — 모바일에서는 제목 바로 아래, 첫 화면에 보이도록 */
+.mini-lyrics{
+  display:block; width:100%; min-width:0; margin:8px 0 0; padding:5px 12px 6px;
+  border:1.5px solid var(--line); border-radius:14px; background:var(--bg);
+  color:inherit; text-align:left; cursor:pointer;
+  transition:border-color .18s, background .18s;
+}
+.mini-lyrics:hover{border-color:var(--accent)}
+.ml-head{display:flex; justify-content:space-between; align-items:center; gap:8px; font-family:'Gaegu',sans-serif; font-weight:700; font-size:.76rem; line-height:1.25; color:var(--gold); letter-spacing:.03em}
+.ml-more{color:var(--accent); font-weight:400; font-size:.72rem; white-space:nowrap}
+.ml-line{display:block; font-family:'Gowun Batang',serif; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; line-height:1.4}
+.ml-line.prev,.ml-line.next{font-size:.8rem; color:var(--soft); opacity:.6}
+.ml-line.cur{font-size:.96rem; font-weight:700; color:var(--accent); transition:color .2s ease}
+.ml-line.cur.upcoming{color:var(--soft); font-weight:400}
 
 .seek-wrap{margin-top:8px}
 .range{
@@ -335,6 +350,28 @@ h1{
 .line.side{font-family:'Gaegu',sans-serif; font-size:1.08rem; font-weight:700; color:var(--gold)}
 .line.side.active{color:var(--accent)}
 
+/* lyric sync tools */
+.sync-tools{margin:8px 6px 2px; display:flex; flex-direction:column; gap:6px}
+.sync-tools[hidden]{display:none}
+.sync-btns{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.sync-toggle,.sync-reset{
+  min-height:34px; padding:5px 12px; border-radius:999px; font-size:.82rem; cursor:pointer;
+  border:1.5px solid var(--line); background:var(--card); color:var(--soft);
+  transition:background .18s, color .18s, border-color .18s;
+}
+.sync-toggle.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent); font-weight:700}
+.sync-now{
+  min-height:36px; padding:4px 16px; border-radius:999px; cursor:pointer;
+  border:1.5px solid var(--accent); background:var(--accent); color:var(--accent-ink);
+  font-family:'Gaegu',sans-serif; font-weight:700; font-size:1.05rem; line-height:1.2;
+}
+.sync-now:hover{filter:brightness(1.06)}
+.sync-reset.armed{border-color:var(--accent); color:var(--accent); font-weight:700; background:var(--accent-soft)}
+.sync-info{margin:0; font-size:.78rem; color:var(--soft); line-height:1.5; word-break:keep-all; overflow-wrap:anywhere}
+.sync-info[hidden]{display:none}
+.lyrics.active .line.target{outline:2px dashed var(--accent); outline-offset:-2px; background:var(--accent-soft)}
+.sync-on .lyrics.active .line.fixed::after{content:attr(data-fix); float:right; margin-left:8px; font-family:'Gaegu',sans-serif; font-size:.8rem; font-weight:700; color:var(--gold)}
+
 /* downloads */
 .dl-group{margin:4px 4px 12px}
 .dl-group h3{margin:8px 4px 6px; font-family:'Gowun Batang',serif; font-size:1.05rem; color:var(--ink)}
@@ -366,8 +403,10 @@ h1{
   .player{grid-template-columns:280px minmax(0,1fr); padding:22px; gap:24px; align-items:start}
   .art-frame,.art-bar{max-width:none}
   .now-col{padding-top:2px}
+  .now-desc{order:0; margin:6px 0 0}
   .controls{gap:10px}
   .panel{padding:14px}
+  .mini-lyrics{margin:10px 0 2px; padding:8px 12px 9px}
 }
 @media (max-width:380px){
   .row{grid-template-columns:1.8rem 42px minmax(0,1fr) auto; gap:8px; padding:8px 8px}
@@ -411,6 +450,13 @@ h1{
       <p class="now-kicker"><span id="nowNo">TRACK 01</span><span class="dot">·</span><span id="nowMood">밝은 어쿠스틱 팝 듀엣</span></p>
       <h2 id="nowTitle">우리의 다음 장</h2>
       <p class="now-desc" id="nowDesc">달력의 마지막 장을 넘기고, 여행 가방과 지도를 펼쳐 든 두 사람의 첫 설렘.</p>
+
+      <button class="mini-lyrics" id="miniLyrics" type="button" aria-label="전체 가사 보기" title="탭하면 전체 가사로 이동">
+        <span class="ml-head"><span>♪ 지금 가사</span><span class="ml-more">전체 가사 ›</span></span>
+        <span class="ml-line prev" id="mlPrev">&nbsp;</span>
+        <span class="ml-line cur" id="mlCur">&nbsp;</span>
+        <span class="ml-line next" id="mlNext">&nbsp;</span>
+      </button>
 
       <div class="seek-wrap">
         <input id="seek" class="range" type="range" min="0" max="206.184" step="0.1" value="0" aria-label="재생 위치">
@@ -532,6 +578,14 @@ h1{
       <span class="lyrics-no" id="lyrNo">TRACK 01</span>
       <h3 id="lyrTitle">우리의 다음 장</h3>
       <p class="lyr-note" id="lyrNote">이 곡은 타임스탬프 가사가 없어 전체 가사를 보여 드려요.</p>
+    </div>
+    <div class="sync-tools" id="syncTools" hidden>
+      <div class="sync-btns">
+        <button id="syncModeBtn" type="button" class="sync-toggle" aria-pressed="false">싱크 보정 모드</button>
+        <button id="syncNowBtn" type="button" class="sync-now" hidden>지금!</button>
+        <button id="syncResetBtn" type="button" class="sync-reset" hidden>초기화</button>
+      </div>
+      <p class="sync-info" id="syncInfo" hidden></p>
     </div>
     <div class="lyrics-box" id="lyricsBox">
       <div class="lyrics" data-track="0">
@@ -814,32 +868,32 @@ h1{
         <p class="line">새로운 하늘 아래</p>
       </div>
       <div class="lyrics timed" data-track="5">
-        <p class="line" data-s="7.40" data-e="11.32">처음 만난 그날의 봄 햇살처럼</p>
-        <p class="line" data-s="11.40" data-e="15.32">수줍게 웃던 네가 아직 선명해</p>
-        <p class="line" data-s="15.40" data-e="19.32">사소한 농담도 긴 하루 끝 한마디도</p>
-        <p class="line" data-s="19.40" data-e="23.42">너와 나누면 다 괜찮아졌어</p>
-        <p class="line" data-s="23.50" data-e="27.42">아침에 눈 뜨면 네가 먼저 생각나</p>
-        <p class="line" data-s="27.50" data-e="31.42">저녁에 돌아오면 네가 제일 먼저 보여</p>
-        <p class="line" data-s="31.50" data-e="35.42">네가 아끼는 친구들</p>
-        <p class="line" data-s="35.50" data-e="39.62">순심이 흰코 그레이도 우리 행복을 바래줘</p>
-        <p class="line" data-s="39.70" data-e="43.32">이제 곧 우리 한 걸음 앞에</p>
-        <p class="line" data-s="43.40" data-e="46.92">꽃길이 펼쳐질 거야</p>
-        <p class="line" data-s="47.00" data-e="55.62">칠백 번째 날보다 그다음 날보다 더</p>
-        <p class="line" data-s="55.70" data-e="62.32">같이 웃고 같이 걷자</p>
-        <p class="line" data-s="62.40" data-e="70.02">흰 드레스 손잡고 서로만 바라보며</p>
-        <p class="line" data-s="70.10" data-e="76.72">평생이란 이름으로 시작해</p>
-        <p class="line" data-s="76.80" data-e="84.52">칠백 밤 그리고 우리</p>
-        <p class="line" data-s="84.60" data-e="88.32">울고 웃던 밤이 우리를 여기까지 데려왔어</p>
-        <p class="line" data-s="88.40" data-e="92.12">이제는 반지보다 더 단단한 약속 하나</p>
-        <p class="line" data-s="92.20" data-e="95.92">아침이 와도 저녁이 와도</p>
-        <p class="line" data-s="96.00" data-e="100.62">네 손 놓지 않을게</p>
-        <p class="line" data-s="100.70" data-e="104.82">떨리는 발걸음도 괜찮아</p>
-        <p class="line side" data-s="104.90" data-e="107.92">♥ 난 항상 너만의 용강아지야 ♥</p>
-        <p class="line" data-s="108.00" data-e="116.62">칠백 번째 날보다 그다음 날보다 더</p>
-        <p class="line" data-s="116.70" data-e="123.32">같이 웃고 같이 걷자</p>
-        <p class="line" data-s="123.40" data-e="131.02">흰 드레스 손잡고 서로만 바라보며</p>
-        <p class="line" data-s="131.10" data-e="137.72">평생이란 이름으로 시작해</p>
-        <p class="line" data-s="137.80" data-e="145.80">칠백 밤 그리고 우리</p>
+        <p class="line" data-s="7.88" data-e="12.09">처음 만난 그날의 봄 햇살처럼</p>
+        <p class="line" data-s="12.09" data-e="15.71">수줍게 웃던 네가 아직 선명해</p>
+        <p class="line" data-s="15.71" data-e="19.62">사소한 농담도 긴 하루 끝 한마디도</p>
+        <p class="line" data-s="19.62" data-e="23.04">너와 나누면 다 괜찮아졌어</p>
+        <p class="line" data-s="23.04" data-e="27.15">아침에 눈 뜨면 네가 먼저 생각나</p>
+        <p class="line" data-s="27.15" data-e="31.65">저녁에 돌아오면 네가 제일 먼저 보여</p>
+        <p class="line" data-s="31.65" data-e="38.52">네가 아끼는 친구들</p>
+        <p class="line" data-s="38.52" data-e="45.43">순심이 흰코 그레이도 우리 행복을 바래줘</p>
+        <p class="line" data-s="45.43" data-e="49.86">이제 곧 우리 한 걸음 앞에</p>
+        <p class="line" data-s="49.86" data-e="53.10">꽃길이 펼쳐질 거야</p>
+        <p class="line" data-s="53.10" data-e="57.36">칠백 번째 날보다 그다음 날보다 더</p>
+        <p class="line" data-s="57.36" data-e="60.43">같이 웃고 같이 걷자</p>
+        <p class="line" data-s="60.43" data-e="68.36">흰 드레스 손잡고 서로만 바라보며</p>
+        <p class="line" data-s="68.36" data-e="76.09">평생이란 이름으로 시작해</p>
+        <p class="line" data-s="76.09" data-e="83.54">칠백 밤 그리고 우리</p>
+        <p class="line" data-s="83.54" data-e="88.67">울고 웃던 밤이 우리를 여기까지 데려왔어</p>
+        <p class="line" data-s="88.67" data-e="92.21">이제는 반지보다 더 단단한 약속 하나</p>
+        <p class="line" data-s="92.21" data-e="95.32">아침이 와도 저녁이 와도</p>
+        <p class="line" data-s="95.32" data-e="98.91">네 손 놓지 않을게</p>
+        <p class="line" data-s="98.91" data-e="106.81">떨리는 발걸음도 괜찮아</p>
+        <p class="line side" data-s="106.81" data-e="114.03">♥ 난 항상 너만의 용강아지야 ♥</p>
+        <p class="line" data-s="114.03" data-e="118.39">칠백 번째 날보다 그다음 날보다 더</p>
+        <p class="line" data-s="118.39" data-e="121.84">같이 웃고 같이 걷자</p>
+        <p class="line" data-s="121.84" data-e="129.51">흰 드레스 손잡고 서로만 바라보며</p>
+        <p class="line" data-s="129.51" data-e="137.05">평생이란 이름으로 시작해</p>
+        <p class="line" data-s="137.05" data-e="145.05">칠백 밤 그리고 우리</p>
       </div>
     </div>
   </section>
@@ -939,6 +993,10 @@ h1{
   var userSeeking = false;
   var activeLine = null;
   var durs = TRACKS.map(function (t) { return t.dur; });
+  var metaTrack = -1, metaDur = 0; /* loadedmetadata로 읽은 현재 트랙의 실제 길이 */
+  var syncStore = loadSyncStore(); /* {트랙번호: {줄번호: 시작초}} — 싱크 보정 저장 */
+  var timelines = {};
+  var syncMode = false, corrTarget = 0, resetArmed = false, resetTimer = null, lastSaved = '', miniState = '';
 
   var artImg = $('artImg'), artNote = $('artNote'), artToggle = $('artToggle');
   var nowNo = $('nowNo'), nowMood = $('nowMood'), nowTitle = $('nowTitle'), nowDesc = $('nowDesc');
@@ -948,6 +1006,8 @@ h1{
   var muteBtn = $('muteBtn'), vol = $('vol'), volPct = $('volPct');
   var lyricsBox = $('lyricsBox'), lyrNo = $('lyrNo'), lyrTitle = $('lyrTitle'), lyrNote = $('lyrNote');
   var panelLyrics = $('panel-lyrics');
+  var miniLyrics = $('miniLyrics'), mlPrev = $('mlPrev'), mlCur = $('mlCur'), mlNext = $('mlNext');
+  var syncTools = $('syncTools'), syncModeBtn = $('syncModeBtn'), syncNowBtn = $('syncNowBtn'), syncResetBtn = $('syncResetBtn'), syncInfo = $('syncInfo');
   var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var themeBtn = $('themeBtn');
@@ -1030,13 +1090,105 @@ h1{
     lyrTitle.textContent = t.title;
     lyrNote.textContent = t.sync
       ? '재생 위치에 맞춰 지금 줄이 강조돼요. 줄을 누르면 그 부분으로 이동해요.'
-      : '이 곡은 타임스탬프 가사가 없어 전체 가사를 보여 드려요.';
+      : "1~5번은 자동 예상 싱크 (실제 음원과 차이 가능 · 줄을 누르면 그 위치로 이동, '지금 줄 맞추기'로 보정 가능)";
     Array.prototype.forEach.call(document.querySelectorAll('.lyrics'), function (el) {
       el.classList.toggle('active', +el.getAttribute('data-track') === cur);
+      el.classList.add('timed');
     });
+    buildTimeline(cur, currentDur());
+    resetArmed = false;
+    lastSaved = '';
+    if (syncMode && !t.sync) corrTarget = pickTargetAt(audio.currentTime || 0);
+    updateSyncUI();
     activeLine = null;
+    miniState = '';
     syncLyric(true);
   }
+
+  function currentDur() {
+    if (metaTrack === cur && isFinite(metaDur) && metaDur > 0) return metaDur;
+    return durs[cur] || TRACKS[cur].dur;
+  }
+
+  /* ---------- lyrics timeline ----------
+     6번: HTML에 박힌 실제 타임스탬프(data-s/data-e)를 읽기만 하고 절대 건드리지 않는다.
+     1~5번: audio.duration 기준 — 도입부(8~12초)·아웃트로(8~12초)를 빼고,
+            섹션 라벨(.sec) 사이 가사 줄들에 균등하게 예상 타임스탬프를 배치한다.
+            localStorage에 저장한 보정 줄은 그 시작 시각으로 덮어쓴다. */
+  function buildTimeline(trackIdx, dur) {
+    var lines = lyricLines(trackIdx);
+    var N = lines.length;
+    if (!N) { timelines[trackIdx] = null; return null; }
+    if (TRACKS[trackIdx].sync) {
+      var xs = [], xe = [];
+      for (var i = 0; i < N; i++) {
+        xs.push(parseFloat(lines[i].getAttribute('data-s')));
+        xe.push(parseFloat(lines[i].getAttribute('data-e')));
+      }
+      timelines[trackIdx] = { lines: lines, s: xs, e: xe, dur: dur, auto: false };
+      return timelines[trackIdx];
+    }
+    if (!isFinite(dur) || dur <= 0) dur = TRACKS[trackIdx].dur;
+    var intro = Math.min(12, Math.max(8, dur * 0.05)); /* 도입부 8~12초 */
+    var t0 = intro, t1 = Math.max(t0 + 1, dur - intro); /* 아웃트로 8~12초도 제외 */
+    var kids = Array.prototype.slice.call(lyricContainer(trackIdx).children);
+    var groups = [], g = null;
+    kids.forEach(function (el) {
+      if (el.classList.contains('sec')) { g = null; }
+      else if (el.classList.contains('line')) {
+        if (!g) { g = []; groups.push(g); }
+        g.push(el);
+      }
+    });
+    groups = groups.filter(function (x) { return x.length; });
+    if (!groups.length) groups = [lines];
+    var GAP = 0.8; /* 섹션 사이 간주(숨 고르기) 몫 — 한 줄 길이의 80% */
+    var unit = (t1 - t0) / (N + GAP * Math.max(0, groups.length - 1));
+    var bs = [], be = [], tt = t0;
+    groups.forEach(function (grp, gi) {
+      grp.forEach(function (el) { bs.push(tt); be.push(tt + unit); tt += unit; });
+      if (gi < groups.length - 1) tt += GAP * unit;
+    });
+    var ov = syncStore[trackIdx] || {};
+    var s = [], e = [];
+    for (var k = 0; k < N; k++) {
+      var hasOv = Object.prototype.hasOwnProperty.call(ov, '' + k) && isFinite(+ov['' + k]);
+      s.push(hasOv ? Math.max(0, +ov['' + k]) : bs[k]);
+    }
+    for (k = 0; k < N; k++) {
+      if (k === N - 1) e.push(Math.max(s[k], be[k]));
+      else e.push(s[k + 1] > s[k] ? s[k + 1] : s[k]);
+    }
+    for (k = 0; k < N; k++) {
+      var isFixed = Object.prototype.hasOwnProperty.call(ov, '' + k) && isFinite(+ov['' + k]);
+      lines[k].setAttribute('data-s', s[k].toFixed(2));
+      lines[k].setAttribute('data-e', e[k].toFixed(2));
+      lines[k].classList.toggle('fixed', isFixed);
+      if (isFixed) lines[k].setAttribute('data-fix', '✓ ' + fmt(+ov['' + k]));
+      else lines[k].removeAttribute('data-fix');
+    }
+    timelines[trackIdx] = { lines: lines, s: s, e: e, dur: dur, auto: true };
+    return timelines[trackIdx];
+  }
+
+  function lyricContainer(trackIdx) {
+    return lyricsBox.querySelector('.lyrics[data-track="' + trackIdx + '"]');
+  }
+  function lyricLines(trackIdx) {
+    var c = lyricContainer(trackIdx);
+    return c ? Array.prototype.slice.call(c.querySelectorAll('.line')) : [];
+  }
+  function lineText(el) {
+    if (!el) return '';
+    var full = el.textContent.replace(/\s+/g, ' ').trim();
+    var who = el.querySelector('.who');
+    if (who) {
+      var w = who.textContent.trim();
+      if (w && full.indexOf(w) === 0) return w + ' ' + full.slice(w.length).trim();
+    }
+    return full;
+  }
+  function shorten(s, n) { return s.length > n ? s.slice(0, n) + '…' : s; }
 
   function syncPlayState() {
     var playing = !audio.paused && !audio.ended;
@@ -1137,12 +1289,19 @@ h1{
   audio.addEventListener('loadedmetadata', function () {
     if (isFinite(audio.duration) && audio.duration > 0) {
       durs[cur] = audio.duration;
+      metaTrack = cur; metaDur = audio.duration;
       durTime.textContent = fmt(audio.duration);
       seek.max = audio.duration;
       var d = rows[cur] && rows[cur].querySelector('.row-dur');
       if (d) d.textContent = fmt(audio.duration);
+      var tlNow = timelines[cur];
+      if (!TRACKS[cur].sync && tlNow && Math.abs(tlNow.dur - audio.duration) > 0.2) {
+        buildTimeline(cur, audio.duration);
+        updateSyncUI();
+      }
     }
     updateSeekUI();
+    syncLyric(true);
   });
   audio.addEventListener('timeupdate', function () {
     if (!userSeeking) seek.value = audio.currentTime;
@@ -1219,17 +1378,16 @@ h1{
     });
   });
 
-  /* ---------- lyrics sync (track 6) ---------- */
+  /* ---------- lyrics sync (1~5번 자동 예상 / 6번 실제 타임스탬프) ---------- */
   function syncLyric(force) {
-    if (!TRACKS[cur].sync) return;
+    var tl = timelines[cur];
+    if (!tl) { updateMini(null, -1, 0); return; }
     var box = lyricsBox;
-    var lines = box.querySelectorAll('.lyrics.active .line');
     var t = audio.currentTime || 0;
-    var found = null;
+    var found = null, foundIdx = -1;
+    var lines = tl.lines;
     for (var i = 0; i < lines.length; i++) {
-      var s = parseFloat(lines[i].getAttribute('data-s'));
-      var e = parseFloat(lines[i].getAttribute('data-e'));
-      if (t >= s && t < e) { found = lines[i]; break; }
+      if (t >= tl.s[i] && t < tl.e[i]) { found = lines[i]; foundIdx = i; break; }
     }
     if (found !== activeLine || force) {
       if (activeLine) activeLine.classList.remove('active');
@@ -1246,12 +1404,130 @@ h1{
         }
       }
     }
+    updateMini(tl, foundIdx, t);
   }
+
+  /* 메인 화면 미니 가사 바: 이전 줄 · 현재 줄(없으면 다가올 줄) · 다음 줄 */
+  function updateMini(tl, activeIdx, t) {
+    if (!tl) { mlPrev.textContent = '\u00A0'; mlCur.textContent = '\u00A0'; mlNext.textContent = '\u00A0'; return; }
+    var N = tl.lines.length, focus = activeIdx, isActive = activeIdx >= 0;
+    if (focus < 0) {
+      focus = N - 1;
+      for (var i = 0; i < N; i++) { if (tl.s[i] > t) { focus = i; break; } }
+    }
+    var key = cur + ':' + focus + ':' + (isActive ? 1 : 0);
+    if (key === miniState) return;
+    miniState = key;
+    mlPrev.textContent = focus > 0 ? lineText(tl.lines[focus - 1]) : '\u00A0';
+    mlCur.textContent = lineText(tl.lines[focus]);
+    mlNext.textContent = focus < N - 1 ? lineText(tl.lines[focus + 1]) : '\u00A0';
+    mlCur.classList.toggle('upcoming', !isActive);
+  }
+  miniLyrics.addEventListener('click', function () {
+    activateTab('tab-lyrics');
+    if (panelLyrics.scrollIntoView) {
+      try { panelLyrics.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); }
+      catch (e) { panelLyrics.scrollIntoView(); }
+    }
+  });
+
+  /* ---------- 싱크 보정(localStorage 저장) ---------- */
+  function loadSyncStore() {
+    try {
+      var o = JSON.parse(localStorage.getItem('album-lyric-sync-v1') || '{}');
+      return (o && typeof o === 'object') ? o : {};
+    } catch (e) { return {}; }
+  }
+  function saveSyncStore() {
+    try { localStorage.setItem('album-lyric-sync-v1', JSON.stringify(syncStore)); } catch (e) {}
+  }
+  function pickTargetAt(t) {
+    var tl = timelines[cur];
+    if (!tl) return 0;
+    for (var i = 0; i < tl.lines.length; i++) {
+      if (t < tl.e[i]) return i;
+    }
+    return tl.lines.length - 1;
+  }
+  function updateSyncUI() {
+    var exact = !!TRACKS[cur].sync;
+    var tl = timelines[cur];
+    syncTools.hidden = exact;
+    lyricsBox.classList.toggle('sync-on', syncMode && !exact);
+    if (exact) return; /* 6번은 실제 타임스탬프 — 보정 도구를 띄우지 않고 건드리지 않는다 */
+    var ov = syncStore[cur] || {};
+    var ovCount = Object.keys(ov).length;
+    if (tl && syncMode) corrTarget = Math.max(0, Math.min(tl.lines.length - 1, corrTarget));
+    syncModeBtn.setAttribute('aria-pressed', syncMode ? 'true' : 'false');
+    syncModeBtn.classList.toggle('on', syncMode);
+    syncModeBtn.textContent = syncMode ? '싱크 보정 모드 · 켜짐' : '싱크 보정 모드';
+    syncNowBtn.hidden = !(syncMode && tl);
+    syncResetBtn.hidden = !(syncMode || ovCount > 0);
+    syncResetBtn.textContent = resetArmed ? '한 번 더 누르면 초기화' : '초기화';
+    syncResetBtn.classList.toggle('armed', resetArmed);
+    if (tl) tl.lines.forEach(function (el, i) { el.classList.toggle('target', syncMode && i === corrTarget); });
+    if (syncMode && tl) {
+      syncInfo.textContent = (lastSaved ? lastSaved + ' · ' : '') + '지금 맞출 줄 ' + (corrTarget + 1) + '/' + tl.lines.length + ' "' + shorten(lineText(tl.lines[corrTarget]), 20) + '"';
+      syncInfo.hidden = false;
+    } else if (ovCount > 0) {
+      syncInfo.textContent = '저장된 보정 ' + ovCount + '줄 (자동 예상 싱크에 덮어씀) · 초기화하면 자동 예상으로 돌아가요';
+      syncInfo.hidden = false;
+    } else {
+      syncInfo.textContent = '';
+      syncInfo.hidden = true;
+    }
+  }
+  syncModeBtn.addEventListener('click', function () {
+    syncMode = !syncMode;
+    resetArmed = false; lastSaved = '';
+    if (syncMode) corrTarget = pickTargetAt(audio.currentTime || 0);
+    updateSyncUI();
+  });
+  syncNowBtn.addEventListener('click', function () {
+    if (!syncMode || TRACKS[cur].sync) return;
+    var tl = timelines[cur];
+    if (!tl) return;
+    var idx = Math.max(0, Math.min(tl.lines.length - 1, corrTarget));
+    var t = Math.round(Math.max(0, audio.currentTime || 0) * 100) / 100;
+    var ov = syncStore[cur] || (syncStore[cur] = {});
+    ov['' + idx] = t;
+    saveSyncStore();
+    buildTimeline(cur, tl.dur);
+    lastSaved = '✓ ' + (idx + 1) + '번 줄 ' + fmt(t) + ' 저장';
+    if (idx < tl.lines.length - 1) corrTarget = idx + 1;
+    updateSyncUI();
+    syncLyric(true);
+  });
+  syncResetBtn.addEventListener('click', function () {
+    if (TRACKS[cur].sync) return;
+    if (!resetArmed) {
+      resetArmed = true;
+      if (resetTimer) clearTimeout(resetTimer);
+      resetTimer = setTimeout(function () { resetArmed = false; updateSyncUI(); }, 3000);
+      updateSyncUI();
+      return;
+    }
+    resetArmed = false;
+    if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+    if (syncStore[cur]) { delete syncStore[cur]; saveSyncStore(); }
+    var tl = timelines[cur];
+    buildTimeline(cur, tl ? tl.dur : currentDur());
+    lastSaved = '자동 예상 싱크로 되돌렸어요';
+    corrTarget = pickTargetAt(audio.currentTime || 0);
+    updateSyncUI();
+    syncLyric(true);
+  });
+
   lyricsBox.addEventListener('click', function (e) {
     var line = e.target.closest ? e.target.closest('.line') : null;
-    if (!line || !TRACKS[cur].sync) return;
+    if (!line) return;
     var s = parseFloat(line.getAttribute('data-s'));
     if (!isFinite(s)) return;
+    if (syncMode && !TRACKS[cur].sync) {
+      var tl = timelines[cur];
+      var idx = tl ? tl.lines.indexOf(line) : -1;
+      if (idx >= 0) { corrTarget = idx; lastSaved = ''; updateSyncUI(); }
+    }
     try { audio.currentTime = s + 0.01; } catch (err) {}
     updateSeekUI();
     syncLyric(true);
