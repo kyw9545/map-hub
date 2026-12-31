@@ -1,0 +1,1351 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f1e4" id="metaTheme">
+<title>다음 장 — 용우 &amp; 민정</title>
+<meta name="description" content="용우 &amp; 민정의 6곡 미니 앨범 「다음 장」 — 2026의 마지막 밤에서 2027의 첫 아침으로.">
+<meta property="og:title" content="다음 장 — 용우 &amp; 민정">
+<meta property="og:description" content="2026의 마지막 밤을 넘겨, 2027의 첫 아침을 펼치는 여섯 곡.">
+<meta property="og:image" content="https://kyw9545.github.io/map-hub/album/art/cover.png">
+<meta property="og:type" content="music.album">
+<link rel="icon" type="image/png" href="./art/cover.png">
+<link rel="apple-touch-icon" href="./art/cover.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f1e4;
+  --card:#fffdf7;
+  --ink:#33291f;
+  --soft:#6a5744;
+  --line:#e3d5bf;
+  --accent:#8f4426;
+  --accent-ink:#fff9f1;
+  --accent-soft:#f7e7d8;
+  --gold:#8a6424;
+  --shadow:0 10px 30px rgba(90,66,40,.10), 0 2px 6px rgba(90,66,40,.06);
+  --grain-op:.35;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#1c1712;
+  --card:#2a221b;
+  --ink:#f4ebdb;
+  --soft:#cdbca7;
+  --line:#45382c;
+  --accent:#edaa7c;
+  --accent-ink:#2b1708;
+  --accent-soft:#3d2e21;
+  --gold:#dcb56c;
+  --shadow:0 10px 30px rgba(0,0,0,.35), 0 2px 6px rgba(0,0,0,.25);
+  --grain-op:.22;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Gowun Dodum','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+  -webkit-font-smoothing:antialiased;
+  transition:background .25s ease,color .25s ease;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:var(--grain-op);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.wrap{position:relative; z-index:1; max-width:940px; margin:0 auto; padding:18px 16px 56px}
+img{display:block; max-width:100%}
+button{font-family:inherit}
+:focus-visible{outline:2.5px solid var(--accent); outline-offset:2px}
+
+/* ---------- header ---------- */
+.hero{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:6px 2px 0}
+.kicker{
+  margin:0 0 6px;
+  font-family:'Gaegu','Gowun Dodum',sans-serif;
+  font-size:1.22rem; font-weight:700; letter-spacing:.04em;
+  color:var(--gold);
+}
+h1{
+  margin:0;
+  font-family:'Gowun Batang','Apple SD Gothic Neo',serif;
+  font-weight:700;
+  font-size:clamp(2.45rem, 11vw, 3.9rem);
+  line-height:1.05;
+  letter-spacing:-.01em;
+  color:var(--ink);
+}
+.artist{margin:6px 0 0; font-family:'Gowun Batang',serif; font-size:1.18rem; color:var(--accent); letter-spacing:.04em}
+.lede{margin:8px 0 0; color:var(--soft); font-size:.95rem; max-width:34rem}
+.theme-btn{
+  flex:0 0 auto;
+  width:44px; height:44px; border-radius:50%;
+  border:1.5px solid var(--line); background:var(--card); color:var(--ink);
+  display:grid; place-items:center; cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.theme-btn:hover{border-color:var(--accent)}
+.theme-btn svg{width:20px; height:20px}
+.theme-btn .moon{display:none}
+.theme-btn .sun{display:block}
+:root[data-theme="dark"] .theme-btn .moon{display:block}
+:root[data-theme="dark"] .theme-btn .sun{display:none}
+
+/* ---------- player card ---------- */
+.player{
+  margin-top:14px;
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:24px;
+  padding:16px;
+  box-shadow:var(--shadow);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:14px;
+  transition:background .25s ease,border-color .25s ease;
+}
+.art-frame{
+  position:relative;
+  width:100%; max-width:min(60vw, 236px); margin:0 auto;
+  aspect-ratio:1/1;
+  border-radius:18px;
+  overflow:hidden;
+  border:1.5px solid var(--line);
+  background:var(--accent-soft);
+}
+.art-frame img{width:100%; height:100%; object-fit:cover; transition:opacity .3s ease}
+.art-frame img.fade{opacity:0}
+.art-bar{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; max-width:min(60vw, 236px); margin-left:auto; margin-right:auto}
+.art-note{font-family:'Gaegu',sans-serif; font-weight:700; font-size:1rem; color:var(--gold); letter-spacing:.05em}
+.text-btn{
+  border:0; background:none; padding:8px 4px; min-height:36px;
+  color:var(--accent); font-size:.84rem; cursor:pointer; text-decoration:underline; text-underline-offset:3px;
+}
+.text-btn:hover{color:var(--ink)}
+.now-col{display:flex; flex-direction:column; min-width:0}
+.now-kicker{margin:0; font-family:'Gaegu',sans-serif; font-size:1.04rem; font-weight:700; color:var(--accent); letter-spacing:.03em; display:flex; flex-wrap:wrap; gap:6px; align-items:baseline}
+.now-kicker .dot{color:var(--soft)}
+#nowMood{color:var(--gold)}
+.now-col h2{margin:2px 0 0; font-family:'Gowun Batang',serif; font-size:clamp(1.5rem,5.4vw,2rem); line-height:1.25; font-weight:700}
+.now-desc{margin:6px 0 0; color:var(--soft); font-size:.92rem}
+
+.seek-wrap{margin-top:8px}
+.range{
+  -webkit-appearance:none; appearance:none;
+  display:block; width:100%; height:32px; margin:0;
+  background:transparent; cursor:pointer;
+  --p:0%;
+}
+.range::-webkit-slider-runnable-track{
+  height:7px; border-radius:999px;
+  background:linear-gradient(90deg, var(--accent) 0, var(--accent) var(--p), var(--line) var(--p), var(--line) 100%);
+}
+.range::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:20px; height:20px; margin-top:-6.5px;
+  border-radius:50%; background:var(--accent);
+  border:3px solid var(--card);
+  box-shadow:0 1px 4px rgba(60,40,20,.32);
+}
+.range::-moz-range-track{height:7px; border-radius:999px; background:var(--line)}
+.range::-moz-range-progress{height:7px; border-radius:999px; background:var(--accent)}
+.range::-moz-range-thumb{width:15px; height:15px; border-radius:50%; background:var(--accent); border:3px solid var(--card); box-shadow:0 1px 4px rgba(60,40,20,.32)}
+.range:focus-visible{outline:none}
+.range:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--accent)}
+.range:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px var(--card), 0 0 0 5px var(--accent)}
+.times{display:flex; justify-content:space-between; font-size:.82rem; color:var(--soft); font-variant-numeric:tabular-nums; margin-top:-4px}
+
+.controls{display:flex; align-items:center; justify-content:space-between; gap:6px; margin-top:10px}
+.icon-btn{
+  position:relative;
+  flex:0 0 auto;
+  width:46px; height:46px; border-radius:50%;
+  border:0; background:none; color:var(--ink);
+  display:grid; place-items:center; cursor:pointer;
+  transition:background .18s,color .18s;
+}
+.icon-btn:hover{background:var(--accent-soft)}
+.icon-btn svg{width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.icon-btn.on{color:var(--accent); background:var(--accent-soft)}
+.icon-btn .one-badge{
+  display:none;
+  position:absolute; right:7px; bottom:7px;
+  width:15px; height:15px; border-radius:50%;
+  background:var(--accent); color:var(--accent-ink);
+  font-family:'Gaegu',sans-serif; font-size:.72rem; font-weight:700; line-height:15px; text-align:center;
+}
+#repeatBtn[data-mode="one"] .one-badge{display:block}
+#repeatBtn[data-mode="one"] svg{display:none}
+#repeatBtn[data-mode="one"]::before{
+  content:""; width:22px; height:22px;
+  background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4'/%3E%3Cpath d='M3 11v-1a4 4 0 0 1 4-4h14'/%3E%3Cpath d='M7 22l-4-4 4-4'/%3E%3Cpath d='M21 13v1a4 4 0 0 1-4 4H3'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 2l4 4-4 4'/%3E%3Cpath d='M3 11v-1a4 4 0 0 1 4-4h14'/%3E%3Cpath d='M7 22l-4-4 4-4'/%3E%3Cpath d='M21 13v1a4 4 0 0 1-4 4H3'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.play-btn{
+  flex:0 0 auto;
+  width:62px; height:62px; border-radius:50%;
+  border:0; background:var(--accent); color:var(--accent-ink);
+  display:grid; place-items:center; cursor:pointer;
+  box-shadow:0 4px 12px rgba(110,55,25,.28);
+  transition:transform .12s ease, background .2s;
+}
+:root[data-theme="dark"] .play-btn{box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.play-btn:hover{transform:scale(1.04)}
+.play-btn:active{transform:scale(.97)}
+.play-btn svg{width:26px; height:26px; fill:currentColor; stroke:none}
+.play-btn .i-pause{display:none}
+.play-btn.playing .i-play{display:none}
+.play-btn.playing .i-pause{display:block}
+.mode-line{margin:8px 0 0; text-align:center; font-size:.8rem; color:var(--soft); min-height:1.4em}
+
+.vol-row{display:flex; align-items:center; gap:8px; margin-top:8px}
+.mute-btn{
+  width:40px; height:40px; border:0; border-radius:50%; background:none; color:var(--soft);
+  display:grid; place-items:center; cursor:pointer; flex:0 0 auto;
+}
+.mute-btn:hover{background:var(--accent-soft); color:var(--ink)}
+.mute-btn svg{width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
+.mute-btn .wave{display:block}
+.mute-btn .cross{display:none}
+.mute-btn.muted .wave{display:none}
+.mute-btn.muted .cross{display:block}
+.vol-range{height:26px; flex:1 1 auto; min-width:0}
+.vol-range::-webkit-slider-runnable-track{height:5px}
+.vol-range::-webkit-slider-thumb{width:16px; height:16px; margin-top:-5.5px}
+.vol-range::-moz-range-track,.vol-range::-moz-range-progress{height:5px}
+.vol-range::-moz-range-thumb{width:11px; height:11px}
+.vol-pct{flex:0 0 3em; text-align:right; font-size:.8rem; color:var(--soft); font-variant-numeric:tabular-nums}
+.hint{margin:8px 0 0; font-size:.76rem; color:var(--soft); text-align:center}
+
+/* ---------- tabs ---------- */
+.tabs{display:flex; gap:2px; margin:24px 0 12px; border-bottom:1.5px solid var(--line); overflow-x:auto; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:1 0 auto;
+  border:0; background:none; padding:12px 12px; min-height:46px;
+  font-size:.98rem; color:var(--soft); cursor:pointer;
+  border-bottom:2.5px solid transparent; margin-bottom:-1.5px;
+  white-space:nowrap;
+  transition:color .18s,border-color .18s;
+}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--accent); border-bottom-color:var(--accent)}
+
+.panel{
+  background:var(--card);
+  border:1.5px solid var(--line);
+  border-radius:22px;
+  padding:12px;
+  transition:background .25s ease,border-color .25s ease;
+}
+.panel[hidden]{display:none}
+.panel-lead{margin:4px 6px 8px; font-size:.84rem; color:var(--soft)}
+
+/* playlist */
+.pl{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.row{
+  width:100%;
+  display:grid;
+  grid-template-columns:2.1rem 48px minmax(0,1fr) auto;
+  align-items:center;
+  gap:10px;
+  padding:9px 10px;
+  border:0;
+  border-radius:14px;
+  background:none;
+  color:inherit;
+  text-align:left;
+  cursor:pointer;
+  transition:background .18s;
+}
+.row:hover{background:var(--accent-soft)}
+.row.current{background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent)}
+.row-no{font-family:'Gaegu',sans-serif; font-weight:700; font-size:1.12rem; color:var(--gold); text-align:center; line-height:1}
+.row.current .row-no{color:var(--accent)}
+.row-thumb{width:48px; height:48px; border-radius:10px; object-fit:cover; border:1px solid var(--line)}
+.row-main{min-width:0; display:flex; flex-direction:column; gap:1px}
+.row-title{font-family:'Gowun Batang',serif; font-weight:700; font-size:1.02rem; line-height:1.35; display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.row.current .row-title{color:var(--accent)}
+.now-badge{
+  display:none;
+  font-family:'Gaegu',sans-serif; font-weight:700; font-size:.78rem; line-height:1;
+  padding:3px 6px 4px; border-radius:999px;
+  background:var(--accent); color:var(--accent-ink);
+  white-space:nowrap;
+}
+.row.playing .now-badge{display:inline-block}
+.row-desc{font-size:.8rem; color:var(--soft); line-height:1.45}
+.row-dur{font-size:.82rem; color:var(--soft); font-variant-numeric:tabular-nums; white-space:nowrap; padding-left:2px}
+
+/* lyrics */
+.lyrics-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px; padding:4px 6px 10px; border-bottom:1px dashed var(--line)}
+.lyrics-no{font-family:'Gaegu',sans-serif; font-weight:700; font-size:1.02rem; color:var(--gold); letter-spacing:.04em}
+.lyrics-head h3{margin:0; font-family:'Gowun Batang',serif; font-size:1.25rem; font-weight:700; color:var(--accent)}
+.lyr-note{margin:0; flex-basis:100%; font-size:.8rem; color:var(--soft)}
+.lyrics-box{
+  position:relative;
+  max-height:440px;
+  overflow-y:auto;
+  padding:10px 4px 18px;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  scrollbar-color:var(--line) transparent;
+}
+.lyrics{display:none}
+.lyrics.active{display:block}
+.sec{
+  margin:16px 6px 3px;
+  font-family:'Gaegu',sans-serif; font-weight:700; font-size:1.02rem;
+  color:var(--accent); letter-spacing:.03em;
+}
+.sec:first-child{margin-top:4px}
+.line{
+  margin:0;
+  padding:4px 8px;
+  border-radius:9px;
+  font-family:'Gowun Batang',serif;
+  font-size:1.05rem; line-height:1.72;
+  color:var(--ink);
+  transition:background .25s ease,color .25s ease;
+}
+.line .who{
+  display:inline-block;
+  font-family:'Gaegu',sans-serif; font-weight:700; font-size:.95rem;
+  color:var(--accent); margin-right:5px;
+}
+.lyrics.timed .line{cursor:pointer; padding:5px 10px}
+.lyrics.timed .line:hover{background:var(--accent-soft)}
+.line.active{background:var(--accent-soft); color:var(--accent); font-weight:700}
+.line.side{font-family:'Gaegu',sans-serif; font-size:1.08rem; font-weight:700; color:var(--gold)}
+.line.side.active{color:var(--accent)}
+
+/* downloads */
+.dl-group{margin:4px 4px 12px}
+.dl-group h3{margin:8px 4px 6px; font-family:'Gowun Batang',serif; font-size:1.05rem; color:var(--ink)}
+.dl-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px}
+.dl-item{
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:9px 10px; border-radius:12px;
+}
+.dl-item:hover{background:var(--accent-soft)}
+.dl-name{min-width:0; display:flex; flex-direction:column}
+.dl-name b{font-weight:400; font-size:.93rem; line-height:1.4}
+.dl-name small{font-size:.76rem; color:var(--soft)}
+.dl-btn{
+  flex:0 0 auto;
+  display:inline-block;
+  padding:8px 14px; min-height:38px; line-height:1.4;
+  border-radius:999px; border:1.5px solid var(--accent);
+  color:var(--accent); text-decoration:none; font-size:.83rem;
+  transition:background .18s,color .18s;
+}
+.dl-btn:hover{background:var(--accent); color:var(--accent-ink)}
+
+.foot{margin-top:26px; text-align:center; color:var(--soft); font-size:.82rem}
+.foot p{margin:2px 0}
+.foot .tiny{font-size:.76rem; max-width:34rem; margin:6px auto 0}
+
+@media (min-width:760px){
+  .wrap{padding:34px 24px 64px}
+  .player{grid-template-columns:280px minmax(0,1fr); padding:22px; gap:24px; align-items:start}
+  .art-frame,.art-bar{max-width:none}
+  .now-col{padding-top:2px}
+  .controls{gap:10px}
+  .panel{padding:14px}
+}
+@media (max-width:380px){
+  .row{grid-template-columns:1.8rem 42px minmax(0,1fr) auto; gap:8px; padding:8px 8px}
+  .row-thumb{width:42px; height:42px}
+  .icon-btn{width:44px; height:44px}
+  .play-btn{width:58px; height:58px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important; scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div>
+      <p class="kicker">2026 → 2027 · 6 TRACKS</p>
+      <h1>다음 장</h1>
+      <p class="artist">용우 &amp; 민정</p>
+      <p class="lede">2026의 마지막 밤을 넘겨, 2027의 첫 아침을 펼치는 여섯 곡.</p>
+    </div>
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="다크 모드로 전환" title="라이트 / 다크">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+    </button>
+  </header>
+
+  <section class="player" aria-label="앨범 플레이어">
+    <div class="art-col">
+      <div class="art-frame">
+        <img id="artImg" src="./art/track1.png" alt="1번 트랙 「우리의 다음 장」 아트" width="1024" height="1024">
+      </div>
+      <div class="art-bar">
+        <span class="art-note" id="artNote">TRACK 01 ART</span>
+        <button id="artToggle" type="button" class="text-btn">앨범 커버 보기</button>
+      </div>
+    </div>
+
+    <div class="now-col">
+      <p class="now-kicker"><span id="nowNo">TRACK 01</span><span class="dot">·</span><span id="nowMood">밝은 어쿠스틱 팝 듀엣</span></p>
+      <h2 id="nowTitle">우리의 다음 장</h2>
+      <p class="now-desc" id="nowDesc">달력의 마지막 장을 넘기고, 여행 가방과 지도를 펼쳐 든 두 사람의 첫 설렘.</p>
+
+      <div class="seek-wrap">
+        <input id="seek" class="range" type="range" min="0" max="206.184" step="0.1" value="0" aria-label="재생 위치">
+        <div class="times"><span id="curTime">0:00</span><span id="durTime">3:26</span></div>
+      </div>
+
+      <div class="controls">
+        <button id="shuffleBtn" type="button" class="icon-btn" aria-label="랜덤 재생" aria-pressed="false" title="랜덤 재생">
+          <svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="M15 15l6 6"/><path d="M4 4l5 5"/></svg>
+        </button>
+        <button id="prevBtn" type="button" class="icon-btn" aria-label="이전 곡" title="이전 곡">
+          <svg viewBox="0 0 24 24"><path d="M5 5v14" fill="none"/><path d="M19 5.5v13a.6.6 0 0 1-.94.5L8.4 12.5a.6.6 0 0 1 0-1L18.06 5a.6.6 0 0 1 .94.5z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="playBtn" type="button" class="play-btn" aria-label="재생" title="재생 / 일시정지">
+          <svg class="i-play" viewBox="0 0 24 24"><path d="M7.2 4.8v14.4a.7.7 0 0 0 1.07.6l11.6-7.2a.7.7 0 0 0 0-1.2L8.27 4.2a.7.7 0 0 0-1.07.6z"/></svg>
+          <svg class="i-pause" viewBox="0 0 24 24"><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.2"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.2"/></svg>
+        </button>
+        <button id="nextBtn" type="button" class="icon-btn" aria-label="다음 곡" title="다음 곡">
+          <svg viewBox="0 0 24 24"><path d="M19 5v14" fill="none"/><path d="M5 5.5v13a.6.6 0 0 0 .94.5l9.66-6.5a.6.6 0 0 0 0-1L5.94 5a.6.6 0 0 0-.94.5z" fill="currentColor" stroke="none"/></svg>
+        </button>
+        <button id="repeatBtn" type="button" class="icon-btn" aria-label="반복 설정" data-mode="off" title="반복">
+          <svg viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+          <span class="one-badge" aria-hidden="true">1</span>
+        </button>
+      </div>
+      <p class="mode-line" id="modeLine">순차 재생 · 반복 없음</p>
+
+      <div class="vol-row">
+        <button id="muteBtn" type="button" class="mute-btn" aria-label="음소거" aria-pressed="false" title="음소거">
+          <svg viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4a.8.8 0 0 1-.8-.8v-3.4a.8.8 0 0 1 .8-.8z"/><path class="wave" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.4a8 8 0 0 1 0 11.2"/><path class="cross" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+        </button>
+        <input id="vol" class="range vol-range" type="range" min="0" max="100" step="1" value="100" aria-label="볼륨">
+        <span class="vol-pct" id="volPct">100%</span>
+      </div>
+      <p class="hint">Space 재생·정지 · ← → 5초 이동 · ↑ ↓ 볼륨</p>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="앨범 내용">
+    <button class="tab" id="tab-list" type="button" role="tab" aria-selected="true" aria-controls="panel-list">플레이리스트</button>
+    <button class="tab" id="tab-lyrics" type="button" role="tab" aria-selected="false" aria-controls="panel-lyrics" tabindex="-1">가사</button>
+    <button class="tab" id="tab-dl" type="button" role="tab" aria-selected="false" aria-controls="panel-dl" tabindex="-1">다운로드</button>
+  </nav>
+
+  <section class="panel" id="panel-list" role="tabpanel" aria-labelledby="tab-list">
+    <p class="panel-lead">곡을 누르면 바로 재생돼요. 길이는 재생을 시작하면 오디오에서 다시 읽어 와요.</p>
+    <ol class="pl" id="playlist">
+      <li>
+        <button class="row" type="button" data-i="0" aria-current="true">
+          <span class="row-no">01</span>
+          <img class="row-thumb" src="./art/track1.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">우리의 다음 장 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">달력의 마지막 장을 넘기고, 여행 가방과 지도를 펼쳐 든 두 사람의 첫 설렘.</span>
+          </span>
+          <span class="row-dur">3:26</span>
+        </button>
+      </li>
+      <li>
+        <button class="row" type="button" data-i="1" aria-current="false">
+          <span class="row-no">02</span>
+          <img class="row-thumb" src="./art/track2.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">문을 열어 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">빛나는 문을 두 손으로 활짝 — 새로운 아침을 향한 신나는 인사.</span>
+          </span>
+          <span class="row-dur">3:09</span>
+        </button>
+      </li>
+      <li>
+        <button class="row" type="button" data-i="2" aria-current="false">
+          <span class="row-no">03</span>
+          <img class="row-thumb" src="./art/track3.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">새벽의 페이지 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">새벽 창가에 앉아 책장을 넘기며, 번져 오는 첫 빛을 기다리는 시간.</span>
+          </span>
+          <span class="row-dur">3:30</span>
+        </button>
+      </li>
+      <li>
+        <button class="row" type="button" data-i="3" aria-current="false">
+          <span class="row-no">04</span>
+          <img class="row-thumb" src="./art/track4.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">행복만 줄게 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">피아노 곁과 커피 두 잔, 은근하고 다정하게 건네는 &#x27;행복만 줄게&#x27;라는 다짐.</span>
+          </span>
+          <span class="row-dur">4:15</span>
+        </button>
+      </li>
+      <li>
+        <button class="row" type="button" data-i="4" aria-current="false">
+          <span class="row-no">05</span>
+          <img class="row-thumb" src="./art/track5.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">새로운 하늘 아래 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">별과 오로라가 흐르는 언덕 위, 두 사람 앞에 펼쳐지는 새로운 하늘.</span>
+          </span>
+          <span class="row-dur">3:35</span>
+        </button>
+      </li>
+      <li>
+        <button class="row" type="button" data-i="5" aria-current="false">
+          <span class="row-no">06</span>
+          <img class="row-thumb" src="./art/track6.png" alt="" width="48" height="48" loading="lazy">
+          <span class="row-main">
+            <span class="row-title">700일의 우리 <span class="now-badge">재생 중</span></span>
+            <span class="row-desc">꽃밭 아치 아래 반지 상자를 열고, 순심·흰코·그레이와 함께 맞는 700일의 노래.</span>
+          </span>
+          <span class="row-dur">2:42</span>
+        </button>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel" id="panel-lyrics" role="tabpanel" aria-labelledby="tab-lyrics" hidden>
+    <div class="lyrics-head">
+      <span class="lyrics-no" id="lyrNo">TRACK 01</span>
+      <h3 id="lyrTitle">우리의 다음 장</h3>
+      <p class="lyr-note" id="lyrNote">이 곡은 타임스탬프 가사가 없어 전체 가사를 보여 드려요.</p>
+    </div>
+    <div class="lyrics-box" id="lyricsBox">
+      <div class="lyrics" data-track="0">
+        <p class="sec">1절 · 여성</p>
+        <p class="line">달력의 마지막 장을 보다가</p>
+        <p class="line">괜히 한참을 멈춰 서 있었어</p>
+        <p class="line">함께 웃던 날들이 이렇게 많은데</p>
+        <p class="line">왜 내일 앞에선 떨리는 걸까</p>
+        <p class="sec">1절 · 남성</p>
+        <p class="line">창가에 놓인 작은 여행 가방</p>
+        <p class="line">아직 펴 보지 못한 지도 한 장</p>
+        <p class="line">너와 가고 싶은 곳은 많은데</p>
+        <p class="line">잘해 낼 수 있을까 나도 그래</p>
+        <p class="sec">프리코러스 · 함께</p>
+        <p class="line"><span class="who">여</span>모르는 내일이 조금 겁나도</p>
+        <p class="line"><span class="who">남</span>네 손을 잡으면 웃게 되니까</p>
+        <p class="line"><span class="who">함께</span>하나씩 우리만의 속도로</p>
+        <p class="line">새로운 아침을 맞이하자</p>
+        <p class="sec">후렴 · 함께</p>
+        <p class="line">우리의 다음 장을 펼쳐</p>
+        <p class="line">조금 서툰 글씨여도 좋아</p>
+        <p class="line">설렘과 걱정을 나란히 놓고</p>
+        <p class="line">한 줄씩 채워 가는 거야</p>
+        <p class="line">우리의 다음 장을 펼쳐</p>
+        <p class="line">새로운 아침이 오면</p>
+        <p class="line">완벽하지 않아도 웃을 수 있게</p>
+        <p class="line">네 옆에서 눈을 뜰게</p>
+        <p class="sec">2절 · 여성</p>
+        <p class="line">서로 다른 하루를 보내다</p>
+        <p class="line">같은 불빛 아래 돌아오는 일</p>
+        <p class="line">당연해질 만큼 가까워져도</p>
+        <p class="line">고맙단 말은 잊지 않을게</p>
+        <p class="sec">2절 · 남성</p>
+        <p class="line">낯선 창밖에 아침이 오면</p>
+        <p class="line">제일 먼저 네게 보여 줄게</p>
+        <p class="line">가끔은 길을 잃을지 몰라도</p>
+        <p class="line">천천히 같이 찾아보자</p>
+        <p class="sec">브리지 · 번갈아</p>
+        <p class="line"><span class="who">여</span>걱정이 없는 건 아니야</p>
+        <p class="line"><span class="who">남</span>나도 아직은 잘 모르지만</p>
+        <p class="line"><span class="who">여</span>모르는 내일 한가운데</p>
+        <p class="line"><span class="who">함께</span>네가 있다는 건 알아</p>
+        <p class="sec">마지막 후렴 · 함께</p>
+        <p class="line">우리의 다음 장을 펼쳐</p>
+        <p class="line">처음 보는 날들 속에서도</p>
+        <p class="line">기쁜 일 어려운 일 그 사이마다</p>
+        <p class="line">서로의 이름을 불러 줄게</p>
+        <p class="line">우리의 다음 장을 펼쳐</p>
+        <p class="line">마지막 밤이 지나면</p>
+        <p class="line">두근거리는 이 마음 그대로</p>
+        <p class="line">우리 함께 걸어가자</p>
+      </div>
+      <div class="lyrics" data-track="1">
+        <p class="sec">인트로 · 함께</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">새로운 세상이 우릴 불러</p>
+        <p class="line">Take my hand, take my hand</p>
+        <p class="line">떨리는 맘 그대로</p>
+        <p class="sec">1절</p>
+        <p class="line">마지막 숫자가 바뀌는 밤</p>
+        <p class="line">창밖의 불빛은 더 선명해져</p>
+        <p class="line">익숙했던 나의 작은 세상에</p>
+        <p class="line">너와의 내일이 다가와</p>
+        <p class="line">웃고 있지만 사실 조금은</p>
+        <p class="line">잘할 수 있을까 걱정이 돼</p>
+        <p class="line">꼭 맞잡은 두 손 사이로</p>
+        <p class="line">너의 떨림도 전해져 와</p>
+        <p class="sec">프리코러스</p>
+        <p class="line">모든 답을 알 순 없지만</p>
+        <p class="line">같은 곳을 바라보는 우리</p>
+        <p class="line">하나 둘 셋, 숨을 고르면</p>
+        <p class="line">새로운 아침이 시작돼</p>
+        <p class="sec">후렴 · 함께</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">처음 보는 내일 앞으로</p>
+        <p class="line">두려운 맘도 설레는 맘도</p>
+        <p class="line">모두 안고서 너와 함께</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">우리의 이름을 불러 줘</p>
+        <p class="line">아직은 낯선 이 순간도</p>
+        <p class="line">언젠가 웃으며 꺼내 볼 테니까</p>
+        <p class="sec">포스트 후렴</p>
+        <p class="line">Oh oh oh, we’re on our way</p>
+        <p class="line">한 걸음씩, day by day</p>
+        <p class="line">Oh oh oh, 손을 놓지 마</p>
+        <p class="line">너와 나, open the door</p>
+        <p class="sec">2절</p>
+        <p class="line">작은 가방을 열어 놓고서</p>
+        <p class="line">처음 갈 곳을 손끝으로 짚어</p>
+        <p class="line">계획대로 되지 않는 날에도</p>
+        <p class="line">옆을 보면 네가 있겠지</p>
+        <p class="line">낯선 곳의 아침 햇살과</p>
+        <p class="line">집으로 돌아오는 저녁까지</p>
+        <p class="line">특별한 날도 평범한 날도</p>
+        <p class="line">같이 배워 가고 싶어</p>
+        <p class="sec">랩</p>
+        <p class="line">New page, new day, 문 앞에 선 둘</p>
+        <p class="line">기대는 커지는데 작아지는 숨</p>
+        <p class="line">잘하고 싶은 맘에 말이 빨라질 때</p>
+        <p class="line">넌 천천히 가도 된다고 말해</p>
+        <p class="line">Left, right, 발을 맞춰 one step</p>
+        <p class="line">길을 잃으면 다시 보면 돼, the map</p>
+        <p class="line">완벽한 약속보다 지키고 싶은 건</p>
+        <p class="line">네 얘길 끝까지 들어 주는 것</p>
+        <p class="sec">브리지</p>
+        <p class="line">반짝이는 날만 있진 않겠지</p>
+        <p class="line">가끔은 서로 서운할지도 몰라</p>
+        <p class="line">그럴 땐 잠시 멈춰 서서</p>
+        <p class="line">처음 잡은 이 손을 기억해</p>
+        <p class="sec">마지막 후렴 · 함께</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">처음 보는 내일 앞으로</p>
+        <p class="line">두려운 맘도 설레는 맘도</p>
+        <p class="line">모두 안고서 너와 함께</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">우리의 이야긴 지금부터</p>
+        <p class="line">마지막 밤이 지나가면</p>
+        <p class="line">새로운 세상이 우릴 기다려</p>
+        <p class="sec">아웃트로</p>
+        <p class="line">Oh oh oh, we’re on our way</p>
+        <p class="line">한 걸음씩, day by day</p>
+        <p class="line">Open the door, open the door</p>
+        <p class="line">네 손을 잡고서</p>
+      </div>
+      <div class="lyrics" data-track="2">
+        <p class="sec">1절</p>
+        <p class="line">창문 너머 하나둘 불이 켜져</p>
+        <p class="line">올해의 마지막 밤이 내려와</p>
+        <p class="line">거울 앞에 선 낯익은 얼굴</p>
+        <p class="line">조금은 달라 보이는 것 같아</p>
+        <p class="line">서랍 속에 넣어 둔 바람들</p>
+        <p class="line">이제는 둘이서 꺼내 볼까</p>
+        <p class="line">비어 있는 내일의 칸들이</p>
+        <p class="line">설레다가도 조금 겁이 나</p>
+        <p class="sec">프리코러스</p>
+        <p class="line">익숙한 나의 시간들이</p>
+        <p class="line">모두 달라지는 건 아닐까</p>
+        <p class="line">그래도 네가 건넨 손을 보면</p>
+        <p class="line">새로운 아침이 궁금해져</p>
+        <p class="sec">후렴</p>
+        <p class="line">Turn the page, 새벽의 페이지</p>
+        <p class="line">처음 보는 빛이 번져 와</p>
+        <p class="line">두근거림과 작은 걱정</p>
+        <p class="line">둘 다 나의 마음인걸</p>
+        <p class="line">Turn the page, 너와 나란히</p>
+        <p class="line">조금 다른 내일을 그려 봐</p>
+        <p class="line">천천히 발을 맞춰</p>
+        <p class="line">우리의 아침을 만나러 가</p>
+        <p class="sec">포스트 후렴</p>
+        <p class="line">Little by little, 빛이 내려와</p>
+        <p class="line">Little by little, 맘이 열려 가</p>
+        <p class="line">아직 모르는 우리 이야기</p>
+        <p class="line">Hello, hello, a brand-new day</p>
+        <p class="sec">2절</p>
+        <p class="line">멀리 떠날 날을 기다리며</p>
+        <p class="line">가방 곁에 놓아둔 운동화</p>
+        <p class="line">처음 보는 풍경 앞에서도</p>
+        <p class="line">나답게 웃을 수 있기를</p>
+        <p class="line">함께 고른 작은 것들로</p>
+        <p class="line">채워질 평범한 하루까지</p>
+        <p class="line">아직은 그려지지 않아도</p>
+        <p class="line">빈 곳마다 빛이 스며들어</p>
+        <p class="sec">브리지</p>
+        <p class="line">잘 모르는 길 위에 서도</p>
+        <p class="line">잠깐 쉬었다 가면 돼</p>
+        <p class="line">내 손을 잡은 너와 함께</p>
+        <p class="line">나도 나를 놓지 않을게</p>
+        <p class="sec">마지막 후렴</p>
+        <p class="line">Turn the page, 새벽의 페이지</p>
+        <p class="line">처음 보는 빛이 번져 와</p>
+        <p class="line">두근거림과 작은 걱정</p>
+        <p class="line">모두 안고 걸어갈래</p>
+        <p class="line">Turn the page, 너와 나란히</p>
+        <p class="line">조금 다른 내일을 그려 봐</p>
+        <p class="line">천천히 발을 맞춰</p>
+        <p class="line">우리의 아침을 만나러 가</p>
+        <p class="sec">아웃트로</p>
+        <p class="line">Little by little, 빛이 내려와</p>
+        <p class="line">Hello, hello, a brand-new day</p>
+      </div>
+      <div class="lyrics" data-track="3">
+        <p class="sec">1절</p>
+        <p class="line">마지막 달력 한 장을 앞에 두고</p>
+        <p class="line">너와 보낸 날들을 세어 보다</p>
+        <p class="line">별것 아닌 얘기에 웃던 순간이</p>
+        <p class="line">제일 먼저 생각났어</p>
+        <p class="line">새로운 날을 기다리는 네가</p>
+        <p class="line">가끔은 조용해질 때면</p>
+        <p class="line">나도 같은 걱정을 하고 있다고</p>
+        <p class="line">살며시 말해 주고 싶어</p>
+        <p class="sec">프리코러스</p>
+        <p class="line">무슨 말을 건네야 할지</p>
+        <p class="line">아직은 잘 모르겠지만</p>
+        <p class="line">떨리는 네 손을 잡고</p>
+        <p class="line">오늘은 이렇게 말할게</p>
+        <p class="sec">후렴</p>
+        <p class="line">행복만 줄게, 그렇게 말하면</p>
+        <p class="line">너는 또 웃으며 욕심이라 하겠지</p>
+        <p class="line">그래도 나는 매일 하나씩</p>
+        <p class="line">네가 웃을 이유가 되고 싶어</p>
+        <p class="line">눈물이 나는 날이 찾아오면</p>
+        <p class="line">서둘러 괜찮다고 말하지 않을게</p>
+        <p class="line">네 곁에 앉아 그 얘길 듣다가</p>
+        <p class="line">함께 웃을 때까지 기다릴게</p>
+        <p class="sec">2절</p>
+        <p class="line">아직은 비어 있는 여행 가방</p>
+        <p class="line">무얼 챙길지 한참을 고르다</p>
+        <p class="line">처음 보는 풍경보다 기대되는 건</p>
+        <p class="line">그 앞에 선 네 모습이야</p>
+        <p class="line">돌아와 맞이할 평범한 날도</p>
+        <p class="line">우리답게 채워 가자</p>
+        <p class="line">서로 다른 걸 조금씩 알아 가며</p>
+        <p class="line">같은 집으로 돌아오자</p>
+        <p class="sec">브리지</p>
+        <p class="line">나도 가끔 겁이 날 거야</p>
+        <p class="line">모르는 길 앞에 멈출 때면</p>
+        <p class="line">그때는 네 손을 꼭 잡고</p>
+        <p class="line">함께 길을 찾아볼게</p>
+        <p class="sec">마지막 후렴</p>
+        <p class="line">행복만 줄게, 다짐해 보는 밤</p>
+        <p class="line">너는 또 웃으며 내 손을 잡겠지</p>
+        <p class="line">그 웃음 하나 오래 지키게</p>
+        <p class="line">오늘보다 조금 더 다정할게</p>
+        <p class="line">햇살이 드는 날, 비가 오는 날</p>
+        <p class="line">어떤 모습의 우리가 기다려도</p>
+        <p class="line">네 곁에 앉아 같은 곳을 보며</p>
+        <p class="line">우리의 내일을 맞이할게</p>
+      </div>
+      <div class="lyrics" data-track="4">
+        <p class="sec">1절</p>
+        <p class="line">오래된 밤의 끝에 서서</p>
+        <p class="line">지나온 계절을 바라봐</p>
+        <p class="line">작았던 나의 발자국마다</p>
+        <p class="line">저마다의 빛이 남아 있어</p>
+        <p class="line">익숙한 문을 닫는 일이</p>
+        <p class="line">조금은 아쉬울지 몰라</p>
+        <p class="line">하지만 저 멀리 열린 창에</p>
+        <p class="line">처음 보는 바람이 불어와</p>
+        <p class="sec">프리코러스</p>
+        <p class="line">두려움도 나의 마음이라면</p>
+        <p class="line">외면하지 않고 데려갈래</p>
+        <p class="line">아직 모르는 하늘 끝으로</p>
+        <p class="line">나의 이름을 불러</p>
+        <p class="sec">후렴</p>
+        <p class="line">새로운 하늘 아래</p>
+        <p class="line">눈부신 문이 열리면</p>
+        <p class="line">떨리는 이 마음을 안고</p>
+        <p class="line">나는 한 걸음 내딛어</p>
+        <p class="line">수많은 별빛 사이</p>
+        <p class="line">너의 손이 나를 부르면</p>
+        <p class="line">어제의 나와 내일의 우리가</p>
+        <p class="line">같은 꿈을 향해 날아올라</p>
+        <p class="sec">2절</p>
+        <p class="line">낯선 도시의 아침 위로</p>
+        <p class="line">두 개의 그림자가 걸어가</p>
+        <p class="line">처음 보는 풍경들 속에서도</p>
+        <p class="line">나의 마음은 나를 알아봐</p>
+        <p class="line">함께 돌아갈 작은 세상</p>
+        <p class="line">아직 채워지지 않은 날들</p>
+        <p class="line">모르는 것이 많은 만큼</p>
+        <p class="line">더 많은 이야기가 피어나</p>
+        <p class="sec">브리지</p>
+        <p class="line">혹시 길을 잃게 되는 밤에도</p>
+        <p class="line">내 안의 작은 빛을 따라갈게</p>
+        <p class="line">너와 나란히, 때로는 나답게</p>
+        <p class="line">서로의 하늘이 되어</p>
+        <p class="sec">마지막 후렴</p>
+        <p class="line">새로운 하늘 아래</p>
+        <p class="line">커다란 문이 열리면</p>
+        <p class="line">설렘과 두려움 모두 안고</p>
+        <p class="line">나는 한 걸음 내딛어</p>
+        <p class="line">수많은 계절 지나</p>
+        <p class="line">오늘을 다시 만나는 날</p>
+        <p class="line">이 밤의 우리를 기억할 거야</p>
+        <p class="line">새로운 세상이 시작된 밤</p>
+        <p class="sec">아웃트로</p>
+        <p class="line">마지막 별이 지고</p>
+        <p class="line">첫 번째 빛이 오면</p>
+        <p class="line">우리 앞에 펼쳐질</p>
+        <p class="line">새로운 하늘 아래</p>
+      </div>
+      <div class="lyrics timed" data-track="5">
+        <p class="line" data-s="7.40" data-e="11.32">처음 만난 그날의 봄 햇살처럼</p>
+        <p class="line" data-s="11.40" data-e="15.32">수줍게 웃던 네가 아직 선명해</p>
+        <p class="line" data-s="15.40" data-e="19.32">사소한 농담도 긴 하루 끝 한마디도</p>
+        <p class="line" data-s="19.40" data-e="23.42">너와 나누면 다 괜찮아졌어</p>
+        <p class="line" data-s="23.50" data-e="27.42">아침에 눈 뜨면 네가 먼저 생각나</p>
+        <p class="line" data-s="27.50" data-e="31.42">저녁에 돌아오면 네가 제일 먼저 보여</p>
+        <p class="line" data-s="31.50" data-e="35.42">네가 아끼는 친구들</p>
+        <p class="line" data-s="35.50" data-e="39.62">순심이 흰코 그레이도 우리 행복을 바래줘</p>
+        <p class="line" data-s="39.70" data-e="43.32">이제 곧 우리 한 걸음 앞에</p>
+        <p class="line" data-s="43.40" data-e="46.92">꽃길이 펼쳐질 거야</p>
+        <p class="line" data-s="47.00" data-e="55.62">칠백 번째 날보다 그다음 날보다 더</p>
+        <p class="line" data-s="55.70" data-e="62.32">같이 웃고 같이 걷자</p>
+        <p class="line" data-s="62.40" data-e="70.02">흰 드레스 손잡고 서로만 바라보며</p>
+        <p class="line" data-s="70.10" data-e="76.72">평생이란 이름으로 시작해</p>
+        <p class="line" data-s="76.80" data-e="84.52">칠백 밤 그리고 우리</p>
+        <p class="line" data-s="84.60" data-e="88.32">울고 웃던 밤이 우리를 여기까지 데려왔어</p>
+        <p class="line" data-s="88.40" data-e="92.12">이제는 반지보다 더 단단한 약속 하나</p>
+        <p class="line" data-s="92.20" data-e="95.92">아침이 와도 저녁이 와도</p>
+        <p class="line" data-s="96.00" data-e="100.62">네 손 놓지 않을게</p>
+        <p class="line" data-s="100.70" data-e="104.82">떨리는 발걸음도 괜찮아</p>
+        <p class="line side" data-s="104.90" data-e="107.92">♥ 난 항상 너만의 용강아지야 ♥</p>
+        <p class="line" data-s="108.00" data-e="116.62">칠백 번째 날보다 그다음 날보다 더</p>
+        <p class="line" data-s="116.70" data-e="123.32">같이 웃고 같이 걷자</p>
+        <p class="line" data-s="123.40" data-e="131.02">흰 드레스 손잡고 서로만 바라보며</p>
+        <p class="line" data-s="131.10" data-e="137.72">평생이란 이름으로 시작해</p>
+        <p class="line" data-s="137.80" data-e="145.80">칠백 밤 그리고 우리</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-dl" role="tabpanel" aria-labelledby="tab-dl" hidden>
+    <p class="panel-lead">MP3에는 앨범 커버(앞표지)·제목·아티스트·트랙 번호 태그가 심겨 있어요. 차나 음악 앱에서 재생하면 앨범 커버가 떠요.</p>
+    <div class="dl-group">
+      <h3>음원 6곡 (MP3)</h3>
+      <ul class="dl-list">
+        <li class="dl-item">
+          <span class="dl-name"><b>01 · 우리의 다음 장</b><small>MP3 · 6.4 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/01_우리의_다음_장.mp3" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>02 · 문을 열어</b><small>MP3 · 6.0 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/02_문을_열어.mp3" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>03 · 새벽의 페이지</b><small>MP3 · 6.5 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/03_새벽의_페이지.mp3" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>04 · 행복만 줄게</b><small>MP3 · 7.5 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/04_행복만_줄게.mp3" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>05 · 새로운 하늘 아래</b><small>MP3 · 6.6 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/05_새로운_하늘_아래.mp3" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>06 · 700일의 우리</b><small>MP3 · 5.4 MB · 커버 태그 포함</small></span>
+          <a class="dl-btn" href="./mp3/06_700일의_우리.mp3" download>받기</a>
+        </li>
+      </ul>
+    </div>
+    <div class="dl-group">
+      <h3>아트워크</h3>
+      <ul class="dl-list">
+        <li class="dl-item">
+          <span class="dl-name"><b>앨범 커버 · cover.png</b><small>PNG 1024×1024 · 1.7 MB</small></span>
+          <a class="dl-btn" href="./art/cover.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 1 아트 · track1.png</b><small>PNG 1024×1024 · 1.7 MB</small></span>
+          <a class="dl-btn" href="./art/track1.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 2 아트 · track2.png</b><small>PNG 1024×1024 · 1.7 MB</small></span>
+          <a class="dl-btn" href="./art/track2.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 3 아트 · track3.png</b><small>PNG 1024×1024 · 1.6 MB</small></span>
+          <a class="dl-btn" href="./art/track3.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 4 아트 · track4.png</b><small>PNG 1024×1024 · 1.8 MB</small></span>
+          <a class="dl-btn" href="./art/track4.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 5 아트 · track5.png</b><small>PNG 1024×1024 · 1.8 MB</small></span>
+          <a class="dl-btn" href="./art/track5.png" download>받기</a>
+        </li>
+        <li class="dl-item">
+          <span class="dl-name"><b>트랙 6 아트 · track6.png</b><small>PNG 1024×1024 · 2.0 MB</small></span>
+          <a class="dl-btn" href="./art/track6.png" download>받기</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>용우 &amp; 민정 · 700일 · 2026.12.31</p>
+    <p class="tiny">앨범 커버와 트랙 아트는 손그림 수채 느낌으로 만들었어요. 이 페이지는 비밀번호 없이 열려요.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var TRACKS = [{"n": 1, "title": "우리의 다음 장", "file": "./mp3/01_우리의_다음_장.mp3", "art": "./art/track1.png", "dur": 206.184, "mood": "밝은 어쿠스틱 팝 듀엣", "desc": "달력의 마지막 장을 넘기고, 여행 가방과 지도를 펼쳐 든 두 사람의 첫 설렘.", "sync": false}, {"n": 2, "title": "문을 열어", "file": "./mp3/02_문을_열어.mp3", "art": "./art/track2.png", "dur": 189.144, "mood": "2010년대 보이그룹 댄스팝", "desc": "빛나는 문을 두 손으로 활짝 — 새로운 아침을 향한 신나는 인사.", "sync": false}, {"n": 3, "title": "새벽의 페이지", "file": "./mp3/03_새벽의_페이지.mp3", "art": "./art/track3.png", "dur": 210.552, "mood": "몽환적 걸그룹 팝", "desc": "새벽 창가에 앉아 책장을 넘기며, 번져 오는 첫 빛을 기다리는 시간.", "sync": false}, {"n": 4, "title": "행복만 줄게", "file": "./mp3/04_행복만_줄게.mp3", "art": "./art/track4.png", "dur": 255.648, "mood": "따뜻한 남성 솔로 러브송", "desc": "피아노 곁과 커피 두 잔, 은근하고 다정하게 건네는 '행복만 줄게'라는 다짐.", "sync": false}, {"n": 5, "title": "새로운 하늘 아래", "file": "./mp3/05_새로운_하늘_아래.mp3", "art": "./art/track5.png", "dur": 215.928, "mood": "오케스트랄 판타지 팝", "desc": "별과 오로라가 흐르는 언덕 위, 두 사람 앞에 펼쳐지는 새로운 하늘.", "sync": false}, {"n": 6, "title": "700일의 우리", "file": "./mp3/06_700일의_우리.mp3", "art": "./art/track6.png", "dur": 162.816, "mood": "700일 기념 듀엣", "desc": "꽃밭 아치 아래 반지 상자를 열고, 순심·흰코·그레이와 함께 맞는 700일의 노래.", "sync": true}];
+  var COVER = './art/cover.png';
+  var COVER_ABS = new URL(COVER, location.href).href;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function $(id) { return document.getElementById(id); }
+  var audio = new Audio();
+  audio.preload = 'metadata';
+  audio.volume = 1;
+
+  var cur = 0;
+  var queue = [0, 1, 2, 3, 4, 5];
+  var qi = 0;
+  var shuffleOn = false;
+  var repeatMode = 0; // 0 off, 1 all, 2 one
+  var artMode = 'track';
+  var userSeeking = false;
+  var activeLine = null;
+  var durs = TRACKS.map(function (t) { return t.dur; });
+
+  var artImg = $('artImg'), artNote = $('artNote'), artToggle = $('artToggle');
+  var nowNo = $('nowNo'), nowMood = $('nowMood'), nowTitle = $('nowTitle'), nowDesc = $('nowDesc');
+  var seek = $('seek'), curTime = $('curTime'), durTime = $('durTime');
+  var playBtn = $('playBtn'), prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
+  var shuffleBtn = $('shuffleBtn'), repeatBtn = $('repeatBtn'), modeLine = $('modeLine');
+  var muteBtn = $('muteBtn'), vol = $('vol'), volPct = $('volPct');
+  var lyricsBox = $('lyricsBox'), lyrNo = $('lyrNo'), lyrTitle = $('lyrTitle'), lyrNote = $('lyrNote');
+  var panelLyrics = $('panel-lyrics');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var themeBtn = $('themeBtn');
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(s) {
+    if (!isFinite(s) || s < 0) s = 0;
+    s = Math.floor(s);
+    return Math.floor(s / 60) + ':' + pad2(s % 60);
+  }
+  function abs(p) { return new URL(p, location.href).href; }
+
+  /* ---------- theme ---------- */
+  (function initTheme() {
+    var saved = null;
+    try { saved = localStorage.getItem('album-theme'); } catch (e) {}
+    var dark = saved ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    applyTheme(dark ? 'dark' : 'light');
+    themeBtn.addEventListener('click', function () {
+      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      try { localStorage.setItem('album-theme', next); } catch (e) {}
+    });
+  })();
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.setAttribute('aria-label', t === 'dark' ? '라이트 모드로 전환' : '다크 모드로 전환');
+    var mt = $('metaTheme');
+    if (mt) mt.setAttribute('content', t === 'dark' ? '#1c1712' : '#f7f1e4');
+  }
+
+  /* ---------- art ---------- */
+  function setArt() {
+    var src = artMode === 'cover' ? COVER : TRACKS[cur].art;
+    if (artImg.getAttribute('src') !== src) {
+      artImg.classList.add('fade');
+      var pre = new Image();
+      pre.onload = function () { artImg.src = src; requestAnimationFrame(function () { artImg.classList.remove('fade'); }); };
+      pre.onerror = function () { artImg.src = src; artImg.classList.remove('fade'); };
+      pre.src = src;
+    } else {
+      artImg.classList.remove('fade');
+    }
+    artNote.textContent = artMode === 'cover' ? 'ALBUM COVER' : 'TRACK ' + pad2(cur + 1) + ' ART';
+    artToggle.textContent = artMode === 'cover' ? '트랙 아트 보기' : '앨범 커버 보기';
+    artImg.alt = artMode === 'cover' ? '앨범 「다음 장」 커버 아트' : (cur + 1) + '번 트랙 「' + TRACKS[cur].title + '」 아트';
+  }
+  artToggle.addEventListener('click', function () {
+    artMode = artMode === 'cover' ? 'track' : 'cover';
+    setArt();
+  });
+
+  /* ---------- render ---------- */
+  function renderTrack() {
+    var t = TRACKS[cur];
+    nowNo.textContent = 'TRACK ' + pad2(cur + 1);
+    nowMood.textContent = t.mood;
+    nowTitle.textContent = t.title;
+    nowDesc.textContent = t.desc;
+    durTime.textContent = fmt(durs[cur]);
+    seek.max = durs[cur] || t.dur;
+    if (!userSeeking) seek.value = isFinite(audio.currentTime) && audio.currentTime <= (durs[cur] || t.dur) ? audio.currentTime : 0;
+    updateSeekUI();
+    setArt();
+    rows.forEach(function (r, i) {
+      var on = i === cur;
+      r.classList.toggle('current', on);
+      r.setAttribute('aria-current', on ? 'true' : 'false');
+      var d = r.querySelector('.row-dur');
+      if (d) d.textContent = fmt(durs[i]);
+    });
+    renderLyrics();
+    syncPlayState();
+    updateMediaMetadata();
+  }
+
+  function renderLyrics() {
+    var t = TRACKS[cur];
+    lyrNo.textContent = 'TRACK ' + pad2(cur + 1);
+    lyrTitle.textContent = t.title;
+    lyrNote.textContent = t.sync
+      ? '재생 위치에 맞춰 지금 줄이 강조돼요. 줄을 누르면 그 부분으로 이동해요.'
+      : '이 곡은 타임스탬프 가사가 없어 전체 가사를 보여 드려요.';
+    Array.prototype.forEach.call(document.querySelectorAll('.lyrics'), function (el) {
+      el.classList.toggle('active', +el.getAttribute('data-track') === cur);
+    });
+    activeLine = null;
+    syncLyric(true);
+  }
+
+  function syncPlayState() {
+    var playing = !audio.paused && !audio.ended;
+    playBtn.classList.toggle('playing', playing);
+    playBtn.setAttribute('aria-label', playing ? '일시정지' : '재생');
+    rows.forEach(function (r, i) {
+      r.classList.toggle('playing', i === cur && playing);
+    });
+  }
+
+  function updateSeekUI() {
+    var d = audio.duration;
+    if (!isFinite(d) || d <= 0) d = durs[cur] || 0;
+    var ct = audio.currentTime || 0;
+    var pct = d > 0 ? Math.min(100, Math.max(0, ct / d * 100)) : 0;
+    if (!userSeeking && isFinite(ct)) seek.value = ct;
+    seek.style.setProperty('--p', pct + '%');
+    curTime.textContent = fmt(ct);
+  }
+  function setFill(el, pct) { el.style.setProperty('--p', Math.max(0, Math.min(100, pct)) + '%'); }
+
+  /* ---------- playback ---------- */
+  function startPlay() {
+    var p = audio.play();
+    if (p && p.catch) p.catch(function () { syncPlayState(); });
+  }
+  function playIndex(i, shouldPlay) {
+    cur = i;
+    audio.src = TRACKS[i].file;
+    audio.load();
+    renderTrack();
+    if (shouldPlay) startPlay();
+  }
+
+  function shuffleQueue(startIdx) {
+    var rest = [0, 1, 2, 3, 4, 5].filter(function (i) { return i !== startIdx; });
+    for (var i = rest.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = rest[i]; rest[i] = rest[j]; rest[j] = tmp;
+    }
+    if (startIdx == null) { queue = rest; qi = 0; }
+    else { queue = [startIdx].concat(rest); qi = 0; }
+  }
+
+  function goNext(auto) {
+    if (qi < queue.length - 1) { qi++; playIndex(queue[qi], true); return; }
+    if (repeatMode === 1) {
+      if (shuffleOn) shuffleQueue(null); else qi = 0;
+      playIndex(queue[0], true);
+      return;
+    }
+    if (auto) { syncPlayState(); return; } // 반복 없음: 마지막 곡 끝에서 멈춤
+    if (shuffleOn) shuffleQueue(null); else qi = 0;
+    playIndex(queue[0], true);
+  }
+  function goPrev() {
+    if (qi > 0) { qi--; playIndex(queue[qi], true); return; }
+    qi = queue.length - 1;
+    playIndex(queue[qi], true);
+  }
+  function selectTrack(i) {
+    if (shuffleOn) { shuffleQueue(i); qi = 0; }
+    else { qi = i; }
+    playIndex(i, true);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (audio.paused) startPlay(); else audio.pause();
+  });
+  nextBtn.addEventListener('click', function () { goNext(false); });
+  prevBtn.addEventListener('click', function () { goPrev(); });
+  rows.forEach(function (r) {
+    r.addEventListener('click', function () { selectTrack(+r.getAttribute('data-i')); });
+  });
+
+  function setShuffle(on) {
+    shuffleOn = on;
+    if (on) shuffleQueue(cur);
+    else { queue = [0, 1, 2, 3, 4, 5]; qi = cur; }
+    shuffleBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    shuffleBtn.classList.toggle('on', on);
+    updateModeLine();
+  }
+  function setRepeat(mode) {
+    repeatMode = mode;
+    repeatBtn.setAttribute('data-mode', mode === 0 ? 'off' : mode === 1 ? 'all' : 'one');
+    repeatBtn.classList.toggle('on', mode !== 0);
+    repeatBtn.setAttribute('aria-label', mode === 0 ? '반복 없음 (누르면 전체 반복)' : mode === 1 ? '전체 반복 (누르면 한 곡 반복)' : '한 곡 반복 (누르면 반복 없음)');
+    updateModeLine();
+  }
+  function updateModeLine() {
+    var r = ['반복 없음', '전체 반복', '한 곡 반복'][repeatMode];
+    modeLine.textContent = (shuffleOn ? '랜덤 재생' : '순차 재생') + ' · ' + r;
+  }
+  shuffleBtn.addEventListener('click', function () { setShuffle(!shuffleOn); });
+  repeatBtn.addEventListener('click', function () { setRepeat((repeatMode + 1) % 3); });
+
+  audio.addEventListener('loadedmetadata', function () {
+    if (isFinite(audio.duration) && audio.duration > 0) {
+      durs[cur] = audio.duration;
+      durTime.textContent = fmt(audio.duration);
+      seek.max = audio.duration;
+      var d = rows[cur] && rows[cur].querySelector('.row-dur');
+      if (d) d.textContent = fmt(audio.duration);
+    }
+    updateSeekUI();
+  });
+  audio.addEventListener('timeupdate', function () {
+    if (!userSeeking) seek.value = audio.currentTime;
+    updateSeekUI();
+    updatePositionState();
+    syncLyric(false);
+  });
+  audio.addEventListener('play', syncPlayState);
+  audio.addEventListener('pause', syncPlayState);
+  audio.addEventListener('ended', function () {
+    if (repeatMode === 2) { audio.currentTime = 0; startPlay(); return; }
+    goNext(true);
+  });
+  audio.addEventListener('volumechange', syncVolumeUI);
+
+  /* ---------- seek ---------- */
+  seek.addEventListener('pointerdown', function () { userSeeking = true; });
+  window.addEventListener('pointerup', function () { userSeeking = false; });
+  window.addEventListener('pointercancel', function () { userSeeking = false; });
+  seek.addEventListener('input', function () {
+    var v = parseFloat(seek.value);
+    if (isFinite(v)) {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        try { audio.currentTime = v; } catch (e) {}
+      }
+      updateSeekUI();
+      syncLyric(true);
+    }
+  });
+  seek.addEventListener('change', function () {
+    userSeeking = false;
+  });
+
+  /* ---------- volume ---------- */
+  function syncVolumeUI() {
+    var v = audio.muted ? 0 : audio.volume;
+    var pct = Math.round(v * 100);
+    vol.value = pct;
+    volPct.textContent = pct + '%';
+    setFill(vol, pct);
+    muteBtn.classList.toggle('muted', audio.muted || audio.volume === 0);
+    muteBtn.setAttribute('aria-pressed', (audio.muted || audio.volume === 0) ? 'true' : 'false');
+  }
+  vol.addEventListener('input', function () {
+    var v = Math.max(0, Math.min(100, parseFloat(vol.value))) / 100;
+    audio.muted = false;
+    audio.volume = v;
+    syncVolumeUI();
+  });
+  muteBtn.addEventListener('click', function () {
+    audio.muted = !audio.muted;
+    syncVolumeUI();
+  });
+
+  /* ---------- tabs ---------- */
+  function activateTab(id, focus) {
+    tabs.forEach(function (t) {
+      var sel = t.id === id;
+      t.setAttribute('aria-selected', sel ? 'true' : 'false');
+      t.tabIndex = sel ? 0 : -1;
+      var p = $(t.getAttribute('aria-controls'));
+      if (p) p.hidden = !sel;
+      if (sel && focus) t.focus();
+    });
+    if (id === 'tab-lyrics') syncLyric(true);
+  }
+  tabs.forEach(function (t, idx) {
+    t.addEventListener('click', function () { activateTab(t.id); });
+    t.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      var n = (idx + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
+      activateTab(tabs[n].id, true);
+    });
+  });
+
+  /* ---------- lyrics sync (track 6) ---------- */
+  function syncLyric(force) {
+    if (!TRACKS[cur].sync) return;
+    var box = lyricsBox;
+    var lines = box.querySelectorAll('.lyrics.active .line');
+    var t = audio.currentTime || 0;
+    var found = null;
+    for (var i = 0; i < lines.length; i++) {
+      var s = parseFloat(lines[i].getAttribute('data-s'));
+      var e = parseFloat(lines[i].getAttribute('data-e'));
+      if (t >= s && t < e) { found = lines[i]; break; }
+    }
+    if (found !== activeLine || force) {
+      if (activeLine) activeLine.classList.remove('active');
+      activeLine = found;
+      if (found) {
+        found.classList.add('active');
+        if (!panelLyrics.hidden) {
+          var bRect = box.getBoundingClientRect();
+          var lRect = found.getBoundingClientRect();
+          var target = box.scrollTop + (lRect.top - bRect.top) - box.clientHeight / 2 + found.offsetHeight / 2;
+          target = Math.max(0, target);
+          if (reduceMotion || !box.scrollTo) box.scrollTop = target;
+          else box.scrollTo({ top: target, behavior: 'smooth' });
+        }
+      }
+    }
+  }
+  lyricsBox.addEventListener('click', function (e) {
+    var line = e.target.closest ? e.target.closest('.line') : null;
+    if (!line || !TRACKS[cur].sync) return;
+    var s = parseFloat(line.getAttribute('data-s'));
+    if (!isFinite(s)) return;
+    try { audio.currentTime = s + 0.01; } catch (err) {}
+    updateSeekUI();
+    syncLyric(true);
+    if (audio.paused) startPlay();
+  });
+
+  /* ---------- Media Session ---------- */
+  var MS = ('mediaSession' in navigator) ? navigator.mediaSession : null;
+  function updateMediaMetadata() {
+    if (!MS || typeof MediaMetadata === 'undefined') return;
+    try {
+      var t = TRACKS[cur];
+      MS.metadata = new MediaMetadata({
+        title: t.title,
+        artist: '용우 & 민정',
+        album: '다음 장',
+        artwork: [
+          { src: COVER_ABS, sizes: '1024x1024', type: 'image/png' },
+          { src: abs(t.art), sizes: '1024x1024', type: 'image/png' }
+        ]
+      });
+    } catch (e) {}
+  }
+  function updatePositionState() {
+    if (!MS || typeof MS.setPositionState !== 'function') return;
+    try {
+      var d = audio.duration;
+      if (isFinite(d) && d > 0) {
+        MS.setPositionState({ duration: d, playbackRate: audio.playbackRate || 1, position: Math.min(Math.max(0, audio.currentTime), d) });
+      }
+    } catch (e) {}
+  }
+  if (MS) {
+    try { MS.setActionHandler('play', function () { startPlay(); }); } catch (e) {}
+    try { MS.setActionHandler('pause', function () { audio.pause(); }); } catch (e) {}
+    try { MS.setActionHandler('previoustrack', function () { goPrev(); }); } catch (e) {}
+    try { MS.setActionHandler('nexttrack', function () { goNext(false); }); } catch (e) {}
+    try {
+      MS.setActionHandler('seekbackward', function (d) {
+        var off = (d && d.seekOffset) || 5;
+        audio.currentTime = Math.max(0, audio.currentTime - off);
+      });
+    } catch (e) {}
+    try {
+      MS.setActionHandler('seekforward', function (d) {
+        var off = (d && d.seekOffset) || 5;
+        var dur = isFinite(audio.duration) ? audio.duration : (durs[cur] || 0);
+        audio.currentTime = Math.min(dur, audio.currentTime + off);
+      });
+    } catch (e) {}
+    try {
+      MS.setActionHandler('seekto', function (d) {
+        if (d && typeof d.seekTime === 'number') {
+          if (d.fastSeek && typeof audio.fastSeek === 'function') audio.fastSeek(d.seekTime);
+          else audio.currentTime = d.seekTime;
+        }
+      });
+    } catch (e) {}
+  }
+
+  /* ---------- keyboard ---------- */
+  document.addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var el = e.target;
+    var tag = el && el.tagName ? el.tagName.toLowerCase() : '';
+    var isField = tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable);
+    if (e.code === 'Space' || e.key === ' ') {
+      if (tag === 'button' || tag === 'a' || isField) return;
+      e.preventDefault();
+      if (audio.paused) startPlay(); else audio.pause();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (isField) return;
+      e.preventDefault();
+      var step = e.key === 'ArrowLeft' ? -5 : 5;
+      var dur = isFinite(audio.duration) && audio.duration > 0 ? audio.duration : (durs[cur] || 0);
+      audio.currentTime = Math.max(0, Math.min(dur, (audio.currentTime || 0) + step));
+      updateSeekUI();
+      syncLyric(true);
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (isField) return;
+      e.preventDefault();
+      var dv = e.key === 'ArrowUp' ? 0.05 : -0.05;
+      audio.muted = false;
+      audio.volume = Math.max(0, Math.min(1, Math.round((audio.volume + dv) * 100) / 100));
+      syncVolumeUI();
+    }
+  });
+
+  /* ---------- init ---------- */
+  audio.src = TRACKS[0].file;
+  renderTrack();
+  updateModeLine();
+  setShuffle(false); // keeps queue [0..5], qi=0
+  syncVolumeUI();
+})();
+</script>
+</body>
+</html>
