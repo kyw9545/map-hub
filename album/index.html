@@ -12,6 +12,7 @@
 <meta property="og:type" content="music.album">
 <link rel="icon" type="image/png" href="./art/cover.png">
 <link rel="apple-touch-icon" href="./art/cover.png">
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&amp;family=Gowun+Batang:wght@400;700&amp;family=Gowun+Dodum&amp;display=swap" rel="stylesheet">
@@ -1346,6 +1347,11 @@ h1{
   setShuffle(false); // keeps queue [0..5], qi=0
   syncVolumeUI();
 })();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+}
 </script>
 </body>
 </html>

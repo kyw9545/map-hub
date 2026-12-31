@@ -1,0 +1,15 @@
+{
+  "name": "다음 장 — 용우 & 민정",
+  "short_name": "다음 장",
+  "description": "용우 & 민정의 6곡 미니 앨범 「다음 장」 — 2026의 마지막 밤에서 2027의 첫 아침으로.",
+  "lang": "ko-KR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
+  "icons": [
+    { "src": "art/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "art/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
